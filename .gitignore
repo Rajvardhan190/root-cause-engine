@@ -1,0 +1,14 @@
+# Private settings - NEVER upload
+secrets.local.ps1
+.env
+*.local
+
+# Build output / packages
+target/
+node_modules/
+dist/
+.idea/
+.vscode/
+
+# Database backups contain your data - never upload them
+backups/

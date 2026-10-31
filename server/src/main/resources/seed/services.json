@@ -1,0 +1,296 @@
+[
+  {
+    "id": "api-gateway",
+    "name": "API Gateway",
+    "category": "gateway",
+    "description": "Edge entrypoint for all external traffic — routing, rate limiting, and TLS termination.",
+    "status": "healthy",
+    "uptimePct30d": 99.98,
+    "latencyMs": 42,
+    "latencyP95Ms": 88,
+    "errorRatePct": 0.05,
+    "requestsPerSec": 5200,
+    "lastIncidentAt": "2026-08-14T09:12:00Z",
+    "recentActivity": [
+      {
+        "id": "sig-9",
+        "timestamp": "14:41:02",
+        "source": "api-gateway",
+        "type": "DEPLOY",
+        "description": "Rolled out routing config v128 to all edge nodes",
+        "severity": "info"
+      },
+      {
+        "id": "sig-10",
+        "timestamp": "13:02:11",
+        "source": "api-gateway",
+        "type": "RATE_LIMIT",
+        "description": "Rate limiting triggered for 3 clients",
+        "severity": "info"
+      },
+      {
+        "id": "sig-11",
+        "timestamp": "09:12:00",
+        "source": "api-gateway",
+        "type": "LATENCY_ANOMALY",
+        "description": "p95 latency briefly exceeded 300ms",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "id": "authentication-service",
+    "name": "Authentication Service",
+    "category": "auth",
+    "description": "Issues and validates session tokens; backs login, SSO, and API key checks.",
+    "status": "healthy",
+    "uptimePct30d": 99.99,
+    "latencyMs": 45,
+    "latencyP95Ms": 95,
+    "errorRatePct": 0.1,
+    "requestsPerSec": 3200,
+    "lastIncidentAt": null,
+    "recentActivity": [
+      {
+        "id": "sig-12",
+        "timestamp": "14:20:44",
+        "source": "authentication-service",
+        "type": "TOKEN_VOLUME",
+        "description": "Session token issuance volume nominal",
+        "severity": "info"
+      },
+      {
+        "id": "sig-13",
+        "timestamp": "11:05:19",
+        "source": "authentication-service",
+        "type": "DEPLOY",
+        "description": "Rotated signing keys on schedule",
+        "severity": "info"
+      }
+    ]
+  },
+  {
+    "id": "checkout-api",
+    "name": "Checkout API",
+    "category": "gateway",
+    "description": "Customer-facing checkout flow — cart pricing, order creation, and payment kickoff.",
+    "status": "critical",
+    "uptimePct30d": 98.21,
+    "latencyMs": 842,
+    "latencyP95Ms": 1180,
+    "errorRatePct": 8.4,
+    "requestsPerSec": 1240,
+    "lastIncidentAt": "2026-08-29T14:32:00Z",
+    "recentActivity": [
+      {
+        "id": "sig-1",
+        "timestamp": "14:41:22",
+        "source": "checkout-api",
+        "type": "ERROR_RATE_SPIKE",
+        "description": "5xx responses exceeded threshold (8.4%)",
+        "severity": "critical"
+      },
+      {
+        "id": "sig-4",
+        "timestamp": "14:35:40",
+        "source": "checkout-api",
+        "type": "TRACE_FAILURE",
+        "description": "Multiple traces failing at payment-service call",
+        "severity": "critical"
+      }
+    ]
+  },
+  {
+    "id": "payment-service",
+    "name": "Payment Service",
+    "category": "payments",
+    "description": "Processes checkout payments and coordinates with external payment processors.",
+    "status": "warning",
+    "uptimePct30d": 99.85,
+    "latencyMs": 410,
+    "latencyP95Ms": 780,
+    "errorRatePct": 2.1,
+    "requestsPerSec": 980,
+    "lastIncidentAt": "2026-08-29T14:28:00Z",
+    "recentActivity": [
+      {
+        "id": "sig-2",
+        "timestamp": "14:39:08",
+        "source": "payment-service",
+        "type": "LATENCY_ANOMALY",
+        "description": "p95 latency increased 3.2x",
+        "severity": "warning"
+      },
+      {
+        "id": "sig-5",
+        "timestamp": "14:33:15",
+        "source": "payment-service",
+        "type": "RETRY_STORM",
+        "description": "Retry rate increased following timeout errors",
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "id": "postgres-primary",
+    "name": "Database",
+    "category": "database",
+    "description": "Primary PostgreSQL cluster backing orders, users, and inventory.",
+    "status": "warning",
+    "uptimePct30d": 99.9,
+    "latencyMs": 95,
+    "latencyP95Ms": 310,
+    "errorRatePct": 0.6,
+    "requestsPerSec": 4400,
+    "lastIncidentAt": "2026-08-29T14:24:00Z",
+    "recentActivity": [
+      {
+        "id": "sig-3",
+        "timestamp": "14:37:51",
+        "source": "postgres-primary",
+        "type": "CONNECTION_POOL",
+        "description": "Connection utilization reached 91%",
+        "severity": "warning"
+      },
+      {
+        "id": "sig-6",
+        "timestamp": "14:30:02",
+        "source": "postgres-primary",
+        "type": "SLOW_QUERY",
+        "description": "Query duration p99 exceeded 800ms",
+        "severity": "warning"
+      },
+      {
+        "id": "sig-8",
+        "timestamp": "14:24:19",
+        "source": "postgres-primary",
+        "type": "CONNECTION_POOL",
+        "description": "Connection pool utilization crossed 80%",
+        "severity": "info"
+      }
+    ]
+  },
+  {
+    "id": "user-service",
+    "name": "User Service",
+    "category": "compute",
+    "description": "Owns user profile, address book, and preference data.",
+    "status": "healthy",
+    "uptimePct30d": 99.97,
+    "latencyMs": 38,
+    "latencyP95Ms": 72,
+    "errorRatePct": 0.05,
+    "requestsPerSec": 2100,
+    "lastIncidentAt": null,
+    "recentActivity": [
+      {
+        "id": "sig-17",
+        "timestamp": "12:44:10",
+        "source": "user-service",
+        "type": "CACHE_HIT_RATE",
+        "description": "Profile cache hit rate steady at 96%",
+        "severity": "info"
+      }
+    ]
+  },
+  {
+    "id": "notification-service",
+    "name": "Notification Service",
+    "category": "messaging",
+    "description": "Sends transactional email, SMS, and push notifications.",
+    "status": "healthy",
+    "uptimePct30d": 99.95,
+    "latencyMs": 120,
+    "latencyP95Ms": 240,
+    "errorRatePct": 0.3,
+    "requestsPerSec": 540,
+    "lastIncidentAt": null,
+    "recentActivity": [
+      {
+        "id": "sig-14",
+        "timestamp": "13:58:30",
+        "source": "notification-service",
+        "type": "QUEUE_DEPTH",
+        "description": "Queue depth nominal, under 200 messages",
+        "severity": "info"
+      }
+    ]
+  },
+  {
+    "id": "inventory-service",
+    "name": "Inventory Service",
+    "category": "compute",
+    "description": "Tracks stock levels and reservations across warehouses.",
+    "status": "healthy",
+    "uptimePct30d": 99.96,
+    "latencyMs": 96,
+    "latencyP95Ms": 180,
+    "errorRatePct": 0.2,
+    "requestsPerSec": 760,
+    "lastIncidentAt": null,
+    "recentActivity": [
+      {
+        "id": "sig-18",
+        "timestamp": "10:15:02",
+        "source": "inventory-service",
+        "type": "STOCK_SYNC",
+        "description": "Warehouse stock sync completed, 0 conflicts",
+        "severity": "info"
+      }
+    ]
+  },
+  {
+    "id": "order-service",
+    "name": "Order Service",
+    "category": "compute",
+    "description": "Owns order lifecycle state after checkout hands off.",
+    "status": "healthy",
+    "uptimePct30d": 99.94,
+    "latencyMs": 88,
+    "latencyP95Ms": 165,
+    "errorRatePct": 0.15,
+    "requestsPerSec": 890,
+    "lastIncidentAt": null,
+    "recentActivity": [
+      {
+        "id": "sig-7",
+        "timestamp": "14:27:44",
+        "source": "order-service",
+        "type": "DEPENDENCY_WARNING",
+        "description": "Upstream payment-service degraded",
+        "severity": "info"
+      }
+    ]
+  },
+  {
+    "id": "background-worker",
+    "name": "Background Worker",
+    "category": "compute",
+    "description": "Processes async jobs — report generation, batch exports, and scheduled cleanup tasks.",
+    "status": "healthy",
+    "uptimePct30d": 99.9,
+    "latencyMs": 340,
+    "latencyP95Ms": 900,
+    "errorRatePct": 0.1,
+    "requestsPerSec": 0.4,
+    "lastIncidentAt": "2026-08-20T02:00:00Z",
+    "recentActivity": [
+      {
+        "id": "sig-15",
+        "timestamp": "14:00:00",
+        "source": "background-worker",
+        "type": "JOB_COMPLETE",
+        "description": "Nightly export batch completed (2,401 records)",
+        "severity": "info"
+      },
+      {
+        "id": "sig-16",
+        "timestamp": "02:00:00",
+        "source": "background-worker",
+        "type": "JOB_FAILURE",
+        "description": "Cleanup job retried after a transient timeout",
+        "severity": "warning"
+      }
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "free",
+    "name": "Free",
+    "tagline": "Website & API checks, free forever",
+    "price": "₹0",
+    "period": null,
+    "amountPaise": 0,
+    "cta": "Start for free",
+    "ctaTo": "/signup",
+    "featured": false,
+    "features": [
+      "Up to 3 website or API checks",
+      "Uptime, response time & SSL certificate",
+      "Email, Discord & Telegram alerts",
+      "7-day incident history"
+    ]
+  },
+  {
+    "id": "pro",
+    "name": "Pro",
+    "tagline": "The full dashboard for real apps",
+    "price": "₹499",
+    "period": "/month",
+    "amountPaise": 49900,
+    "cta": "Upgrade to Pro",
+    "ctaTo": "/signup",
+    "featured": true,
+    "features": [
+      "7-day free trial when you sign up, no card needed",
+      "Unlimited services",
+      "Connect apps & computers (CPU, memory, disk)",
+      "Logs, traces & dependency map",
+      "Guided root-cause investigations",
+      "90-day incident history"
+    ]
+  },
+  {
+    "id": "enterprise",
+    "name": "Enterprise",
+    "tagline": "For larger organizations",
+    "price": "Custom",
+    "period": null,
+    "amountPaise": 0,
+    "cta": "Book a Demo",
+    "ctaTo": "/demo",
+    "featured": false,
+    "features": [
+      "Everything in Pro",
+      "Unlimited incident history",
+      "Admin dashboard & org-wide reporting",
+      "SSO & role-based access (roadmap)",
+      "Dedicated onboarding",
+      "Uptime SLA"
+    ]
+  }
+]

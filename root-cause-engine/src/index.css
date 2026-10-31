@@ -1,0 +1,364 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS — "Obsidian Command"
+   Ported 1:1 from the Stitch design export (obsidian_command/DESIGN.md).
+   Cinematic Minimalism + Glassmorphism: an extreme-dark void canvas where
+   data emerges as glowing electric-cyan / neon-purple / data-green signals.
+   Depth reads through luminance and translucency, not drop shadows.
+   ========================================================================== */
+@theme {
+  /* ---- Typography ----------------------------------------------------
+     Three-font system per DESIGN.md: Anybody carries headlines (tight,
+     heavy, negative tracking — "the voice of the engine"); JetBrains
+     Mono carries every ID, timestamp, metric and log line; Hanken
+     Grotesk carries body prose. */
+  --font-display: "Anybody", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* ---- Surfaces: absolute blacks and deep charcoals ------------------- */
+  --color-bg-base: #050505;
+  --color-bg-surface: #0a0a0a;
+  --color-bg-raised: #141414;
+  --color-bg-overlay: #1c1b1b;
+
+  --color-border: #1a1a1a;
+  --color-border-strong: #333333;
+
+  --color-text-primary: #e5e2e1;
+  --color-text-secondary: #b9cacb;
+  --color-text-muted: #8a9a9b;
+  --color-text-disabled: #4a5556;
+
+  /* ---- Primary — Electric Cyan: active states, primary CTAs, healthy
+     flows. Also the surface-tint used for focus rings and links. ------- */
+  --color-accent: #00f0ff;
+  --color-accent-strong: #7df4ff;
+  --color-accent-muted: #04191b;
+
+  /* ---- Secondary — Neon Purple: correlations, root-cause pathways,
+     secondary interactive elements. Doubles as the WARN/degraded
+     severity color, matching the Stitch log-explorer + inventory
+     screens (which use purple, not amber, for "warn"/"heavy load"). --- */
+  --color-secondary: #d05bff;
+  --color-secondary-strong: #ecb1ff;
+  --color-secondary-muted: #1f0a29;
+
+  /* ---- Status system ---------------------------------------------------
+     healthy   -> Tertiary / Data Green: success, stable performance
+     warning   -> Secondary / Neon Purple: degraded, needs attention
+     critical  -> pure vibrant red, sparingly, for active failures only
+     info      -> aliases accent (electric cyan)
+     unknown   -> no signal / not instrumented
+     ---------------------------------------------------------------------- */
+  --color-healthy: #00f990;
+  --color-healthy-strong: #7cffc0;
+  --color-healthy-muted: #062818;
+
+  --color-warning: #d05bff;
+  --color-warning-strong: #ecb1ff;
+  --color-warning-muted: #1f0a29;
+
+  --color-critical: #ff003c;
+  --color-critical-strong: #ff7590;
+  --color-critical-muted: #300810;
+
+  --color-info: #00f0ff;
+  --color-info-strong: #7df4ff;
+  --color-info-muted: #04191b;
+
+  --color-unknown: #6b6b6b;
+  --color-unknown-strong: #9a9a9a;
+  --color-unknown-muted: #1a1a1a;
+
+  /* ---- Radius: "Technical and Precise" — subtle, never pill-shaped
+     except status/tag/graph-node elements. ------------------------------ */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* ---- Layout constants ------------------------------------------------
+     Sidebar is a hover-expand icon rail (collapsed 80px, expands to
+     256px as a floating overlay — it does not reflow content). ---------- */
+  --spacing-sidebar-collapsed: 5rem;
+  --spacing-sidebar-expanded: 16rem;
+  --spacing-topbar: 4rem;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+    /* Clearly larger overall scale app-wide (1.5x the original): bumps
+       every rem-based Tailwind utility (padding, gap, radius, non-
+       arbitrary sizing) without touching the scroll-linked hero's pixel
+       math. */
+    font-size: 150%;
+  }
+
+  body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 20px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-muted);
+    color: var(--color-text-primary);
+  }
+
+  /* Visible, precise focus ring — never suppressed. */
+  :focus-visible {
+    outline: 1.5px solid var(--color-accent);
+    outline-offset: 1.5px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 999px;
+    border: 2px solid var(--color-bg-base);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+  }
+}
+
+/* ==========================================================================
+   UTILITIES
+   Small, composable primitives reused across components — the recurring
+   visual devices of Obsidian Command: glass panels, glow elevation, the
+   hairline gradient divider, and the severity status rail.
+   ========================================================================== */
+@layer utilities {
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Data/label typography per DESIGN.md's label-caps + data-mono specs.
+     Deliberately NOT named `text-*` — tailwind-merge treats any two
+     `text-*`-prefixed classes passed to the same cn() call as competing
+     "text color" utilities and silently drops one, which ate these two
+     every time they were combined with a `text-[var(--color-*)]` color
+     class (which is always, since these presets don't set color). */
+  .label-caps {
+    font-family: var(--font-mono);
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .data-mono {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* The status rail: a colored left edge used on panels, table rows, and
+     the active nav item to encode severity — the one recurring severity
+     device of the whole system. */
+  .status-rail {
+    border-left: 3px solid var(--rail-color, var(--color-border-strong));
+  }
+
+  /* Glassmorphic surface: semi-transparent panel + heavy backdrop blur,
+     per DESIGN.md's Elevation & Depth spec (10-20% opacity, 40px blur). */
+  .glass-panel {
+    background: rgb(10 10 10 / 55%);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgb(255 255 255 / 8%);
+  }
+
+  /* Active glow: interactive/"problem area" elevation via light-emissive
+     outer glow instead of a drop shadow. Color supplied via --glow-color. */
+  .glow-active {
+    box-shadow: 0 0 20px 0 var(--glow-color, rgb(0 240 255 / 45%));
+  }
+
+  .glow-hover {
+    transition:
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+  .glow-hover:hover {
+    box-shadow: 0 0 20px 0 var(--glow-color, rgb(0 240 255 / 35%));
+  }
+
+  /* Ultra-thin gradient divider — separates sections without a hard edge. */
+  .divider-fade {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-border-strong), transparent);
+  }
+
+  /* One subtle entrance used sparingly on the marketing hero/preview —
+     not a general-purpose animation utility. */
+  .animate-fade-up {
+    animation: fade-up 0.5s ease-out both;
+  }
+
+  /* Route change: the new page fades in. No fill mode, so the page's own
+     style is fully visible; if the animation can't run, nothing stays hidden. */
+  .page-enter {
+    animation: page-enter 0.22s ease-out;
+  }
+
+  /* Opt-in card depth: a small hover lift + border/glow shift, for the
+     handful of genuinely card-like, clickable surfaces (service cards,
+     action cards, pricing tiers) — never applied to dense operational
+     panels/tables, which stay flat per Panel's own "not a card" contract. */
+  .panel-interactive {
+    transition:
+      transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .panel-interactive:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: 0 12px 32px -12px rgb(0 0 0 / 60%);
+  }
+
+  /* Flowing signal: an animated dash traveling along an SVG stroke, used on
+     dependency-graph edges and the root-cause propagation map so causal
+     connections read as active data flow rather than a static diagram. */
+  .flow-line {
+    stroke-dasharray: 4 6;
+    animation: flow-dash 1.1s linear infinite;
+  }
+  .flow-line-slow {
+    stroke-dasharray: 3 9;
+    animation: flow-dash 2.4s linear infinite;
+  }
+
+  /* One-time SVG path "draw-in" — pairs with `pathLength="1"` on the
+     element so the animation duration reads the same regardless of the
+     path's actual geometric length. */
+  .draw-in {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Faint fixed technical grid used behind a hero panel for atmosphere —
+     controlled, not decorative clutter: 64px cells, near-invisible lines. */
+  .grid-atmosphere {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 3%) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 3%) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* System Awakening's title reveal: driven by a `--glitch` custom property
+     (0..1, set from a scroll-linked Framer Motion value in
+     SystemAwakening.tsx) rather than a fire-once @keyframes animation, so
+     scrolling back up genuinely un-forms the title instead of the effect
+     only ever playing forward once. Peaks mid-transition (RGB split,
+     blur, skew) then settles to a clean glow at --glitch: 0. */
+  .title-glitch {
+    --glitch: 0;
+    filter: blur(calc(var(--glitch) * 5px));
+    transform: translateX(calc(var(--glitch) * -5px)) skewX(calc(var(--glitch) * -2.5deg));
+    text-shadow:
+      calc(var(--glitch) * 6px) 0 0 var(--color-secondary),
+      calc(var(--glitch) * -6px) 0 0 var(--color-accent),
+      0 0 calc(24px - var(--glitch) * 10px) var(--color-accent);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* The System Awakening hero's atmospheric scanline sweep — a single
+   thin highlight line drifting down the frame. Applied to a repeating
+   background-image rather than a moving element so it tiles seamlessly;
+   the component itself only mounts this under normal motion. */
+@keyframes scanline-drift {
+  from {
+    background-position-y: 0;
+  }
+  to {
+    background-position-y: 100vh;
+  }
+}
+
+@keyframes draw-in {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes boot-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .animate-fade-up,
+  .flow-line,
+  .flow-line-slow,
+  .draw-in {
+    animation: none;
+  }
+  .draw-in {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+  .panel-interactive {
+    transition: none;
+  }
+  .title-glitch {
+    filter: none;
+    transform: none;
+    text-shadow: 0 0 20px var(--color-accent);
+  }
+}
