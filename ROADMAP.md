@@ -4,7 +4,7 @@ Small, real improvements, one at a time. Each item is a self-contained change wi
 (tests run before every commit). Ticked items are done.
 
 ## Security (from SECURITY-AUDIT.md, the remaining Low items)
-- [ ] L1: sign-up doesn't reveal whether an email is already registered
+- [x] L1: sign-up doesn't reveal whether an email is already registered (when email is set up)
 - [ ] L3: at most 3 live-update connections per user
 - [ ] L4: limit Razorpay order creation (10 per user per hour)
 - [ ] L6: demo shop (`demo/demo-shop.js`) listens on 127.0.0.1 only

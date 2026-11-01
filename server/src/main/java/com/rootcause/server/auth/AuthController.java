@@ -91,7 +91,20 @@ public class AuthController {
                                                jakarta.servlet.http.HttpServletResponse response) {
         throttle.checkSignup(http.getRemoteAddr());
         // When this server can send email, the new account must prove it owns the address first.
-        User user = authService.signup(request, mail.isConfigured());
+        User user;
+        try {
+            user = authService.signup(request, mail.isConfigured());
+        } catch (EmailAlreadyExistsException e) {
+            if (!mail.isConfigured()) {
+                throw e; // without email there's no other way to tell the person
+            }
+            // Don't reveal that the email has an account: answer exactly like a new sign-up ("check your
+            // email"), and tell the real owner by email instead.
+            throttle.signedUp(http.getRemoteAddr());
+            warnExistingOwner(request.email(), http.getRemoteAddr());
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(AuthResponse.needsVerification(jwtService.generateVerifyTicket(java.util.UUID.randomUUID())));
+        }
         throttle.signedUp(http.getRemoteAddr());
         // Every new account starts with the sample shop, so each section has something to show.
         try {
@@ -114,9 +127,16 @@ public class AuthController {
     @PostMapping("/verify-email")
     public ResponseEntity<?> verifyEmail(@RequestBody VerifyRequest request, jakarta.servlet.http.HttpServletRequest http,
                                          jakarta.servlet.http.HttpServletResponse response) {
-        Optional<User> found = verifyTicketUser(request == null ? null : request.ticket());
-        if (found.isEmpty()) {
+        java.util.UUID ticketId = request == null || request.ticket() == null
+                ? null : jwtService.parseVerifyTicket(request.ticket());
+        if (ticketId == null) {
             return ticketExpired();
+        }
+        Optional<User> found = authService.findUser(ticketId);
+        if (found.isEmpty()) {
+            // The sign-up was for an email that already had an account: no code exists, and the answer
+            // looks exactly like a wrong code.
+            throw new InvalidCredentialsException(AuthService.WRONG_VERIFY_CODE);
         }
         String account = emailKey(found.get().getEmail());
         throttle.check(account, http.getRemoteAddr());
@@ -141,19 +161,38 @@ public class AuthController {
     @PostMapping("/verify-email/resend")
     public ResponseEntity<?> resendVerification(@RequestBody ResendRequest request,
                                                 jakarta.servlet.http.HttpServletRequest http) {
-        Optional<User> found = verifyTicketUser(request == null ? null : request.ticket());
-        if (found.isEmpty()) {
+        java.util.UUID ticketId = request == null || request.ticket() == null
+                ? null : jwtService.parseVerifyTicket(request.ticket());
+        if (ticketId == null) {
             return ticketExpired();
         }
-        if (!found.get().isEmailVerified()) {
+        // For a sign-up with an already-registered email there is no account behind the ticket:
+        // the same answer, so it can't be told apart.
+        Optional<User> found = authService.findUser(ticketId);
+        if (found.isPresent() && !found.get().isEmailVerified()) {
             sendVerificationCode(found.get(), http.getRemoteAddr(), false);
         }
         return ResponseEntity.ok(Map.of("message", "We've sent a new code. Check your inbox (and spam folder)."));
     }
 
-    private Optional<User> verifyTicketUser(String ticket) {
-        java.util.UUID id = ticket == null ? null : jwtService.parseVerifyTicket(ticket);
-        return id == null ? Optional.empty() : authService.findUser(id);
+    /** Someone tried to sign up with an email that already has an account: tell its owner (within the email limits). */
+    private void warnExistingOwner(String rawEmail, String address) {
+        String account = emailKey(rawEmail);
+        try {
+            throttle.checkEmail(account, address);
+        } catch (LoginThrottle.TooManyAttemptsException e) {
+            return;
+        }
+        throttle.emailSent(account, address);
+        try {
+            mail.send(account, "Someone tried to create an account with your email",
+                    "Someone just tried to sign up to Root-Cause Engine with this email address, which already "
+                            + "has an account.\n\nIf it was you: log in instead, or use \"Forgot password\" if you "
+                            + "don't remember your password.\nIf it wasn't you: nothing changed and you can ignore "
+                            + "this email.");
+        } catch (RuntimeException ignored) {
+            // Best effort; the answer to the sign-up is the same either way.
+        }
     }
 
     private static ResponseEntity<?> ticketExpired() {

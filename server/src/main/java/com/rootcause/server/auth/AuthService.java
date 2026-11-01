@@ -49,6 +49,9 @@ public class AuthService {
     /** Checked against when the email is unknown, so a wrong email takes as long as a wrong password. */
     private final String dummyHash;
 
+    /** The answer to a wrong confirmation code (also used where no code exists, so the two look the same). */
+    public static final String WRONG_VERIFY_CODE = "That code isn't right. Check the newest email from us.";
+
     /** How long an email-verification code stays valid. */
     private static final long VERIFY_CODE_TTL_MINUTES = 30;
     private static final java.security.SecureRandom RANDOM = new java.security.SecureRandom();
@@ -102,7 +105,7 @@ public class AuthService {
         if (typed.isEmpty() || !java.security.MessageDigest.isEqual(
                 fingerprint(typed).getBytes(java.nio.charset.StandardCharsets.UTF_8),
                 user.getVerifyCode().getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
-            throw new InvalidCredentialsException("That code isn't right. Check the newest email from us.");
+            throw new InvalidCredentialsException(WRONG_VERIFY_CODE);
         }
         user.setEmailVerified(true);
         user.setVerifyCode(null);

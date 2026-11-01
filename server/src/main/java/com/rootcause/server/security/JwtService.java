@@ -89,9 +89,14 @@ public class JwtService {
      * minutes). Like the two-step ticket, it can never be used as a login token.
      */
     public String generateVerifyTicket(User user) {
+        return generateVerifyTicket(user.getId());
+    }
+
+    /** A verification ticket for an id that may belong to no account (see AuthController.signup). */
+    public String generateVerifyTicket(java.util.UUID id) {
         Date now = new Date();
         return Jwts.builder()
-                .subject(user.getId().toString())
+                .subject(id.toString())
                 .claim("purpose", "verify-email")
                 .issuedAt(now)
                 .expiration(new Date(now.getTime() + 30 * 60 * 1000))
