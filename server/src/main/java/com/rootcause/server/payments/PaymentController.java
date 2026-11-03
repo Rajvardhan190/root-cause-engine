@@ -34,6 +34,8 @@ import java.util.UUID;
 public class PaymentController {
 
     private static final String CURRENCY = "INR";
+    /** Orders a user may start per hour; a real customer needs one or two, a script would make thousands. */
+    static final int MAX_ORDERS_PER_HOUR = 10;
 
     private final PlanRepository plans;
     private final PaymentRepository payments;
@@ -55,6 +57,14 @@ public class PaymentController {
     @PostMapping("/order")
     public ResponseEntity<?> createOrder(@AuthenticationPrincipal User user,
                                          @Valid @RequestBody OrderRequest request) {
+        // Every order is a call to Razorpay and a row here, so a script can't create them endlessly.
+        long recent = payments.countByUserIdAndCreatedAtAfter(user.getId(),
+                java.time.Instant.now().minus(java.time.Duration.ofHours(1)));
+        if (recent >= MAX_ORDERS_PER_HOUR) {
+            return error(HttpStatus.TOO_MANY_REQUESTS, "too_many_orders",
+                    "You've started " + MAX_ORDERS_PER_HOUR + " payments in the last hour. Please wait a while "
+                            + "and try again, or contact us if a payment went wrong.");
+        }
         if (!razorpay.isConfigured()) {
             return error(HttpStatus.SERVICE_UNAVAILABLE, "payments_not_configured",
                     "Payments aren't set up yet. The Razorpay keys are missing on the server.");

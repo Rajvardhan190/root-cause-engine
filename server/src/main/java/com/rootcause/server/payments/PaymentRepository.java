@@ -14,4 +14,7 @@ public interface PaymentRepository extends JpaRepository<PaymentEntity, UUID> {
 
     /** All of the user's successful payments, oldest first (to add up early renewals). */
     java.util.List<PaymentEntity> findByUserIdAndStatusOrderByPaidAtAsc(UUID userId, String status);
+
+    /** How many orders the user started since a moment (paid or not). */
+    long countByUserIdAndCreatedAtAfter(UUID userId, java.time.Instant since);
 }
