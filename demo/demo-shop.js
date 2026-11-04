@@ -19,6 +19,9 @@ const http = require("http");
 const net = require("net");
 
 const PORTS = { control: 9000, website: 9001, backend: 9002, database: 9003 };
+// Only this computer can reach the shop: its buttons have no login, so nobody else on the same
+// Wi-Fi should be able to open them.
+const HOST = "127.0.0.1";
 
 // Whether each part is switched ON. The backend and website can also fail
 // because of something they depend on, which is shown on the control page.
@@ -37,7 +40,7 @@ function startDatabase() {
     socket.end();
   });
   dbServer.on("error", (err) => console.error("database error:", err.message));
-  dbServer.listen(PORTS.database);
+  dbServer.listen(PORTS.database, HOST);
 }
 
 function stopDatabase() {
@@ -165,7 +168,7 @@ for (const [name, server] of [["website", website], ["backend", backend], ["cont
     console.error("Is the demo already running in another window?");
     process.exit(1);
   });
-  server.listen(PORTS[name]);
+  server.listen(PORTS[name], HOST);
 }
 
 console.log("");

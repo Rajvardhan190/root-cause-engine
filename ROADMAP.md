@@ -7,7 +7,7 @@ Small, real improvements, one at a time. Each item is a self-contained change wi
 - [x] L1: sign-up doesn't reveal whether an email is already registered (when email is set up)
 - [x] L3: at most 3 live-update connections per user (oldest closes; 25 for the shared demo; 2000 in total)
 - [x] L4: limit Razorpay order creation (10 per user per hour)
-- [ ] L6: demo shop (`demo/demo-shop.js`) listens on 127.0.0.1 only
+- [x] L6: demo shop (`demo/demo-shop.js`) listens on 127.0.0.1 only
 - [ ] L7: remove unused code (`TeamManagementPanel`, unused mock data)
 - [ ] L8: BCrypt cost 12
 - [ ] L9: random suffix for status-page links
