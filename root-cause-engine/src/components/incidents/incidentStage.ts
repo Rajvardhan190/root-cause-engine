@@ -29,8 +29,8 @@ export interface IncidentStage {
  *
  * This deliberately does NOT invent intermediate timestamps or a
  * reconstructed sequence — it's the incident's CURRENT position on the
- * spectrum. The real chronological reconstruction lives on the Root
- * Cause page's `FailureTimeline`, built from actual signal timestamps.
+ * spectrum. The real chronological reconstruction is the timeline on the
+ * Root Cause page, built from actual check and signal timestamps.
  */
 export function getIncidentStage(incident: Incident): IncidentStage {
   let index: StageIndex;

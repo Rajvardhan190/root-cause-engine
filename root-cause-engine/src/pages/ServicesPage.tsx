@@ -34,9 +34,8 @@ type ViewMode = "simple" | "detailed";
 /**
  * Service inventory: a master/detail view over every instrumented service.
  * Data flows through `useServices` -> `services/servicesApi.ts` ->
- * `data/services-mock.ts`, the same layering the rest of the app will use
- * once real telemetry replaces the fixtures — this page doesn't import
- * mock data directly.
+ * the backend (`/api/services`). Pages never call the API directly, so
+ * the data layer stays in one place.
  *
  * The selected service is mirrored into the `?service=` search param, so
  * other pages (Overview, Incidents, Dependencies, Root Cause) can deep

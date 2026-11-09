@@ -2,17 +2,17 @@ import type { Signal } from "../types/overview";
 
 /**
  * Canonical raw signal feed for the whole app — every service's
- * `recentActivity` (see `services-mock.ts`) is filtered from this same
+ * `recentActivity` is filtered from this same
  * list by `source`, and the Overview page's "Recent Signals" panel and
  * the Root Cause investigation both read from it too. One feed, several
  * views, so there's nothing to keep in sync by hand.
  *
- * `source` is always a canonical service id (see `services-mock.ts`), the
+ * `source` is always a canonical service id, the
  * same way a real metrics/log backend would tag events by service id
  * rather than a display name.
  *
  * The first eight entries tell the same incident story used by
- * `overview-mock.ts`: a Postgres connection pool saturates, which slows
+ * the marketing product preview: a Postgres connection pool saturates, which slows
  * payment-service, which spikes checkout-api's error rate. The rest are
  * unrelated background signals from otherwise-healthy services, so
  * per-service activity feeds don't read as empty.

@@ -7,7 +7,7 @@ import type { Incident } from "../types/overview";
  * from this one array so an incident id means the same thing everywhere.
  *
  * The three active incidents tell one coherent story (the same one
- * `signals-mock.ts` and `services-mock.ts` reflect): a Postgres connection
+ * `signals-mock.ts` reflects): a Postgres connection
  * pool saturates, which slows payment-service, which spikes checkout-api's
  * error rate. The rest are resolved incidents from the past few weeks,
  * included so the Incidents page's filtering/sorting has something real

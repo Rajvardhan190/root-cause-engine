@@ -58,8 +58,8 @@ interface ServicesSummaryHeaderProps {
 
 /**
  * Top-of-page banner for the Services inventory: overall status + refresh,
- * followed by headline counts. Mirrors the Overview page's
- * SystemHealthHeader so the two pages read as one product, but "Refresh"
+ * followed by headline counts. Matches the look of the Overview page
+ * header so the two pages read as one product, but "Refresh"
  * here actually re-runs the data-layer fetch (see useServices) rather than
  * just re-stamping a timestamp.
  */

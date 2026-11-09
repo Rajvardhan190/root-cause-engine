@@ -8,7 +8,7 @@ Small, real improvements, one at a time. Each item is a self-contained change wi
 - [x] L3: at most 3 live-update connections per user (oldest closes; 25 for the shared demo; 2000 in total)
 - [x] L4: limit Razorpay order creation (10 per user per hour)
 - [x] L6: demo shop (`demo/demo-shop.js`) listens on 127.0.0.1 only
-- [ ] L7: remove unused code (`TeamManagementPanel`, unused mock data)
+- [x] L7: remove unused code (21 files nothing imported: old panels, mock data, unused UI pieces)
 - [ ] L8: BCrypt cost 12
 - [ ] L9: random suffix for status-page links
 - [ ] L10: rate limit for "Explore the live demo"

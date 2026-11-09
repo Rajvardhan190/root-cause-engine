@@ -10,7 +10,7 @@ import { useLogs } from "../hooks/useLogs";
 /**
  * System-wide structured log stream: search across message/service/request
  * id, plus service and level filters. Backed by `useLogs` ->
- * `services/logsApi.ts` -> `data/logs-mock.ts`.
+ * `services/logsApi.ts` -> the backend (`/api/logs`).
  *
  * Honors an incoming `?service=` param (e.g. a "View logs" link from the
  * Services page) by pre-selecting that service filter.

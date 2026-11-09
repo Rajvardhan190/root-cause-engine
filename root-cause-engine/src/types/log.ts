@@ -21,7 +21,7 @@ export const LOG_LEVEL_LABEL: Record<LogLevel, string> = {
 
 /**
  * A single structured log line. `service` is always a canonical service
- * id (see `data/services-mock.ts`) so logs can be filtered/joined with
+ * id so logs can be filtered/joined with
  * services, incidents, and signals the same way everywhere else in the app.
  */
 export interface LogEntry {

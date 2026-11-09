@@ -27,9 +27,9 @@ export const SERVICE_CATEGORY_LABEL: Record<ServiceCategory, string> = {
  * both the list view and the detail view.
  *
  * Every field here is something a real APM/metrics backend would actually
- * report, on purpose: the goal is that swapping the fixture data in
- * `data/services-mock.ts` for a real telemetry source later requires no
- * changes to this type or to any component that consumes it.
+ * report, on purpose: the backend (`/api/services`) fills it from real
+ * checks and app reports, with no changes needed to this type or to any
+ * component that consumes it.
  */
 export interface Service {
   id: string;
