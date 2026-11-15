@@ -113,7 +113,7 @@ public class AuthService {
         return userRepository.save(user);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public User authenticate(LoginRequest request) {
         String email = normalizeEmail(request.email());
 
@@ -129,6 +129,11 @@ public class AuthService {
 
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new InvalidCredentialsException("Incorrect email or password.");
+        }
+        // The password is known right now, so an older, weaker hash can be replaced quietly.
+        if (passwordEncoder.upgradeEncoding(user.getPasswordHash())) {
+            user.setPasswordHash(passwordEncoder.encode(request.password()));
+            user = userRepository.save(user);
         }
         return user;
     }

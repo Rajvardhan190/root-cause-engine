@@ -48,9 +48,16 @@ public class SecurityConfig {
                 .toList();
     }
 
+    /**
+     * BCrypt with cost 12 (4,096 rounds; the default 10 is 1,024): each guess against a stolen
+     * password hash costs an attacker about 4 times more, while a login still takes a fraction of a
+     * second. Older cost-10 hashes keep working and are upgraded at the next login (AuthService).
+     */
+    public static final int BCRYPT_COST = 12;
+
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+        return new BCryptPasswordEncoder(BCRYPT_COST);
     }
 
     @Bean
