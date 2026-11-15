@@ -12,6 +12,9 @@ public interface IncidentRepository extends JpaRepository<IncidentEntity, String
     @Query("select i from IncidentEntity i order by i.displayOrder")
     List<IncidentEntity> findAllOrdered();
 
+    /** Incidents of these services only (one account's), in the same stable order. */
+    List<IncidentEntity> findByServiceIdInOrderByDisplayOrder(java.util.Collection<String> serviceIds);
+
     /** Incidents for one service, in the same stable order. */
     List<IncidentEntity> findByServiceIdOrderByDisplayOrder(String serviceId);
 

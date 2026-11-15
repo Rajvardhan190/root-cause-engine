@@ -62,8 +62,12 @@ public class IncidentController {
     @GetMapping
     public List<IncidentDto> all(@RequestParam(required = false) String serviceId) {
         Set<String> mine = services.ownedIds();
+        if (mine.isEmpty()) {
+            return List.of();
+        }
+        // Ask the database for this account's incidents only (not everyone's, filtered here).
         List<IncidentEntity> list = (serviceId == null || serviceId.isBlank())
-                ? repository.findAllOrdered()
+                ? repository.findByServiceIdInOrderByDisplayOrder(mine)
                 : repository.findByServiceIdOrderByDisplayOrder(serviceId);
         // The plan decides how far back the history goes (Free: 7 days).
         java.time.Instant since = plans.incidentHistoryStart();

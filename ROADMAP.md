@@ -15,6 +15,9 @@ Small, real improvements, one at a time. Each item is a self-contained change wi
 - [ ] Spring Boot 4.x upgrade plan (investigate, then upgrade)
 
 ## Tests
+- [x] Load test up to 2,000 simultaneous users (load-test/LOAD-TEST.md), with the fixes it found
+- [ ] Attack simulation (penetration test) against the running app
+- [ ] Incident response plan (INCIDENT-RESPONSE.md)
 - [ ] Unit tests for `SampleData` (ids per account, remove/add back)
 - [ ] Tests for `PlanService` limits with sample services
 - [ ] Frontend: first component tests (Vitest) for `PricingPage` and `PlansPage`
