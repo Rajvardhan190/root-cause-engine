@@ -77,7 +77,7 @@ export function MetricCorrelationInsight({ system, serviceMetrics, serviceName }
     <Panel rail="critical" className="flex flex-col">
       <PanelHeader>
         <h2 className="text-[19.5px] font-medium text-[var(--color-text-primary)]">Correlation Detected</h2>
-        <span className="rounded-xs bg-[var(--color-critical-muted)] px-1.5 py-0.5 font-mono text-[16px] uppercase tracking-wider text-[var(--color-critical-strong)]">
+        <span className="rounded-xs bg-[var(--color-critical-muted)] px-1.5 py-0.5 font-medium text-[16px] text-[var(--color-critical-strong)]">
           Live
         </span>
       </PanelHeader>
@@ -120,7 +120,7 @@ export function MetricCorrelationInsight({ system, serviceMetrics, serviceName }
               fill="var(--color-critical)"
               initial={{ opacity: 0.05 }}
               animate={prefersReducedMotion ? { opacity: 0.05 } : { opacity: [0.04, 0.09, 0.04] }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+              transition={{ duration: 2.4, repeat: 2, ease: "easeInOut" }}
             />
             <path d={normalizedPath(system.cpu.points)} fill="none" stroke="var(--color-info)" strokeWidth={1.5} pathLength={1} className="draw-in" />
             <path
@@ -182,7 +182,7 @@ function ChainStep({ label, color, from, to, unit }: { label: string; color: str
 
 function Legend({ color, label }: { color: string; label: string }) {
   return (
-    <span className="flex items-center gap-1.5 font-mono text-[15px] uppercase tracking-wide text-[var(--color-text-muted)]">
+    <span className="flex items-center gap-1.5 font-medium text-[15px] text-[var(--color-text-muted)]">
       <span className="h-[2px] w-3 rounded-full" style={{ backgroundColor: color }} />
       {label}
     </span>

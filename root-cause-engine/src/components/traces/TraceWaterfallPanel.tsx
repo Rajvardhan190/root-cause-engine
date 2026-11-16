@@ -43,15 +43,15 @@ const TEXT_STRONG: Record<Status, string> = {
 
 /** Glow color for a "problem" span's bar — matches its status hue, not just a generic highlight. */
 const GLOW_COLOR: Record<Status, string> = {
-  healthy: "rgb(0 249 144 / 45%)",
-  warning: "rgb(208 91 255 / 55%)",
-  critical: "rgb(255 0 60 / 55%)",
-  info: "rgb(0 240 255 / 45%)",
-  unknown: "rgb(107 107 107 / 40%)",
+  healthy: "var(--color-healthy)",
+  warning: "var(--color-warning)",
+  critical: "var(--color-critical)",
+  info: "var(--color-info)",
+  unknown: "var(--color-unknown)",
 };
 
 /** Fixed label-column width shared by the ruler and every span row so ticks and bars stay pixel-aligned. */
-const ROW_GRID = "210px minmax(220px, 1fr)";
+const ROW_GRID = "minmax(250px, 2fr) minmax(220px, 3fr)";
 const TICKS = [0, 0.25, 0.5, 0.75, 1];
 
 function StatTile({
@@ -117,7 +117,7 @@ function SpanRow({ span, totalDurationMs, serviceName, highlight, isSelected, on
       transition={{ duration: 0.3, ease: EASE_OUT, delay }}
       className={cn(
         "grid w-full items-center gap-3 rounded-xs px-2 py-1.5 text-left transition-colors",
-        isSelected ? "bg-[var(--color-accent-muted)]" : "hover:bg-[var(--color-bg-raised)]",
+        isSelected ? "bg-[var(--color-bg-raised)] outline outline-1 outline-[var(--color-accent)]" : "hover:bg-[var(--color-bg-raised)]",
       )}
       style={{ gridTemplateColumns: ROW_GRID }}
     >
@@ -127,8 +127,8 @@ function SpanRow({ span, totalDurationMs, serviceName, highlight, isSelected, on
             <span className="shrink-0 font-mono text-[15px] text-[var(--color-text-muted)]">&#8627;</span>
           )}
           <StatusDot status={span.status} pulse={highlight === "problem"} className="shrink-0" />
-          <span className="truncate data-mono text-[17px] text-[var(--color-text-primary)]">{serviceName}</span>
-          <span className={cn("ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[16px]", labelColor)}>
+          <span className="min-w-0 flex-1 truncate data-mono text-[17px] text-[var(--color-text-primary)]">{serviceName}</span>
+          <span className={cn("ml-auto flex min-w-0 shrink items-center gap-1 whitespace-nowrap font-mono text-[16px]", labelColor)}>
             {highlight === "problem" && <AlertTriangle size={15} strokeWidth={2} />}
             {highlight === "dominant" && <Flame size={15} strokeWidth={2} />}
             {formatDuration(span.durationMs)}
@@ -199,8 +199,7 @@ function SpanDetailPanel({
     <div className="flex h-full flex-col gap-3 overflow-y-auto border-[var(--color-border)] p-4 xl:w-72 xl:shrink-0 xl:border-l">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="label-caps text-[var(--color-text-muted)]">Span detail</p>
-          <h3 className="mt-0.5 truncate text-[21px] font-medium text-[var(--color-text-primary)]">{serviceName}</h3>
+          <h3 className="truncate text-[21px] font-medium text-[var(--color-text-primary)]">{serviceName}</h3>
           <p className="mt-0.5 truncate font-mono text-[17px] text-[var(--color-text-secondary)]">{span.operation}</p>
         </div>
         <button
@@ -331,13 +330,13 @@ export function TraceWaterfallPanel({ trace, serviceById }: TraceWaterfallPanelP
     <Panel className="flex h-full flex-col">
       <PanelHeader className="flex-col items-start gap-2 sm:flex-row sm:items-center">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-[21px] font-medium text-[var(--color-text-primary)]">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 className="text-[21px] font-medium leading-snug text-[var(--color-text-primary)]">
               {trace.operation}
             </h2>
-            <span className="data-mono text-[16.5px] text-[var(--color-text-muted)]">{trace.id}</span>
+            <span className="data-mono block text-[16.5px] leading-snug text-[var(--color-secondary)]">{trace.id}</span>
           </div>
-          <p className="mt-0.5 data-mono text-[17px] text-[var(--color-text-secondary)]">
+          <p className="mt-2 data-mono text-[17px] leading-snug text-[var(--color-text-secondary)]">
             {trace.rootService} · {formatDuration(trace.totalDurationMs)} total · {trace.timestamp}
           </p>
         </div>
@@ -357,7 +356,7 @@ export function TraceWaterfallPanel({ trace, serviceById }: TraceWaterfallPanelP
 
       <PanelBody className="flex flex-1 flex-col gap-0 overflow-hidden p-0 xl:flex-row">
         <div key={trace.id} className="flex-1 overflow-auto p-4">
-          <div className="min-w-[560px]">
+          <div className="min-w-[620px]">
             <div className="mb-1.5 grid items-center gap-3 px-2" style={{ gridTemplateColumns: ROW_GRID }}>
               <span className="label-caps text-[var(--color-text-muted)]">Service / operation</span>
               <div className="relative h-4">

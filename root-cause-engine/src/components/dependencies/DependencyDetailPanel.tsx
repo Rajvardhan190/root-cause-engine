@@ -42,11 +42,11 @@ function EdgeRow({
           <span className="text-[19.5px] font-medium text-[var(--color-text-primary)]">
             {other?.name ?? otherServiceId}
           </span>
-          <span className="rounded-xs border border-[var(--color-border-strong)] px-1.5 py-0.5 font-mono text-[15px] uppercase tracking-wide text-[var(--color-text-muted)]">
+          <span className="rounded-xs border border-[var(--color-border-strong)] px-1.5 py-0.5 font-medium text-[15px] text-[var(--color-text-muted)]">
             {KIND_LABEL[edge.kind]}
           </span>
           {edge.critical && (
-            <span className="rounded-xs bg-[var(--color-critical-muted)] px-1.5 py-0.5 font-mono text-[15px] uppercase tracking-wide text-[var(--color-critical-strong)]">
+            <span className="rounded-xs bg-[var(--color-critical-muted)] px-1.5 py-0.5 font-medium text-[15px] text-[var(--color-critical-strong)]">
               Critical path
             </span>
           )}

@@ -110,7 +110,7 @@ export function DependencyGraph({ services, edges, selectedId, onSelectService }
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
         <p className="data-mono text-[17px] text-[var(--color-text-secondary)]">
           {selectedService?.name ?? selectedId}
-          <span className="text-[var(--color-text-muted)]"> — chain of {Math.max(chainSize, 0)} services</span>
+          <span className="text-[var(--color-text-muted)]"> (chain of {Math.max(chainSize, 0)} services)</span>
         </p>
         {isFailing && (
           <p className="data-mono flex items-center gap-1.5 text-[16.5px] text-[var(--color-critical-strong)]">
@@ -182,10 +182,9 @@ export function DependencyGraph({ services, edges, selectedId, onSelectService }
                   key={`pulse-${edge.id}`}
                   r={3}
                   fill="var(--color-critical)"
-                  style={{ filter: "drop-shadow(0 0 5px var(--color-critical))" }}
                   initial={{ cx: x1, cy: y1, opacity: 0 }}
                   animate={{ cx: [x1, x2], cy: [y1, y2], opacity: [0, 1, 1, 0] }}
-                  transition={{ duration: 1.1, repeat: Infinity, ease: "linear", delay: hop * 0.35 }}
+                  transition={{ duration: 1.1, repeat: 2, ease: "linear", delay: hop * 0.35 }}
                 />
               );
             })}
@@ -225,7 +224,7 @@ export function DependencyGraph({ services, edges, selectedId, onSelectService }
                       ? { opacity: 0.6 }
                       : { opacity: [0.6, 0, 0.6], scale: [1, 1.3, 1] }
                   }
-                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+                  transition={{ duration: 1.8, repeat: 2, ease: "easeOut" }}
                   style={{ transformOrigin: `${NODE_W / 2}px ${NODE_H / 2}px` }}
                 />
               )}
@@ -236,7 +235,6 @@ export function DependencyGraph({ services, edges, selectedId, onSelectService }
                 fill="var(--color-bg-raised)"
                 stroke={color}
                 strokeWidth={selected ? 2 : 1}
-                style={selected ? { filter: `drop-shadow(0 0 8px ${color})` } : undefined}
               />
               <circle cx={14} cy={NODE_H / 2} r={3.5} fill={color} />
               <text

@@ -112,7 +112,7 @@ export function TracesPage() {
         </Panel>
       )}
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[420px_1fr]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,440px)_minmax(0,1fr)] xl:items-start">
         <TraceListPanel traces={filtered} selectedId={selected?.id ?? null} onSelect={setSelectedId} />
         <TraceWaterfallPanel trace={selected} serviceById={serviceById} />
       </div>
