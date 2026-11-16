@@ -25,7 +25,7 @@ interface Capability {
   state: "live" | "soon";
 }
 
-const CAPABILITIES: Capability[] = [
+export const CAPABILITIES: Capability[] = [
   {
     icon: Plug,
     title: "Connect your whole setup",
@@ -89,7 +89,7 @@ const CAPABILITIES: Capability[] = [
   },
 ];
 
-const STEPS = [
+export const STEPS = [
   {
     number: "01",
     title: "Connect",
@@ -112,7 +112,7 @@ const STEPS = [
   },
 ];
 
-const SECURITY = [
+export const SECURITY = [
   {
     title: "API keys are stored hashed",
     description: "Your app's key is shown once. Only a one-way hash is kept, so a leaked database reveals no working keys.",
@@ -131,7 +131,7 @@ const SECURITY = [
   },
 ];
 
-const ROADMAP: { heading: string; items: string[] }[] = [
+export const ROADMAP: { heading: string; items: string[] }[] = [
   {
     heading: "Live now",
     items: [
@@ -156,14 +156,14 @@ const ROADMAP: { heading: string; items: string[] }[] = [
   },
 ];
 
-const BUILT_WITH = ["Spring Boot", "React", "TypeScript", "PostgreSQL", "JWT security", "Vite"];
+export const BUILT_WITH = ["Spring Boot", "React", "TypeScript", "PostgreSQL", "JWT security", "Vite"];
 
-/** A section's heading row: the head on the left, its one-line lede beside it. */
+/** A section's heading row: the head on the left, its one-line lede as a `#` comment beside it. */
 function SectionHead({ title, lede }: { title: string; lede?: string }) {
   return (
     <div className="mb-10 grid gap-3 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-10">
-      <h2 className="text-[40px] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--color-text-primary)]">{title}</h2>
-      {lede && <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">{lede}</p>}
+      <h2 className="text-[34px] font-medium leading-[1.12] text-[var(--color-text-primary)] sm:text-[40px]">{title}</h2>
+      {lede && <p className="text-[17px] leading-relaxed text-[var(--color-text-muted)]"># {lede}</p>}
     </div>
   );
 }
@@ -172,15 +172,16 @@ export function MarketingHomePage() {
   const navigate = useNavigate();
   return (
     <div className="flex flex-col">
-      {/* Hero: the claim and the action on the left, one investigation on the right. */}
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pb-16 pt-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12 lg:pb-20 lg:pt-12">
+      {/* Hero, split: the claim and the action on the left, one investigation typed as a session on the right. */}
+      <section className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-5 pb-16 pt-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12 lg:pb-20 lg:pt-12">
         <div className="flex flex-col gap-6">
-          <h1 className="max-w-none text-[44px] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--color-text-primary)] sm:text-[60px]">
+          <h1 className="max-w-none text-[40px] font-medium leading-[1.12] text-[var(--color-text-primary)] sm:text-[54px]">
             Find the root cause.
             <br />
-            <span className="text-[var(--color-text-muted)]">Not just the symptom.</span>
+            <span className="text-[var(--color-accent)]">Not just the symptom.</span>
+            <span aria-hidden="true" className="caret ml-2" />
           </h1>
-          <p className="max-w-[34ch] text-[20px] leading-relaxed text-[var(--color-text-secondary)]">
+          <p className="max-w-[40ch] text-[18px] leading-relaxed text-[var(--color-text-secondary)]">
             Connect your website, backend, server and database. Root-Cause Engine checks them for real, opens
             incidents by itself, and when something breaks, tells you which part most likely failed first and
             what to try.
@@ -194,7 +195,7 @@ export function MarketingHomePage() {
           <button
             type="button"
             onClick={() => navigate("/login")}
-            className="w-fit text-[17.5px] text-[var(--color-text-muted)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
+            className="link-dotted w-fit text-[16px]"
           >
             Already have an account? Log in
           </button>
@@ -202,25 +203,25 @@ export function MarketingHomePage() {
 
         <div className="min-w-0">
           <ProductPreview />
-          <p className="mt-2 text-[14.5px] text-[var(--color-text-muted)]">
-            Preview of the investigation view, shown with sample data.
+          <p className="mt-2 text-[14px] text-[var(--color-text-muted)]">
+            # Preview of the investigation view, shown with sample data.
           </p>
         </div>
       </section>
 
       {/* How the cause is found */}
-      <section className="border-t border-[var(--color-border)] bg-[var(--color-bg-deep)] py-20">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-2">
+      <section className="border-t border-[var(--color-border)] py-20">
+        <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 sm:px-6 lg:grid-cols-2">
           <div className="flex flex-col gap-4">
-            <h2 className="text-[40px] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--color-text-primary)]">
+            <h2 className="text-[34px] font-medium leading-[1.12] text-[var(--color-text-primary)] sm:text-[40px]">
               A red light is a symptom. The cause is further down.
             </h2>
-            <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
+            <p className="text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
               When your website goes down, the real problem is often something it depends on. Root-Cause Engine
               keeps the chain between your parts, so when several things fail, you can tell which one failed first
               and what it took down with it.
             </p>
-            <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
+            <p className="text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
               When several parts fail, it looks at who depends on whom and which failed first, then names the most
               likely cause with the evidence, how sure it is, and what to try. It is a best guess, and it says so.
             </p>
@@ -229,103 +230,115 @@ export function MarketingHomePage() {
         </div>
       </section>
 
-      {/* Capabilities: one surface, nine panels divided by hairlines. */}
-      <section className="py-20">
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+      {/* Capabilities: a reference, one capability per row, like a man page. */}
+      <section className="border-t border-[var(--color-border)] py-20">
+        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6">
           <SectionHead
             title="What it does today, and what is coming"
             lede="Each card is marked, so you always know what works now."
           />
-          <ul className="panels grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="border-t border-[var(--color-border-strong)]">
             {CAPABILITIES.map((cap) => (
-              <li key={cap.title} className="flex flex-col gap-2.5 p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <cap.icon size={20} strokeWidth={1.75} className="text-[var(--color-secondary)]" />
-                  <span
-                    className={cn(
-                      "rounded-sm border px-2 py-0.5 text-[14px] font-medium",
-                      cap.state === "live"
-                        ? "border-[var(--color-border)] bg-[var(--color-healthy-muted)] text-[var(--color-healthy-strong)]"
-                        : "border-dashed border-[var(--color-border-strong)] text-[var(--color-text-muted)]",
-                    )}
-                  >
-                    {cap.state === "live" ? "Live" : "Coming soon"}
-                  </span>
-                </div>
-                <span className="text-[21px] font-medium text-[var(--color-text-primary)]">{cap.title}</span>
-                <span className="text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">{cap.description}</span>
+              <li
+                key={cap.title}
+                className="grid gap-x-8 gap-y-2 border-b border-[var(--color-border)] py-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_auto] md:items-baseline"
+              >
+                <span className="flex items-center gap-3 text-[19px] font-medium text-[var(--color-text-primary)] [font-stretch:112.5%]">
+                  <cap.icon size={18} strokeWidth={1.75} className="shrink-0 text-[var(--color-accent)]" />
+                  {cap.title}
+                </span>
+                <span className="text-[16px] leading-relaxed text-[var(--color-text-secondary)]">{cap.description}</span>
+                <span
+                  className={cn(
+                    "w-fit border px-2 py-0.5 text-[14px]",
+                    cap.state === "live"
+                      ? "border-[var(--color-accent)] bg-[var(--color-accent-muted)] text-[var(--color-accent)]"
+                      : "border-dashed border-[var(--color-border-strong)] text-[var(--color-text-muted)]",
+                  )}
+                >
+                  {cap.state === "live" ? "Live" : "Coming soon"}
+                </span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* How it works: four steps on one rule, like a trail. */}
-      <section className="border-t border-[var(--color-border)] py-20">
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+      {/* How it works: four steps printed like a tool's output, wide numbers parted by rules. */}
+      <section className="border-t border-[var(--color-border)] bg-[var(--color-bg-surface)] py-20">
+        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6">
           <SectionHead
             title="How it works"
             lede={"From “I have a website” to “I can see what’s wrong” in four steps."}
           />
-          <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step, i) => (
-              <li key={step.number} className="flex flex-col gap-2 border-t border-[var(--color-border-strong)] pt-4">
+              <li
+                key={step.number}
+                className={cn(
+                  "flex flex-col gap-3 border-[var(--color-border)] py-5 sm:px-6",
+                  i > 0 && "border-t sm:border-t-0 sm:border-l",
+                  i === 2 && "sm:border-l-0 lg:border-l",
+                )}
+              >
                 <span
                   className={cn(
-                    "text-[28px] font-medium leading-none tracking-[-0.03em]",
-                    i === STEPS.length - 1 ? "text-[var(--color-accent)]" : "text-[var(--color-text-muted)]",
+                    "text-[64px] font-normal leading-none [font-stretch:112.5%]",
+                    i === STEPS.length - 1 ? "text-[var(--color-accent)]" : "text-[var(--color-text-primary)]",
                   )}
                 >
                   {step.number}
                 </span>
-                <span className="text-[21px] font-medium text-[var(--color-text-primary)]">{step.title}</span>
-                <span className="text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">{step.description}</span>
+                <span className="text-[19px] font-medium text-[var(--color-text-primary)]"># {step.title}</span>
+                <span className="text-[16px] leading-relaxed text-[var(--color-text-secondary)]">{step.description}</span>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* Security: a two-column ledger. */}
-      <section className="border-t border-[var(--color-border)] bg-[var(--color-bg-deep)] py-20">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+      {/* Security: a two-column ledger of rows. */}
+      <section className="border-t border-[var(--color-border)] py-20">
+        <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div className="flex flex-col gap-3">
-            <ShieldCheck size={26} strokeWidth={1.75} className="text-[var(--color-secondary)]" />
-            <h2 className="text-[40px] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--color-text-primary)]">
+            <ShieldCheck size={26} strokeWidth={1.75} className="text-[var(--color-accent)]" />
+            <h2 className="text-[34px] font-medium leading-[1.12] text-[var(--color-text-primary)] sm:text-[40px]">
               Built to be careful with your data
             </h2>
           </div>
           <dl className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
             {SECURITY.map((item) => (
-              <div key={item.title} className="flex flex-col gap-1.5 border-t border-[var(--color-border)] py-5">
-                <dt className="text-[21px] font-medium text-[var(--color-text-primary)]">{item.title}</dt>
-                <dd className="text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">{item.description}</dd>
+              <div key={item.title} className="flex flex-col gap-1.5 border-t border-[var(--color-border-strong)] py-5">
+                <dt className="text-[18px] font-medium text-[var(--color-text-primary)]">{item.title}</dt>
+                <dd className="text-[16px] leading-relaxed text-[var(--color-text-secondary)]">{item.description}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      {/* Roadmap */}
-      <section className="py-20">
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+      {/* Roadmap: what is live reads as added lines; the rest as plain lines. */}
+      <section className="border-t border-[var(--color-border)] py-20">
+        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-6">
           <SectionHead title={"Where it is, and where it’s going"} lede="An honest list, so you know what to expect." />
           <div className="panels grid-cols-1 md:grid-cols-3">
             {ROADMAP.map((column, i) => (
-              <div key={column.heading} className="flex flex-col gap-3 p-6">
+              <div key={column.heading} className="flex flex-col">
                 <span
                   className={cn(
-                    "text-[19px] font-medium",
-                    i === 0 ? "text-[var(--color-healthy-strong)]" : "text-[var(--color-text-secondary)]",
+                    "border-b border-[var(--color-border-strong)] px-5 py-3 text-[17px] font-medium",
+                    i === 0 ? "text-[var(--color-accent)]" : "text-[var(--color-text-secondary)]",
                   )}
                 >
                   {column.heading}
                 </span>
-                <ul className="flex flex-col gap-1.5 text-[18px] text-[var(--color-text-secondary)]">
+                <ul className="flex flex-col py-2 text-[15.5px]">
                   {column.items.map((item) => (
-                    <li key={item} className="flex gap-2">
-                      <span aria-hidden="true" className="text-[var(--color-text-muted)]">·</span>
-                      {item}
+                    <li
+                      key={item}
+                      className={i === 0 ? "diff-add px-5 py-1" : "px-5 py-1 text-[var(--color-text-secondary)]"}
+                    >
+                      {i === 0 ? item : `  ${item}`}
                     </li>
                   ))}
                 </ul>
@@ -337,12 +350,12 @@ export function MarketingHomePage() {
 
       {/* Closing action + what it is built with */}
       <section className="border-t border-[var(--color-border)] py-20">
-        <div className="mx-auto grid w-full max-w-6xl items-end gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="mx-auto grid w-full max-w-[1440px] items-end gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="flex flex-col gap-5">
-            <h2 className="text-[48px] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--color-text-primary)]">
+            <h2 className="text-[38px] font-medium leading-[1.12] text-[var(--color-text-primary)] sm:text-[46px]">
               Connect your first website in a minute.
             </h2>
-            <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">Free to try. No card needed.</p>
+            <p className="text-[17px] leading-relaxed text-[var(--color-text-muted)]"># Free to try. No card needed.</p>
             <div className="flex flex-wrap items-center gap-3">
               <Button size="md" variant="primary" className="px-5" onClick={() => navigate("/signup")}>
                 Start Free Trial
@@ -352,14 +365,11 @@ export function MarketingHomePage() {
               </Button>
             </div>
           </div>
-          <div className="flex flex-col gap-3 lg:items-end">
-            <span className="text-[17px] font-medium text-[var(--color-text-muted)]">Built with</span>
-            <ul className="flex flex-wrap gap-2 lg:justify-end">
+          <div className="well flex flex-col gap-3 p-5">
+            <span className="text-[15px] text-[var(--color-text-muted)]"># Built with</span>
+            <ul className="flex flex-col text-[16px]">
               {BUILT_WITH.map((tech) => (
-                <li
-                  key={tech}
-                  className="rounded-sm border border-[var(--color-border-strong)] px-2.5 py-1 text-[15.5px] text-[var(--color-text-secondary)]"
-                >
+                <li key={tech} className="border-b border-[var(--color-border)] py-1.5 text-[var(--color-text-secondary)] last:border-b-0">
                   {tech}
                 </li>
               ))}

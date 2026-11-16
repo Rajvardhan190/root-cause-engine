@@ -40,7 +40,7 @@ const COLUMNS: { heading: string; links: { label: string; to: string }[] }[] = [
 /** Standard marketing-site footer: brand mark, link columns, legal line. */
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg-deep)]">
+    <footer className="border-t border-[var(--color-border-strong)] bg-[var(--color-bg-surface)]">
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-7">
           <div className="col-span-2 flex flex-col gap-3 md:col-span-3 lg:col-span-2">
@@ -52,12 +52,12 @@ export function MarketingFooter() {
 
           {COLUMNS.map((col) => (
             <div key={col.heading} className="flex flex-col gap-2.5">
-              <span className="text-[17px] font-medium text-[var(--color-text-muted)]">{col.heading}</span>
+              <span className="text-[15px] text-[var(--color-text-muted)]"># {col.heading}</span>
               {col.links.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
-                  className="whitespace-nowrap text-[19px] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
+                  className="whitespace-nowrap text-[16px] text-[var(--color-text-secondary)] underline decoration-dotted underline-offset-4 hover:text-[var(--color-accent)]"
                 >
                   {link.label}
                 </NavLink>

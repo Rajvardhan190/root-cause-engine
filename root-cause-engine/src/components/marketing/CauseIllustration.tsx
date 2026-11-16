@@ -48,7 +48,7 @@ function Box({ label, state, highlight }: { label: string; state: State; highlig
   return (
     <div
       className={cn(
-        "flex w-28 flex-col items-center gap-1 rounded-md border bg-[var(--color-bg-deep)] px-2 py-3 text-center transition-colors duration-200 sm:w-40",
+        "flex w-28 flex-col items-center gap-1 border bg-[var(--color-bg-deep)] px-2 py-3 text-center transition-colors duration-100 [transition-timing-function:steps(1)] sm:w-40",
         highlight && "outline outline-2 outline-offset-2 outline-[var(--color-accent)]",
       )}
       style={{ borderColor: state === "ok" ? "var(--color-healthy)" : "var(--color-critical)" }}
@@ -66,8 +66,8 @@ function Box({ label, state, highlight }: { label: string; state: State; highlig
 
 function Arrow() {
   return (
-    <span aria-hidden="true" className="px-1 text-[19px] text-[var(--color-text-muted)] sm:px-2">
-      →
+    <span aria-hidden="true" className="px-1 text-[16px] text-[var(--color-text-muted)] sm:px-2">
+      --&gt;
     </span>
   );
 }
@@ -94,9 +94,9 @@ export function CauseIllustration() {
   const step = reduce ? STEPS[last] : STEPS[index];
 
   return (
-    <div className="flex flex-col gap-4 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-5">
+    <div className="well flex flex-col gap-4 p-5">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[17px] font-medium text-[var(--color-text-secondary)]">How the cause is found</span>
+        <span className="text-[16px] text-[var(--color-text-muted)]"># How the cause is found</span>
         <span className="rounded-sm border border-dashed border-[var(--color-border-strong)] px-2 py-0.5 text-[14.5px] text-[var(--color-text-muted)]">
           Illustration, example times
         </span>
@@ -114,7 +114,7 @@ export function CauseIllustration() {
       </p>
 
       <div className="flex min-h-[72px] items-start gap-3 rounded-md bg-[var(--color-bg-deep)] px-4 py-3" aria-live="polite">
-        <span className="shrink-0 font-mono text-[17px] text-[var(--color-secondary)]">{step.time}</span>
+        <span className="shrink-0 font-mono text-[16px] text-[var(--color-accent)]">{step.time}</span>
         <span
           className={cn(
             "min-w-0 flex-1 text-[19px]",

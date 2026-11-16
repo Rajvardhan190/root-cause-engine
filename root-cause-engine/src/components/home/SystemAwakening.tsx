@@ -57,15 +57,16 @@ const HERO_VH_PER_SECTION = 92;
 const INTRO_SESSION_KEY = "rce.home-awakening-seen";
 const AMBIENT_PARTICLE_COUNT = 90;
 
-// Canvas colours (the canvas needs plain hex). These are the Console
-// tokens in sRGB: ok, amber (a deviation), bad, cool blue (the instrument:
-// edges and particles) and muted ink. Keep in step with src/tokens.css.
+// Canvas colours (the canvas needs plain hex). These are the Terminal
+// tokens in sRGB: the phosphor green, the dimmed warning and critical marks,
+// a quieter green for edges and particles, and muted ink. Keep in step with
+// src/index.css.
 const COLOR = {
-  healthy: "#5fc47e",
-  warning: "#f1b94a",
-  critical: "#f0756a",
-  accent: "#70b4ef",
-  textMuted: "#a4a8ae",
+  healthy: "#7cf07f",
+  warning: "#e2d47a",
+  critical: "#e9786a",
+  accent: "#79c98c",
+  textMuted: "#8faa92",
 } as const;
 
 function statusColor(status: Service["status"]): string {

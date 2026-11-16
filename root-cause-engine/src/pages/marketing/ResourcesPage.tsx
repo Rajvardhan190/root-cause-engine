@@ -4,7 +4,7 @@ import { StaggerGroup, StaggerItem } from "../../components/motion/Reveal";
 import { Button } from "../../components/ui/Button";
 import { Disclosure } from "../../components/ui/Disclosure";
 
-const FAQS: { question: string; answer: string }[] = [
+export const FAQS: { question: string; answer: string }[] = [
   {
     question: "Do I have to install anything?",
     answer:

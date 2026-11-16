@@ -51,7 +51,7 @@ const GLOW_COLOR: Record<Status, string> = {
 };
 
 /** Fixed label-column width shared by the ruler and every span row so ticks and bars stay pixel-aligned. */
-const ROW_GRID = "minmax(250px, 2fr) minmax(220px, 3fr)";
+const ROW_GRID = "minmax(320px, 2fr) minmax(220px, 3fr)";
 const TICKS = [0, 0.25, 0.5, 0.75, 1];
 
 function StatTile({
@@ -128,7 +128,7 @@ function SpanRow({ span, totalDurationMs, serviceName, highlight, isSelected, on
           )}
           <StatusDot status={span.status} pulse={highlight === "problem"} className="shrink-0" />
           <span className="min-w-0 flex-1 truncate data-mono text-[17px] text-[var(--color-text-primary)]">{serviceName}</span>
-          <span className={cn("ml-auto flex min-w-0 shrink items-center gap-1 whitespace-nowrap font-mono text-[16px]", labelColor)}>
+          <span className={cn("ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[15px]", labelColor)}>
             {highlight === "problem" && <AlertTriangle size={15} strokeWidth={2} />}
             {highlight === "dominant" && <Flame size={15} strokeWidth={2} />}
             {formatDuration(span.durationMs)}
@@ -356,7 +356,7 @@ export function TraceWaterfallPanel({ trace, serviceById }: TraceWaterfallPanelP
 
       <PanelBody className="flex flex-1 flex-col gap-0 overflow-hidden p-0 xl:flex-row">
         <div key={trace.id} className="flex-1 overflow-auto p-4">
-          <div className="min-w-[620px]">
+          <div className="min-w-[680px]">
             <div className="mb-1.5 grid items-center gap-3 px-2" style={{ gridTemplateColumns: ROW_GRID }}>
               <span className="label-caps text-[var(--color-text-muted)]">Service / operation</span>
               <div className="relative h-4">

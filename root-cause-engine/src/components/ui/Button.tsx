@@ -19,14 +19,14 @@ interface ButtonProps extends NativeButtonProps {
   size?: Size;
 }
 
-// Console controls (design.md): the pair is an amber fill with accent-ink
-// text beside a 1px rule-2 outline on the panel step, both at 6px radius.
-// Ghost is the quiet third: no fill, the outline only. Nothing scales or glows.
+// Terminal controls (design.md): primary is a square block of the phosphor
+// green with dark ink; secondary is a 1px pale-ink border; ghost is the
+// quiet third, a hairline border. State switches in one step, nothing scales.
 const VARIANT_STYLES: Record<Variant, string> = {
   primary:
     "bg-[var(--color-accent)] text-[var(--color-accent-ink)] border border-[var(--color-accent)] hover:bg-[var(--color-accent-strong)] hover:border-[var(--color-accent-strong)]",
   secondary:
-    "bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:bg-[var(--color-bg-raised)]",
+    "bg-transparent text-[var(--color-text-primary)] border border-[var(--color-text-secondary)] hover:bg-[var(--color-bg-raised)]",
   ghost:
     "bg-transparent text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:bg-[var(--color-bg-surface)]",
 };
@@ -49,7 +49,7 @@ export function Button({
       disabled={disabled}
       className={cn(
         "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium",
-        "transition-[background-color,border-color,color] duration-200 ease-out",
+        "transition-[background-color,border-color,color] duration-100 [transition-timing-function:steps(1)]",
         "disabled:cursor-not-allowed disabled:opacity-40",
         VARIANT_STYLES[variant],
         SIZE_STYLES[size],

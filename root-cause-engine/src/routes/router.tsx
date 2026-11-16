@@ -1,12 +1,13 @@
 import { createBrowserRouter } from "react-router-dom";
 import { RequireAdmin } from "../components/auth/RequireAdmin";
 import { RequireAuth } from "../components/auth/RequireAuth";
-import { AppLayout } from "../layouts/AppLayout";
-import { MarketingLayout } from "../layouts/MarketingLayout";
+import { AppShell } from "../app-shell/AppShell";
+import { SiteLayout } from "../site/SiteLayout";
+import { HomePage as SiteHomePage } from "../site/HomePage";
 import { AdminDashboardPage } from "../pages/AdminDashboardPage";
 import { AlertsPage } from "../pages/AlertsPage";
 import { DependenciesPage } from "../pages/DependenciesPage";
-import { HomePage } from "../pages/HomePage";
+import { OverviewScreen } from "../app-shell/OverviewScreen";
 import { IncidentDetailPage } from "../pages/IncidentDetailPage";
 import { IncidentsPage } from "../pages/IncidentsPage";
 import { LogsPage } from "../pages/LogsPage";
@@ -15,12 +16,11 @@ import { DocsPage } from "../pages/marketing/DocsPage";
 import { ForgotPasswordPage } from "../pages/marketing/ForgotPasswordPage";
 import { LegalPage } from "../pages/marketing/LegalPage";
 import { LoginPage } from "../pages/marketing/LoginPage";
-import { MarketingHomePage } from "../pages/marketing/MarketingHomePage";
-import { PricingPage } from "../pages/marketing/PricingPage";
+import { PricingPage } from "../site/PricingPage";
 import { ProGate } from "../components/plan/ProGate";
 import { PlansPage } from "../pages/PlansPage";
 import { ProductPage } from "../pages/marketing/ProductPage";
-import { ResourcesPage } from "../pages/marketing/ResourcesPage";
+import { ResourcesPage } from "../site/ResourcesPage";
 import { SignupPage } from "../pages/marketing/SignupPage";
 import { SolutionsPage } from "../pages/marketing/SolutionsPage";
 import { MetricsPage } from "../pages/MetricsPage";
@@ -42,9 +42,9 @@ import { TracesPage } from "../pages/TracesPage";
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <MarketingLayout />,
+    element: <SiteLayout />,
     children: [
-      { index: true, element: <MarketingHomePage /> },
+      { index: true, element: <SiteHomePage /> },
       { path: "product", element: <ProductPage /> },
       { path: "solutions", element: <SolutionsPage /> },
       { path: "pricing", element: <PricingPage /> },
@@ -63,11 +63,11 @@ export const router = createBrowserRouter([
   {
     element: (
       <RequireAuth>
-        <AppLayout />
+        <AppShell />
       </RequireAuth>
     ),
     children: [
-      { path: "overview", element: <HomePage /> },
+      { path: "overview", element: <OverviewScreen /> },
       { path: "services", element: <ServicesPage /> },
       { path: "alerts", element: <AlertsPage /> },
       { path: "incidents", element: <IncidentsPage /> },

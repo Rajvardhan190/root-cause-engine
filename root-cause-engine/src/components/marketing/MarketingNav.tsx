@@ -17,8 +17,8 @@ const LINKS = [
 
 const NAV_LINK_CLASS = ({ isActive }: { isActive: boolean }) =>
   cn(
-    "whitespace-nowrap text-[17px] transition-colors",
-    isActive ? "text-[var(--color-accent)]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+    "whitespace-nowrap text-[16px]",
+    isActive ? "text-[var(--color-accent)] underline decoration-2 underline-offset-[10px]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
   );
 
 /**

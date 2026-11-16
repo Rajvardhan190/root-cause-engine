@@ -68,7 +68,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
   return (
     <>
       {/* ---- Desktop: the labelled column (lg+) ------------------------- */}
-      <aside className="relative hidden h-full w-[272px] shrink-0 flex-col overflow-hidden border-r border-[var(--color-border)] bg-[var(--color-bg-deep)] lg:flex">
+      <aside className="relative hidden h-full w-[300px] shrink-0 flex-col overflow-hidden border-r border-[var(--color-border)] bg-[var(--color-bg-deep)] lg:flex">
         <SidebarNav groups={visibleGroups} role={role} user={user} onLogout={handleLogout} />
       </aside>
 

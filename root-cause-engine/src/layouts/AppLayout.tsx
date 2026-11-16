@@ -28,7 +28,7 @@ export function AppLayout() {
 
   return (
     <PlanProvider>
-      <div className="flex h-screen w-full flex-col overflow-hidden bg-[var(--color-bg-base)]">
+      <div className="flex h-screen w-full flex-col overflow-hidden bg-[var(--color-bg-base)] [font-stretch:75%]">
         <RouteTitle />
         <Topbar onOpenNav={() => setNavOpen(true)} />
         <div className="flex min-h-0 flex-1">

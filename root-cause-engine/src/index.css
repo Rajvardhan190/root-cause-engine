@@ -1,7 +1,7 @@
-/* Hallmark · shape: Stage (/), Ledger (/pricing), Form (/login, /signup, /forgot-password), Long Document (/docs, /privacy, /terms), app screen (app) · genre: modern-minimal · theme: Console (deal 1/3, seed monitoring-tool-developers-small-3441·0466e13e·2026-11-16·r0) · redesign: full
- * hero: Stage (/), Settled (other public pages), none (app) · nav: top bar with one amber action · footer: four-column index on a paper-3 band · imagery: the product · signature: one reading set large in the measured face per screen · console: graphite
- * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, the old cyan glow and glass were the only energy, so the large measured reading carries it instead */
+/* Hallmark · shape: Split (/), Ledger (/pricing), Form (/login, /signup, /forgot-password), Long Document (/docs, /privacy, /terms), app screen (app) · genre: atmospheric · theme: Terminal (deal 3/3, seed monitoring-tool-developers-small-773f·0466e13e·2026-11-16·r1) · redesign: full
+ * hero: Split (/), Settled (other public pages), none (app) · nav: a tab row with the wordmark as a lit block · footer: a man-page index on the session well · imagery: the product, typed as a session · signature: the investigation typed as a shell session, its chain drawn in + - | · console: phosphor
+ * axes: dark/mono/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a monitoring app needs states a single green cannot carry, so warning and critical keep a dim amber and a dim red on status marks only (design.md, Variants) */
 /* Hallmark · dropped the "Root-Cause Engine" eyebrow over the / heading · 54 names it, and the nav already carries the name */
 /* Hallmark · reworded "One place to see why things break" to "Product", "Built for the team that gets paged" to "Solutions", "Simple pricing that scales with your team" to "Pricing", "Get up to speed quickly" to "Resources", "See Root-Cause Engine on a real scenario" to "Book a Demo", "Connect your website or app" to "Docs", "What we keep, in plain words" to "Privacy", "The ground rules, in plain words" to "Terms" as the page headings · 54 names the eyebrow above them; each old heading stays word for word as the lede beneath */
 /* Hallmark · reworded "Acme Shop" to "Acme Shop status" (the status page heading, "<project>" to "<project> status") · 54 names the "Status" eyebrow above it, folded into the heading */
@@ -22,78 +22,77 @@
 /* Hallmark · dropped the "Span detail" eyebrow over a trace span's service name · 54 names it, and the panel already reads as the span's detail */
 /* Hallmark · reworded " — chain of <n> services" to " (chain of <n> services)" and "matching lines — narrow your filters" to "matching lines. Narrow your filters" · 19 names the dash in copy */
 @import "tailwindcss";
-@import url("./tokens.css");
-@import url("./base.css") layer(base);
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 /* ==========================================================================
-   DESIGN TOKENS: Console (see design.md and tokens.css).
+   DESIGN TOKENS: Terminal (see design.md and tokens.css).
    The project's own token names are kept so every component keeps working;
-   their values now come from the Console system. Graphite ground in three
-   steps, hairline panels, amber for a person or a primary action, cool blue
-   for an instrument reading. Nothing glows.
+   their values now come from the Terminal system: a near-black ground with a
+   green cast in three steps, pale phosphor ink, one bright phosphor green,
+   Martian Mono for every glyph, square edges. Nothing glows.
    ========================================================================== */
 @theme {
-  /* Host Grotesk for what a person reads; Atkinson Hyperlegible Mono only for
-     what an instrument measured (ids, timestamps, readings, log lines). */
-  --font-display: "Host Grotesk Variable", "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Host Grotesk Variable", "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* One face for everything: Martian Mono (heads wide, text narrow). */
+  --font-display: "Martian Mono Variable", "Martian Mono", ui-monospace, monospace;
+  --font-sans: "Martian Mono Variable", "Martian Mono", ui-monospace, monospace;
+  --font-mono: "Martian Mono Variable", "Martian Mono", ui-monospace, monospace;
 
-  /* Surfaces: the ground, a panel one step up, the deepest step for code and logs. */
-  --color-bg-base: oklch(17% 0.008 250);
-  --color-bg-surface: oklch(21% 0.009 250);
-  --color-bg-raised: oklch(24.5% 0.01 250);
-  --color-bg-overlay: oklch(27% 0.01 250);
-  --color-bg-deep: oklch(13.5% 0.007 250);
+  /* Surfaces: ground, the session well, hover and selection. */
+  --color-bg-base: oklch(12.5% 0.012 150);
+  --color-bg-surface: oklch(16% 0.016 150);
+  --color-bg-raised: oklch(20.5% 0.022 150);
+  --color-bg-overlay: oklch(23% 0.026 150);
+  --color-bg-deep: oklch(10% 0.01 150);
 
-  --color-border: oklch(31% 0.01 250);
-  --color-border-strong: oklch(42% 0.012 250);
+  --color-border: oklch(27% 0.028 148);
+  --color-border-strong: oklch(38% 0.045 146);
 
-  --color-text-primary: oklch(95% 0.005 250);
-  --color-text-secondary: oklch(83% 0.008 250);
-  --color-text-muted: oklch(71% 0.01 250);
-  --color-text-disabled: oklch(55% 0.01 250);
+  --color-text-primary: oklch(94% 0.03 140);
+  --color-text-secondary: oklch(82% 0.05 142);
+  --color-text-muted: oklch(68% 0.06 145);
+  --color-text-disabled: oklch(56% 0.05 146);
 
-  /* Amber: a person, the current step, the one primary control. */
-  --color-accent: oklch(82% 0.15 80);
-  --color-accent-strong: oklch(88% 0.12 82);
-  --color-accent-muted: oklch(29% 0.05 80);
-  --color-accent-ink: oklch(18% 0.04 75);
+  /* The one signal: bright phosphor green, and a dim wash of it. */
+  --color-accent: oklch(87% 0.2 142);
+  --color-accent-strong: oklch(92% 0.16 140);
+  --color-accent-muted: oklch(23% 0.06 145);
+  --color-accent-ink: oklch(14% 0.02 150);
 
-  /* Cool blue: an instrument, a reading, a trace, a correlation. */
-  --color-secondary: oklch(77% 0.12 245);
-  --color-secondary-strong: oklch(85% 0.08 245);
-  --color-secondary-muted: oklch(29% 0.05 245);
+  /* The second voice is the same green, quieter (no second hue). */
+  --color-secondary: oklch(78% 0.12 150);
+  --color-secondary-strong: oklch(86% 0.1 148);
+  --color-secondary-muted: oklch(21% 0.04 150);
 
-  /* Status: ok and bad for health; a warning is a deviation, so it is amber. */
-  --color-healthy: oklch(76% 0.15 150);
-  --color-healthy-strong: oklch(85% 0.11 150);
-  --color-healthy-muted: oklch(24.5% 0.03 150);
+  /* Status (app only, see design.md Variants): healthy is the signal green;
+     warning and critical are dimmed to sit in the green cast. */
+  --color-healthy: oklch(87% 0.2 142);
+  --color-healthy-strong: oklch(92% 0.16 140);
+  --color-healthy-muted: oklch(23% 0.06 145);
 
-  --color-warning: oklch(82% 0.15 80);
-  --color-warning-strong: oklch(88% 0.12 82);
-  --color-warning-muted: oklch(29% 0.05 80);
+  --color-warning: oklch(84% 0.13 95);
+  --color-warning-strong: oklch(90% 0.1 95);
+  --color-warning-muted: oklch(24% 0.05 95);
 
-  --color-critical: oklch(70% 0.17 25);
-  --color-critical-strong: oklch(80% 0.11 25);
-  --color-critical-muted: oklch(24.5% 0.035 25);
+  --color-critical: oklch(72% 0.15 32);
+  --color-critical-strong: oklch(82% 0.1 32);
+  --color-critical-muted: oklch(23% 0.05 32);
 
-  --color-info: oklch(77% 0.12 245);
-  --color-info-strong: oklch(85% 0.08 245);
-  --color-info-muted: oklch(29% 0.05 245);
+  --color-info: oklch(78% 0.12 150);
+  --color-info-strong: oklch(86% 0.1 148);
+  --color-info-muted: oklch(21% 0.04 150);
 
-  --color-unknown: oklch(62% 0.01 250);
-  --color-unknown-strong: oklch(75% 0.01 250);
-  --color-unknown-muted: oklch(24.5% 0.01 250);
+  --color-unknown: oklch(60% 0.04 146);
+  --color-unknown-strong: oklch(74% 0.04 146);
+  --color-unknown-muted: oklch(20% 0.02 150);
 
-  /* Radius: 6px on controls, 10px on panels. */
-  --radius-xs: 3px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-xl: 10px;
+  /* Square: no rounded corners anywhere (dots stay round). */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
 
-  /* Layout constants: the sidebar is a hover-expand rail. */
   --spacing-sidebar-collapsed: 5rem;
   --spacing-sidebar-expanded: 16rem;
   --spacing-topbar: 3rem;
@@ -118,8 +117,10 @@
     background-color: var(--color-bg-base);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
-    font-size: 20px;
-    line-height: 1.55;
+    font-size: 19px;
+    line-height: 1.65;
+    font-stretch: var(--stretch-body);
+    font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -134,6 +135,13 @@
     outline-offset: 2px;
   }
 
+  h1,
+  h2,
+  h3 {
+    font-stretch: var(--stretch-display);
+    letter-spacing: var(--tracking-display);
+  }
+
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -143,7 +151,7 @@
   }
   ::-webkit-scrollbar-thumb {
     background: var(--color-border-strong);
-    border-radius: 6px;
+    border-radius: 0;
     border: 2px solid var(--color-bg-base);
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -152,7 +160,7 @@
 }
 
 /* ==========================================================================
-   UTILITIES: the shared primitives, restated in Console terms.
+   UTILITIES: the shared primitives, restated in Terminal terms.
    ========================================================================== */
 @layer utilities {
   .font-tabular {
@@ -163,7 +171,7 @@
      case, never tracked capitals. (Name kept: many components use it.) */
   .label-caps {
     font-family: var(--font-sans);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 500;
     line-height: 24px;
     letter-spacing: 0;
@@ -173,7 +181,7 @@
   /* What an instrument wrote: ids, timestamps, readings with units. */
   .data-mono {
     font-family: var(--font-mono);
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 400;
     letter-spacing: 0;
     font-variant-numeric: tabular-nums slashed-zero;
@@ -183,7 +191,8 @@
   .reading {
     font-family: var(--font-mono);
     font-weight: 400;
-    letter-spacing: -0.04em;
+    font-stretch: var(--stretch-display);
+    letter-spacing: -0.03em;
     line-height: 1;
     font-variant-numeric: tabular-nums slashed-zero;
     color: var(--color-text-primary);
@@ -206,11 +215,59 @@
     gap: 1px;
     background: var(--color-border);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    border-radius: 0;
     overflow: hidden;
   }
   .panels > * {
     background: var(--color-bg-surface);
+  }
+
+  /* The session well: where commands and their output are typed. */
+  .well {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  /* A prompt glyph ($) marks a real command; muted. */
+  .prompt::before {
+    content: "$ ";
+    color: var(--color-text-muted);
+  }
+
+  /* A diff: removed lines muted behind "-", added lines on the wash behind "+". */
+  .diff-add {
+    background: var(--color-accent-muted);
+    color: var(--color-text-primary);
+  }
+  .diff-add::before {
+    content: "+ ";
+    color: var(--color-accent);
+  }
+  .diff-del {
+    color: var(--color-text-muted);
+  }
+  .diff-del::before {
+    content: "- ";
+  }
+
+  /* Plain links: dotted underline, accent on hover. */
+  .link-dotted {
+    color: var(--color-text-secondary);
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+  }
+  .link-dotted:hover {
+    color: var(--color-accent);
+  }
+
+  /* A caret that blinks five times and holds. */
+  .caret {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: text-bottom;
+    background: var(--color-accent);
+    animation: caret-blink 1s steps(1) 5;
   }
 
   /* Formerly a glow; now the selected edge. */
@@ -281,6 +338,12 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 select,
 textarea {
   border-color: var(--color-text-disabled);
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 @keyframes page-enter {
