@@ -72,16 +72,14 @@ export function SolutionsPage() {
           {SOLUTIONS.map((solution) => (
             <StaggerItem key={solution.audience}>
               <motion.div
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.18 }}
-                className="flex h-full flex-col gap-4 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-6"
+                className="flex h-full flex-col gap-4 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-6"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[var(--color-bg-raised)] text-[var(--color-accent-strong)]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[var(--color-bg-raised)] text-[var(--color-secondary)]">
                     <solution.icon size={26} strokeWidth={1.75} />
                   </span>
                   <div>
-                    <span className="block font-mono text-[16px] uppercase tracking-wider text-[var(--color-text-muted)]">
+                    <span className="block font-medium text-[16px] text-[var(--color-text-muted)]">
                       {solution.audience}
                     </span>
                     <span className="block text-[22px] font-medium text-[var(--color-text-primary)]">
@@ -112,10 +110,10 @@ export function SolutionsPage() {
             Find the setup that fits your team
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button size="md" variant="primary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/signup")}>
+            <Button size="md" variant="primary" className="px-5" onClick={() => navigate("/signup")}>
               Start Free Trial
             </Button>
-            <Button size="md" variant="secondary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/demo")}>
+            <Button size="md" variant="secondary" className="px-5" onClick={() => navigate("/demo")}>
               Book a Demo
             </Button>
           </div>

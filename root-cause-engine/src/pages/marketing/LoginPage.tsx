@@ -98,7 +98,7 @@ export function LoginPage() {
               setCode("");
               setError(null);
             }}
-            className="font-medium text-[var(--color-accent-strong)] hover:underline"
+            className="inline-flex min-h-[44px] items-center whitespace-nowrap font-medium text-[var(--color-accent)] underline decoration-[var(--color-border-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]"
           >
             Back to email and password
           </button>
@@ -124,7 +124,7 @@ export function LoginPage() {
             Lost your phone? Type one of your recovery codes instead (like abcde-fghjk). Each works once.
           </p>
           {errorBox}
-          <Button type="submit" variant="primary" className="mt-1 h-9" disabled={submitting}>
+          <Button type="submit" variant="primary" className="mt-1 h-[48px]" disabled={submitting}>
             {submitting ? "Checking…" : "Log in"}
           </Button>
         </form>
@@ -135,11 +135,11 @@ export function LoginPage() {
   return (
     <AuthCard
       title="Log in"
-      description="Welcome back — pick up your investigation where you left off."
+      description="Welcome back. Pick up your investigation where you left off."
       footer={
         <>
           Don&rsquo;t have an account?{" "}
-          <button type="button" onClick={() => navigate("/signup")} className="font-medium text-[var(--color-accent-strong)] hover:underline">
+          <button type="button" onClick={() => navigate("/signup")} className="inline-flex min-h-[44px] items-center whitespace-nowrap font-medium text-[var(--color-accent)] underline decoration-[var(--color-border-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]">
             Start a free trial
           </button>
         </>
@@ -188,7 +188,7 @@ export function LoginPage() {
           <button
             type="button"
             onClick={() => navigate("/forgot-password")}
-            className="text-[19px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:underline"
+            className="inline-flex min-h-[44px] items-center whitespace-nowrap text-[19px] text-[var(--color-text-secondary)] underline decoration-[var(--color-border-strong)] underline-offset-4 hover:text-[var(--color-text-primary)]"
           >
             Forgot password?
           </button>
@@ -196,13 +196,13 @@ export function LoginPage() {
 
         {errorBox}
 
-        <Button type="submit" variant="primary" className="h-9 mt-1" disabled={submitting}>
+        <Button type="submit" variant="primary" className="mt-1 h-[48px]" disabled={submitting}>
           {submitting ? "Logging in…" : "Log in"}
         </Button>
       </form>
       <div className="mt-4 flex flex-col items-center gap-2 border-t border-[var(--color-border)] pt-4 text-center">
         <p className="text-[16px] text-[var(--color-text-muted)]">Just looking? See a demo company with live data, no account needed.</p>
-        <DemoButton className="h-9 w-full" />
+        <DemoButton className="h-[48px] w-full" />
       </div>
     </AuthCard>
   );

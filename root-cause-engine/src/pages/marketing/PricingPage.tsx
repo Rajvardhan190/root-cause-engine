@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { PageHero } from "../../components/marketing/PageHero";
 import { Button } from "../../components/ui/Button";
@@ -14,9 +13,8 @@ import { cn } from "../../utils/cn";
  * trial, and signed-in customers upgrade inside the dashboard (Plans &
  * billing), where their current plan and payments are.
  *
- * The cards animate in once the plans have arrived. (They used to wait for a
- * "scrolled into view" animation that could fire before the plans loaded,
- * which left the page blank until a refresh.)
+ * The plans render as soon as they arrive (no entrance animation, so the
+ * page can never be left blank waiting for one).
  */
 export function PricingPage() {
   const navigate = useNavigate();
@@ -73,7 +71,7 @@ export function PricingPage() {
 
       <section className="py-16 sm:py-20">
         {loading && plans.length === 0 && (
-          <p className="text-center text-[19px] text-[var(--color-text-muted)]">Loading plans…</p>
+          <p className="mx-auto w-full max-w-6xl px-5 text-[19px] text-[var(--color-text-muted)] sm:px-6">Loading plans…</p>
         )}
         {loadError && !loading && plans.length === 0 && (
           <div className="flex flex-col items-center gap-3 text-center">
@@ -85,61 +83,64 @@ export function PricingPage() {
         )}
 
         {plans.length > 0 && (
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 px-5 sm:px-6 lg:grid-cols-3">
-            {plans.map((plan, i) => {
-              const cta = buttonFor(plan);
-              return (
-                <motion.div
-                  key={plan.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  whileHover={{ y: -3 }}
-                  className={cn(
-                    "flex h-full flex-col gap-5 rounded-md border p-6",
-                    plan.featured
-                      ? "border-[var(--color-accent)] bg-[var(--color-accent-muted)]"
-                      : "border-[var(--color-border)] bg-[var(--color-bg-surface)]",
-                  )}
-                >
-                  <div>
-                    {plan.featured && (
-                      <span className="mb-2 inline-block rounded-xs bg-[var(--color-accent)] px-1.5 py-0.5 font-mono text-[15px] uppercase tracking-wide text-[#06101f]">
-                        Most popular
-                      </span>
+          <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+            <div className="panels grid-cols-1 lg:grid-cols-3">
+              {plans.map((plan) => {
+                const cta = buttonFor(plan);
+                return (
+                  <div
+                    key={plan.id}
+                    className={cn(
+                      "relative flex h-full flex-col gap-6 p-7",
+                      plan.featured && "bg-[var(--color-bg-raised)]",
                     )}
-                    <div className="text-[22.5px] font-medium text-[var(--color-text-primary)]">{plan.name}</div>
-                    <div className="text-[19px] text-[var(--color-text-secondary)]">{plan.tagline}</div>
-                  </div>
-
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-[45px] font-semibold text-[var(--color-text-primary)]">{plan.price}</span>
-                    {plan.period && <span className="text-[19px] text-[var(--color-text-muted)]">{plan.period}</span>}
-                  </div>
-
-                  <Button
-                    variant={plan.featured ? "primary" : "secondary"}
-                    className="h-9 w-full text-[19.5px]"
-                    onClick={() => navigate(cta.to)}
                   >
-                    {cta.label}
-                  </Button>
+                    {plan.featured && (
+                      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[var(--color-accent)]" />
+                    )}
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-[24px] font-medium text-[var(--color-text-primary)]">{plan.name}</span>
+                        {plan.featured && (
+                          <span className="rounded-sm border border-[var(--color-border)] bg-[var(--color-accent-muted)] px-2 py-0.5 text-[15px] font-medium text-[var(--color-accent-strong)]">
+                            Most popular
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-[19px] text-[var(--color-text-secondary)]">{plan.tagline}</span>
+                    </div>
 
-                  <ul className="flex flex-col gap-2.5 border-t border-[var(--color-border)] pt-4">
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2 text-[19px] text-[var(--color-text-secondary)]">
-                        <Check size={21} strokeWidth={2} className="mt-0.5 shrink-0 text-[var(--color-healthy-strong)]" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              );
-            })}
+                    <div className="flex items-baseline gap-2 border-y border-[var(--color-border)] py-5">
+                      <span className="text-[56px] font-medium leading-none tracking-[-0.03em] text-[var(--color-text-primary)]">
+                        {plan.price}
+                      </span>
+                      {plan.period && <span className="text-[19px] text-[var(--color-text-muted)]">{plan.period}</span>}
+                    </div>
+
+                    <Button
+                      variant={plan.featured ? "primary" : "secondary"}
+                      className="w-full"
+                      onClick={() => navigate(cta.to)}
+                    >
+                      {cta.label}
+                    </Button>
+
+                    <ul className="flex flex-col gap-2.5">
+                      {plan.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2.5 text-[19px] text-[var(--color-text-secondary)]">
+                          <Check size={20} strokeWidth={2} aria-hidden="true" className="mt-1 shrink-0 text-[var(--color-healthy)]" />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
 
-        <p className="mx-auto mt-8 max-w-5xl px-5 text-center text-[17px] text-[var(--color-text-muted)] sm:px-6">
+        <p className="mx-auto mt-6 w-full max-w-6xl px-5 text-[17px] text-[var(--color-text-muted)] sm:px-6">
           Prices in Indian rupees. Pay securely with Razorpay from your dashboard; card details never reach our servers.
         </p>
       </section>

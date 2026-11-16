@@ -73,9 +73,9 @@ export function ForgotPasswordPage() {
       >
         <div className="flex flex-col gap-4">
           <p className="rounded-sm border border-[var(--color-healthy)]/40 bg-[var(--color-healthy-muted)] px-3 py-2 text-[17px] text-[var(--color-healthy-strong)]">
-            All set — you can now log in with your new password.
+            All set. You can now log in with your new password.
           </p>
-          <Button type="button" variant="primary" className="h-9" onClick={() => navigate("/login")}>
+          <Button type="button" variant="primary" className="h-[48px]" onClick={() => navigate("/login")}>
             Go to log in
           </Button>
         </div>
@@ -95,7 +95,7 @@ export function ForgotPasswordPage() {
         footer={
           <>
             Remembered it?{" "}
-            <button type="button" onClick={() => navigate("/login")} className="font-medium text-[var(--color-accent-strong)] hover:underline">
+            <button type="button" onClick={() => navigate("/login")} className="inline-flex min-h-[44px] items-center whitespace-nowrap font-medium text-[var(--color-accent)] underline decoration-[var(--color-border-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]">
               Back to log in
             </button>
           </>
@@ -146,7 +146,7 @@ export function ForgotPasswordPage() {
 
           {errorBox}
 
-          <Button type="submit" variant="primary" className="mt-1 h-9" disabled={submitting}>
+          <Button type="submit" variant="primary" className="mt-1 h-[48px]" disabled={submitting}>
             {submitting ? "Saving…" : "Set new password"}
           </Button>
         </form>
@@ -161,7 +161,7 @@ export function ForgotPasswordPage() {
       footer={
         <>
           Remembered it?{" "}
-          <button type="button" onClick={() => navigate("/login")} className="font-medium text-[var(--color-accent-strong)] hover:underline">
+          <button type="button" onClick={() => navigate("/login")} className="inline-flex min-h-[44px] items-center whitespace-nowrap font-medium text-[var(--color-accent)] underline decoration-[var(--color-border-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]">
             Back to log in
           </button>
         </>
@@ -183,7 +183,7 @@ export function ForgotPasswordPage() {
 
         {errorBox}
 
-        <Button type="submit" variant="primary" className="mt-1 h-9" disabled={submitting}>
+        <Button type="submit" variant="primary" className="mt-1 h-[48px]" disabled={submitting}>
           {submitting ? "Checking…" : "Get reset code"}
         </Button>
       </form>

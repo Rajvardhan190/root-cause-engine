@@ -66,7 +66,7 @@ export function ResourcesPage() {
         title="Get up to speed quickly"
         description="Answers to the questions people usually ask first."
       >
-        <Button size="md" variant="primary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/docs")}>
+        <Button size="md" variant="primary" className="px-5" onClick={() => navigate("/docs")}>
           Read the docs
         </Button>
       </PageHero>

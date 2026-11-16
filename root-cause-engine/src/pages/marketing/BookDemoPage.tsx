@@ -52,7 +52,7 @@ export function BookDemoPage() {
                 <CheckCircle2 size={42} strokeWidth={1.5} className="text-[var(--color-healthy-strong)]" />
                 <h2 className="text-[24px] font-medium text-[var(--color-text-primary)]">Request received</h2>
                 <p className="max-w-sm text-[19.5px] leading-relaxed text-[var(--color-text-secondary)]">
-                  Thanks, {name.split(" ")[0] || "there"} — this is a demo confirmation, but in a real
+                  Thanks, {name.split(" ")[0] || "there"}. This is a demo confirmation, but in a real
                   deployment we&rsquo;d follow up at {email || "your email"} shortly.
                 </p>
                 <Button variant="secondary" size="sm" onClick={() => navigate("/")}>
@@ -135,7 +135,7 @@ export function BookDemoPage() {
                   />
                 </FormField>
 
-                <Button type="submit" variant="primary" className="mt-1 h-9">
+                <Button type="submit" variant="primary" className="mt-1 h-[48px]">
                   Request a Demo
                 </Button>
               </form>

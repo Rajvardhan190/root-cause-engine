@@ -9,21 +9,19 @@ import {
   ShieldCheck,
   Waypoints,
 } from "lucide-react";
-import { motion } from "framer-motion";
-import type { ComponentType, RefObject } from "react";
+import type { ComponentType } from "react";
 import { useNavigate } from "react-router-dom";
 import { CauseIllustration } from "../../components/marketing/CauseIllustration";
 import { ProductPreview } from "../../components/marketing/ProductPreview";
-import { Reveal, StaggerGroup, StaggerItem } from "../../components/motion/Reveal";
 import { Button } from "../../components/ui/Button";
 import { DemoButton } from "../../components/demo/DemoButton";
-import { useMagnetic } from "../../hooks/useMagnetic";
+import { cn } from "../../utils/cn";
 
 interface Capability {
   icon: ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;
   title: string;
   description: string;
-  /** "live" works today; "soon" is being built. Shown as a badge so nothing is overpromised. */
+  /** "live" works today; "soon" is being built. Shown as a chip so nothing is overpromised. */
   state: "live" | "soon";
 }
 
@@ -160,76 +158,61 @@ const ROADMAP: { heading: string; items: string[] }[] = [
 
 const BUILT_WITH = ["Spring Boot", "React", "TypeScript", "PostgreSQL", "JWT security", "Vite"];
 
+/** A section's heading row: the head on the left, its one-line lede beside it. */
+function SectionHead({ title, lede }: { title: string; lede?: string }) {
+  return (
+    <div className="mb-10 grid gap-3 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-10">
+      <h2 className="text-[40px] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--color-text-primary)]">{title}</h2>
+      {lede && <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">{lede}</p>}
+    </div>
+  );
+}
+
 export function MarketingHomePage() {
   const navigate = useNavigate();
-  const {
-    ref: heroCtaRef,
-    x: heroCtaX,
-    y: heroCtaY,
-    onMouseMove: heroCtaOnMouseMove,
-    onMouseLeave: heroCtaOnMouseLeave,
-  } = useMagnetic(0.25);
   return (
     <div className="flex flex-col">
-      {/* Hero */}
-      <section className="mx-auto flex max-w-6xl flex-col gap-12 px-5 pb-16 pt-14 sm:px-6 sm:pt-20 lg:flex-row lg:items-center lg:gap-10 lg:pb-24 lg:pt-28">
-        <StaggerGroup className="flex flex-col gap-6 lg:w-[46%] lg:shrink-0">
-          <StaggerItem>
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-xs border border-[var(--color-border-strong)] px-2 py-1 font-mono text-[13px] uppercase tracking-wider text-[var(--color-text-muted)]">
-              Root-Cause Engine
-            </span>
-          </StaggerItem>
-          <StaggerItem>
-            <h1 className="text-[40px] font-semibold leading-[1.15] tracking-tight text-[var(--color-text-primary)] sm:text-[52px]">
-              Find the root cause.
-              <br />
-              Not just the symptom.
-            </h1>
-          </StaggerItem>
-          <StaggerItem className="max-w-md">
-            <p className="text-[20px] leading-relaxed text-[var(--color-text-secondary)]">
-              Connect your website, backend, server and database. Root-Cause Engine checks them for real, opens
-              incidents by itself, and when something breaks, tells you which part most likely failed first and
-              what to try.
-            </p>
-          </StaggerItem>
-          <StaggerItem className="flex flex-wrap items-center gap-3">
-            <motion.span
-              ref={heroCtaRef as RefObject<HTMLSpanElement>}
-              onMouseMove={heroCtaOnMouseMove}
-              onMouseLeave={heroCtaOnMouseLeave}
-              style={{ x: heroCtaX, y: heroCtaY, display: "inline-block" }}
-            >
-              <Button size="md" variant="primary" className="h-10 px-4 text-[19px]" onClick={() => navigate("/signup")}>
-                Start Free Trial
-              </Button>
-            </motion.span>
-            <DemoButton className="h-10 px-4 text-[19px]" />
-          </StaggerItem>
-          <StaggerItem>
-            <button
-              type="button"
-              onClick={() => navigate("/login")}
-              className="w-fit text-[17.5px] text-[var(--color-text-muted)] underline-offset-4 transition-colors hover:text-[var(--color-text-secondary)] hover:underline"
-            >
-              Already have an account? Log in
-            </button>
-          </StaggerItem>
-        </StaggerGroup>
+      {/* Hero: the claim and the action on the left, one investigation on the right. */}
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pb-16 pt-10 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12 lg:pb-20 lg:pt-12">
+        <div className="flex flex-col gap-6">
+          <h1 className="max-w-none text-[44px] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--color-text-primary)] sm:text-[60px]">
+            Find the root cause.
+            <br />
+            <span className="text-[var(--color-text-muted)]">Not just the symptom.</span>
+          </h1>
+          <p className="max-w-[34ch] text-[20px] leading-relaxed text-[var(--color-text-secondary)]">
+            Connect your website, backend, server and database. Root-Cause Engine checks them for real, opens
+            incidents by itself, and when something breaks, tells you which part most likely failed first and
+            what to try.
+          </p>
+          <div className="flex flex-wrap items-start gap-3">
+            <Button size="md" variant="primary" className="px-5" onClick={() => navigate("/signup")}>
+              Start Free Trial
+            </Button>
+            <DemoButton className="px-5" />
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate("/login")}
+            className="w-fit text-[17.5px] text-[var(--color-text-muted)] underline decoration-[var(--color-border-strong)] underline-offset-4 transition-colors hover:text-[var(--color-accent)] hover:decoration-[var(--color-accent)]"
+          >
+            Already have an account? Log in
+          </button>
+        </div>
 
-        <Reveal className="min-w-0 flex-1" delay={0.15}>
+        <div className="min-w-0">
           <ProductPreview />
-          <p className="mt-2 text-center text-[14.5px] text-[var(--color-text-muted)]">
+          <p className="mt-2 text-[14.5px] text-[var(--color-text-muted)]">
             Preview of the investigation view, shown with sample data.
           </p>
-        </Reveal>
+        </div>
       </section>
 
       {/* How the cause is found */}
-      <section className="border-t border-[var(--color-border)] py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-2">
-          <Reveal className="flex flex-col gap-3">
-            <h2 className="text-[32px] font-semibold text-[var(--color-text-primary)]">
+      <section className="border-t border-[var(--color-border)] bg-[var(--color-bg-deep)] py-20">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 sm:px-6 lg:grid-cols-2">
+          <div className="flex flex-col gap-4">
+            <h2 className="text-[40px] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--color-text-primary)]">
               A red light is a symptom. The cause is further down.
             </h2>
             <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
@@ -241,115 +224,103 @@ export function MarketingHomePage() {
               When several parts fail, it looks at who depends on whom and which failed first, then names the most
               likely cause with the evidence, how sure it is, and what to try. It is a best guess, and it says so.
             </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <CauseIllustration />
-          </Reveal>
+          </div>
+          <CauseIllustration />
         </div>
       </section>
 
-      {/* Capabilities */}
-      <section className="border-t border-[var(--color-border)] bg-[var(--color-bg-surface)]/50 py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <Reveal className="mx-auto mb-10 max-w-xl text-center">
-            <h2 className="text-[32px] font-semibold text-[var(--color-text-primary)]">
-              What it does today, and what is coming
-            </h2>
-            <p className="mt-2 text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
-              Each card is marked, so you always know what works now.
-            </p>
-          </Reveal>
-
-          <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Capabilities: one surface, nine panels divided by hairlines. */}
+      <section className="py-20">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+          <SectionHead
+            title="What it does today, and what is coming"
+            lede="Each card is marked, so you always know what works now."
+          />
+          <ul className="panels grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {CAPABILITIES.map((cap) => (
-              <StaggerItem key={cap.title}>
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.18 }}
-                  className="flex h-full flex-col gap-2.5 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-[var(--color-bg-raised)] text-[var(--color-accent-strong)]">
-                      <cap.icon size={16} strokeWidth={1.75} />
-                    </span>
-                    <span
-                      className={
-                        cap.state === "live"
-                          ? "rounded-xs border border-[var(--color-healthy)] px-1.5 py-0.5 font-mono text-[12px] uppercase tracking-wider text-[var(--color-healthy-strong)]"
-                          : "rounded-xs border border-dashed border-[var(--color-border-strong)] px-1.5 py-0.5 font-mono text-[12px] uppercase tracking-wider text-[var(--color-text-muted)]"
-                      }
-                    >
-                      {cap.state === "live" ? "Live" : "Coming soon"}
-                    </span>
-                  </div>
-                  <span className="text-[21px] font-medium text-[var(--color-text-primary)]">{cap.title}</span>
-                  <span className="text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">
-                    {cap.description}
+              <li key={cap.title} className="flex flex-col gap-2.5 p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <cap.icon size={20} strokeWidth={1.75} className="text-[var(--color-secondary)]" />
+                  <span
+                    className={cn(
+                      "rounded-sm border px-2 py-0.5 text-[14px] font-medium",
+                      cap.state === "live"
+                        ? "border-[var(--color-border)] bg-[var(--color-healthy-muted)] text-[var(--color-healthy-strong)]"
+                        : "border-dashed border-[var(--color-border-strong)] text-[var(--color-text-muted)]",
+                    )}
+                  >
+                    {cap.state === "live" ? "Live" : "Coming soon"}
                   </span>
-                </motion.div>
-              </StaggerItem>
+                </div>
+                <span className="text-[21px] font-medium text-[var(--color-text-primary)]">{cap.title}</span>
+                <span className="text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">{cap.description}</span>
+              </li>
             ))}
-          </StaggerGroup>
+          </ul>
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="border-t border-[var(--color-border)] py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <Reveal className="mx-auto mb-10 max-w-xl text-center">
-            <h2 className="text-[32px] font-semibold text-[var(--color-text-primary)]">How it works</h2>
-            <p className="mt-2 text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
-              From &ldquo;I have a website&rdquo; to &ldquo;I can see what&rsquo;s wrong&rdquo; in four steps.
-            </p>
-          </Reveal>
-
-          <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((step) => (
-              <StaggerItem key={step.number} className="flex flex-col gap-2">
-                <span className="font-mono text-[28px] font-semibold text-[var(--color-text-muted)]">
+      {/* How it works: four steps on one rule, like a trail. */}
+      <section className="border-t border-[var(--color-border)] py-20">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+          <SectionHead
+            title="How it works"
+            lede={"From “I have a website” to “I can see what’s wrong” in four steps."}
+          />
+          <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {STEPS.map((step, i) => (
+              <li key={step.number} className="flex flex-col gap-2 border-t border-[var(--color-border-strong)] pt-4">
+                <span
+                  className={cn(
+                    "text-[28px] font-medium leading-none tracking-[-0.03em]",
+                    i === STEPS.length - 1 ? "text-[var(--color-accent)]" : "text-[var(--color-text-muted)]",
+                  )}
+                >
                   {step.number}
                 </span>
                 <span className="text-[21px] font-medium text-[var(--color-text-primary)]">{step.title}</span>
-                <span className="text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">
-                  {step.description}
-                </span>
-              </StaggerItem>
+                <span className="text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">{step.description}</span>
+              </li>
             ))}
-          </StaggerGroup>
+          </ol>
         </div>
       </section>
 
-      {/* Security */}
-      <section className="border-t border-[var(--color-border)] bg-[var(--color-bg-surface)]/50 py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <Reveal className="mx-auto mb-10 flex max-w-xl flex-col items-center gap-2 text-center">
-            <ShieldCheck size={26} strokeWidth={1.75} className="text-[var(--color-accent-strong)]" />
-            <h2 className="text-[32px] font-semibold text-[var(--color-text-primary)]">Built to be careful with your data</h2>
-          </Reveal>
-          <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Security: a two-column ledger. */}
+      <section className="border-t border-[var(--color-border)] bg-[var(--color-bg-deep)] py-20">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div className="flex flex-col gap-3">
+            <ShieldCheck size={26} strokeWidth={1.75} className="text-[var(--color-secondary)]" />
+            <h2 className="text-[40px] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--color-text-primary)]">
+              Built to be careful with your data
+            </h2>
+          </div>
+          <dl className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
             {SECURITY.map((item) => (
-              <StaggerItem key={item.title} className="flex flex-col gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-5">
-                <span className="text-[21px] font-medium text-[var(--color-text-primary)]">{item.title}</span>
-                <span className="text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">{item.description}</span>
-              </StaggerItem>
+              <div key={item.title} className="flex flex-col gap-1.5 border-t border-[var(--color-border)] py-5">
+                <dt className="text-[21px] font-medium text-[var(--color-text-primary)]">{item.title}</dt>
+                <dd className="text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">{item.description}</dd>
+              </div>
             ))}
-          </StaggerGroup>
+          </dl>
         </div>
       </section>
 
       {/* Roadmap */}
-      <section className="border-t border-[var(--color-border)] py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <Reveal className="mx-auto mb-10 max-w-xl text-center">
-            <h2 className="text-[32px] font-semibold text-[var(--color-text-primary)]">Where it is, and where it&rsquo;s going</h2>
-            <p className="mt-2 text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
-              An honest list, so you know what to expect.
-            </p>
-          </Reveal>
-          <StaggerGroup className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {ROADMAP.map((column) => (
-              <StaggerItem key={column.heading} className="flex flex-col gap-3 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-surface)] p-5">
-                <span className="label-caps text-[var(--color-text-muted)]">{column.heading}</span>
+      <section className="py-20">
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
+          <SectionHead title={"Where it is, and where it’s going"} lede="An honest list, so you know what to expect." />
+          <div className="panels grid-cols-1 md:grid-cols-3">
+            {ROADMAP.map((column, i) => (
+              <div key={column.heading} className="flex flex-col gap-3 p-6">
+                <span
+                  className={cn(
+                    "text-[19px] font-medium",
+                    i === 0 ? "text-[var(--color-healthy-strong)]" : "text-[var(--color-text-secondary)]",
+                  )}
+                >
+                  {column.heading}
+                </span>
                 <ul className="flex flex-col gap-1.5 text-[18px] text-[var(--color-text-secondary)]">
                   {column.items.map((item) => (
                     <li key={item} className="flex gap-2">
@@ -358,43 +329,43 @@ export function MarketingHomePage() {
                     </li>
                   ))}
                 </ul>
-              </StaggerItem>
+              </div>
             ))}
-          </StaggerGroup>
+          </div>
         </div>
       </section>
 
-      {/* Built with + closing CTA */}
-      <section className="border-t border-[var(--color-border)] bg-[var(--color-bg-surface)]/50 py-16 sm:py-20">
-        <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-5 px-5 text-center sm:px-6">
-          <h2 className="text-[32px] font-semibold text-[var(--color-text-primary)]">
-            Connect your first website in a minute.
-          </h2>
-          <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
-            Free to try. No card needed.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button size="md" variant="primary" className="h-10 px-4 text-[19px]" onClick={() => navigate("/signup")}>
-              Start Free Trial
-            </Button>
-            <Button size="md" variant="secondary" className="h-10 px-4 text-[19px]" onClick={() => navigate("/docs")}>
-              Read the docs
-            </Button>
+      {/* Closing action + what it is built with */}
+      <section className="border-t border-[var(--color-border)] py-20">
+        <div className="mx-auto grid w-full max-w-6xl items-end gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="flex flex-col gap-5">
+            <h2 className="text-[48px] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--color-text-primary)]">
+              Connect your first website in a minute.
+            </h2>
+            <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">Free to try. No card needed.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button size="md" variant="primary" className="px-5" onClick={() => navigate("/signup")}>
+                Start Free Trial
+              </Button>
+              <Button size="md" variant="secondary" className="px-5" onClick={() => navigate("/docs")}>
+                Read the docs
+              </Button>
+            </div>
           </div>
-          <div className="mt-4 flex flex-col items-center gap-2">
-            <span className="label-caps text-[var(--color-text-muted)]">Built with</span>
-            <ul className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex flex-col gap-3 lg:items-end">
+            <span className="text-[17px] font-medium text-[var(--color-text-muted)]">Built with</span>
+            <ul className="flex flex-wrap gap-2 lg:justify-end">
               {BUILT_WITH.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-xs border border-[var(--color-border-strong)] px-2 py-1 font-mono text-[14.5px] text-[var(--color-text-secondary)]"
+                  className="rounded-sm border border-[var(--color-border-strong)] px-2.5 py-1 text-[15.5px] text-[var(--color-text-secondary)]"
                 >
                   {tech}
                 </li>
               ))}
             </ul>
           </div>
-        </Reveal>
+        </div>
       </section>
     </div>
   );

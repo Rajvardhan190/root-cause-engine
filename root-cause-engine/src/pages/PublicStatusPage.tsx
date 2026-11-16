@@ -79,8 +79,9 @@ export function PublicStatusPage() {
   return (
     <div className="mx-auto flex min-h-screen max-w-3xl flex-col gap-5 px-5 py-10 sm:px-6">
       <header className="flex flex-col gap-1">
-        <span className="label-caps text-[var(--color-text-muted)]">Status</span>
-        <h1 className="text-[34px] font-semibold leading-tight text-[var(--color-text-primary)]">{data.project}</h1>
+        <h1 className="text-[44px] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--color-text-primary)]">
+          {data.project} <span className="text-[var(--color-text-muted)]">status</span>
+        </h1>
       </header>
 
       <Panel rail={data.overall} className="flex flex-col gap-1 px-5 py-4">

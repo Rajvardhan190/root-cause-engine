@@ -57,7 +57,7 @@ export function VerifyEmailCard({
       title="Check your email"
       description={`We sent a 6-digit code to ${email || "your email address"}. Type it below to confirm it's yours.`}
       footer={
-        <button type="button" onClick={onBack} className="font-medium text-[var(--color-accent-strong)] hover:underline">
+        <button type="button" onClick={onBack} className="inline-flex min-h-[44px] items-center whitespace-nowrap font-medium text-[var(--color-accent)] underline decoration-[var(--color-border-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]">
           Back
         </button>
       }
@@ -84,7 +84,7 @@ export function VerifyEmailCard({
           </p>
         )}
         {info && <p className="text-[16.5px] text-[var(--color-healthy-strong)]">{info}</p>}
-        <Button type="submit" variant="primary" className="mt-1 h-9" disabled={busy}>
+        <Button type="submit" variant="primary" className="mt-1 h-[48px]" disabled={busy}>
           {busy ? "Checking…" : "Confirm email"}
         </Button>
         <button

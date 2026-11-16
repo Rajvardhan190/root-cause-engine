@@ -466,10 +466,10 @@ setInterval(async () => {
         </Section>
 
         <div className="flex flex-wrap items-center gap-3 border-t border-[var(--color-border)] pt-10">
-          <Button size="md" variant="primary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/signup")}>
+          <Button size="md" variant="primary" className="px-5" onClick={() => navigate("/signup")}>
             Start Free Trial
           </Button>
-          <Button size="md" variant="secondary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/resources")}>
+          <Button size="md" variant="secondary" className="px-5" onClick={() => navigate("/resources")}>
             Read the FAQ
           </Button>
         </div>

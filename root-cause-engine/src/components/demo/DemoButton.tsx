@@ -37,7 +37,7 @@ export function DemoButton({
   }
 
   return (
-    <span className="inline-flex flex-col gap-1">
+    <span className={className?.includes("w-full") ? "flex w-full flex-col gap-1" : "inline-flex flex-col gap-1"}>
       <Button type="button" size="md" variant={variant} className={className} disabled={busy} onClick={() => void go()}>
         <PlayCircle size={18} strokeWidth={1.75} />
         {busy ? "Opening the demo…" : label}

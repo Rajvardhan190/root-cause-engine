@@ -1,12 +1,12 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ShaderBackground } from "../effects/ShaderBackground";
+import { Logo } from "../ui/Logo";
 
 const BOOT_LINES = [
-  "INITIALIZING ROOT-CAUSE ENGINE",
-  "CONNECTING TELEMETRY STREAMS",
-  "MAPPING SERVICE DEPENDENCIES",
-  "CORRELATION ENGINE ONLINE",
+  "Initializing root-cause engine",
+  "Connecting telemetry streams",
+  "Mapping service dependencies",
+  "Correlation engine online",
 ];
 
 const SESSION_KEY = "rce.boot-seen";
@@ -75,28 +75,17 @@ export function BootSequence() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center gap-6 overflow-hidden bg-[var(--color-bg-base)]"
+          className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center gap-6 overflow-hidden bg-[var(--color-bg-deep)]"
           onClick={() => setVisible(false)}
           aria-hidden="true"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="pointer-events-none absolute inset-0 opacity-35">
-            <ShaderBackground />
-          </div>
-
           <div className="relative flex flex-col items-center gap-7 px-6 text-center">
-            <motion.div
-              initial={{ opacity: 0, filter: "blur(4px)" }}
-              animate={{ opacity: 1, filter: "blur(0px)" }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-[24px] font-bold uppercase tracking-[0.25em] text-[var(--color-accent)] drop-shadow-[0_0_20px_var(--color-accent)]"
-            >
-              Root-Cause Engine
-            </motion.div>
+            <Logo size={30} withWordmark />
 
-            <div className="flex h-[92px] w-[300px] flex-col items-start gap-1.5 font-mono text-[16.5px] text-[var(--color-text-muted)] sm:w-[360px]">
+            <div className="flex h-[124px] w-[300px] flex-col items-start gap-1.5 text-[17px] text-[var(--color-text-muted)] sm:w-[380px]">
               {BOOT_LINES.slice(0, lineIndex).map((line) => (
                 <div key={line} className="flex items-center gap-2">
                   <span className="text-[var(--color-healthy)]">&#10003;</span>
@@ -104,15 +93,12 @@ export function BootSequence() {
                 </div>
               ))}
               {lineIndex < BOOT_LINES.length && (
-                <span
-                  className="inline-block h-3 w-1.5 bg-[var(--color-accent)]"
-                  style={{ animation: "boot-cursor-blink 1s step-end infinite" }}
-                />
+                <span className="inline-block h-4 w-2 bg-[var(--color-accent)]" />
               )}
             </div>
           </div>
 
-          <span className="absolute bottom-7 font-mono text-[15px] uppercase tracking-wider text-[var(--color-text-disabled)]">
+          <span className="absolute bottom-7 text-[15px] text-[var(--color-text-muted)]">
             Click or press any key to skip
           </span>
         </motion.div>

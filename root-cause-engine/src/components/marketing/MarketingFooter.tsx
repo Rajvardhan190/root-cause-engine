@@ -40,10 +40,10 @@ const COLUMNS: { heading: string; links: { label: string; to: string }[] }[] = [
 /** Standard marketing-site footer: brand mark, link columns, legal line. */
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-[var(--color-border)]">
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg-deep)]">
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-6">
-          <div className="col-span-2 flex flex-col gap-3">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-7">
+          <div className="col-span-2 flex flex-col gap-3 md:col-span-3 lg:col-span-2">
             <Logo size={27} withWordmark />
             <p className="max-w-xs text-[19px] leading-relaxed text-[var(--color-text-muted)]">
               Connect your website, backend, server and database, and see which part failed first.
@@ -52,14 +52,12 @@ export function MarketingFooter() {
 
           {COLUMNS.map((col) => (
             <div key={col.heading} className="flex flex-col gap-2.5">
-              <span className="font-mono text-[16px] uppercase tracking-wider text-[var(--color-text-muted)]">
-                {col.heading}
-              </span>
+              <span className="text-[17px] font-medium text-[var(--color-text-muted)]">{col.heading}</span>
               {col.links.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
-                  className="text-[19px] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
+                  className="whitespace-nowrap text-[19px] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-accent)]"
                 >
                   {link.label}
                 </NavLink>

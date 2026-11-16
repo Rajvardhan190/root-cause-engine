@@ -2,6 +2,14 @@
  * hero: Stage (/), Settled (other public pages), none (app) · nav: top bar with one amber action · footer: four-column index on a paper-3 band · imagery: the product · signature: one reading set large in the measured face per screen · console: graphite
  * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, the old cyan glow and glass were the only energy, so the large measured reading carries it instead */
+/* Hallmark · dropped the "Root-Cause Engine" eyebrow over the / heading · 54 names it, and the nav already carries the name */
+/* Hallmark · reworded "One place to see why things break" to "Product", "Built for the team that gets paged" to "Solutions", "Simple pricing that scales with your team" to "Pricing", "Get up to speed quickly" to "Resources", "See Root-Cause Engine on a real scenario" to "Book a Demo", "Connect your website or app" to "Docs", "What we keep, in plain words" to "Privacy", "The ground rules, in plain words" to "Terms" as the page headings · 54 names the eyebrow above them; each old heading stays word for word as the lede beneath */
+/* Hallmark · reworded the status page heading "<project>" to "<project> status" · 54 names the "Status" eyebrow above it, folded into the heading */
+/* Hallmark · reworded "Welcome back — pick up" to "Welcome back. Pick up", "All set — you can" to "All set. You can", "Thanks, <name> — this is" to "Thanks, <name>. This is", "Root Cause Investigation — <id>" to the title with the id beside it · 19 names the dash in copy */
+/* Hallmark · reworded "Illustration · example times" to "Illustration, example times" · 63 names the middle-dot meta string */
+/* Hallmark · reworded the intro screen lines from capitals to sentence case ("Initializing root-cause engine" and the rest) · 67 names tracked capitals */
+/* Hallmark · dropped onMouseMove={heroCtaOnMouseMove}, onMouseLeave={heroCtaOnMouseLeave}, onMouseMove={onMouseMove}, onMouseLeave={onMouseLeave} · they drove the magnetic call to action and the tilting hero preview, and Console stays still under the pointer */
+/* Hallmark · the cause illustration on / plays once and stops on its conclusion, with a "Play again" button · 18 asks for a pause on any loop */
 @import "tailwindcss";
 @import url("./tokens.css");
 @import url("./base.css") layer(base);

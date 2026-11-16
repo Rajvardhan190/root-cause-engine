@@ -133,8 +133,8 @@ export function ProductPage() {
                     <span
                       className={
                         feature.state === "live"
-                          ? "rounded-xs border border-[var(--color-healthy)] px-1.5 py-0.5 font-mono text-[12px] uppercase tracking-wider text-[var(--color-healthy-strong)]"
-                          : "rounded-xs border border-dashed border-[var(--color-border-strong)] px-1.5 py-0.5 font-mono text-[12px] uppercase tracking-wider text-[var(--color-text-muted)]"
+                          ? "rounded-xs border border-[var(--color-healthy)] px-1.5 py-0.5 font-medium text-[14px] text-[var(--color-healthy-strong)]"
+                          : "rounded-xs border border-dashed border-[var(--color-border-strong)] px-1.5 py-0.5 font-medium text-[14px] text-[var(--color-text-muted)]"
                       }
                     >
                       {feature.state === "live" ? "Live" : "Coming soon"}
@@ -156,10 +156,10 @@ export function ProductPage() {
             Connect your first website in a minute
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button size="md" variant="primary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/signup")}>
+            <Button size="md" variant="primary" className="px-5" onClick={() => navigate("/signup")}>
               Start Free Trial
             </Button>
-            <Button size="md" variant="secondary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/docs")}>
+            <Button size="md" variant="secondary" className="px-5" onClick={() => navigate("/docs")}>
               Read the docs
             </Button>
           </div>

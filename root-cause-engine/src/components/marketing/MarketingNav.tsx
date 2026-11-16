@@ -17,8 +17,8 @@ const LINKS = [
 
 const NAV_LINK_CLASS = ({ isActive }: { isActive: boolean }) =>
   cn(
-    "text-[13.5px] transition-colors",
-    isActive ? "text-[var(--color-text-primary)]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+    "whitespace-nowrap text-[17px] transition-colors",
+    isActive ? "text-[var(--color-accent)]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
   );
 
 /**
@@ -42,8 +42,8 @@ export function MarketingNav() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-bg-base)]/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-bg-base)]">
+      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-6 px-5 sm:px-6">
         <NavLink to="/" className="shrink-0">
           <Logo size={18} withWordmark />
         </NavLink>
@@ -58,11 +58,11 @@ export function MarketingNav() {
 
         <div className="hidden items-center gap-2 md:flex">
           {isAuthenticated ? (
-            <Button size="sm" variant="primary" onClick={() => navigate("/overview")}>
+            <Button size="sm" variant="primary" className="h-[44px] px-4" onClick={() => navigate("/overview")}>
               Go to app
             </Button>
           ) : (
-            <Button size="sm" variant="ghost" onClick={() => navigate("/login")}>
+            <Button size="sm" variant="ghost" className="h-[44px] px-4" onClick={() => navigate("/login")}>
               Log in
             </Button>
           )}
@@ -71,7 +71,7 @@ export function MarketingNav() {
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="flex h-9 w-9 items-center justify-center rounded-sm text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-text-primary)] md:hidden"
+          className="flex h-[44px] w-[44px] items-center justify-center rounded-md text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-surface)] hover:text-[var(--color-text-primary)] md:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
         >
@@ -97,7 +97,7 @@ export function MarketingNav() {
                     key={link.to}
                     to={link.to}
                     onClick={() => setMobileOpen(false)}
-                    className="text-[14px] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
+                    className="py-1 text-[19px] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
                   >
                     {link.label}
                   </NavLink>

@@ -59,7 +59,7 @@ export function SignupPage() {
       footer={
         <>
           Already have an account?{" "}
-          <button type="button" onClick={() => navigate("/login")} className="font-medium text-[var(--color-accent-strong)] hover:underline">
+          <button type="button" onClick={() => navigate("/login")} className="inline-flex min-h-[44px] items-center whitespace-nowrap font-medium text-[var(--color-accent)] underline decoration-[var(--color-border-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]">
             Log in
           </button>
         </>
@@ -125,7 +125,7 @@ export function SignupPage() {
           </p>
         )}
 
-        <Button type="submit" variant="primary" className="mt-1 h-9" disabled={submitting}>
+        <Button type="submit" variant="primary" className="mt-1 h-[48px]" disabled={submitting}>
           {submitting ? "Creating account…" : "Create Account"}
         </Button>
 
