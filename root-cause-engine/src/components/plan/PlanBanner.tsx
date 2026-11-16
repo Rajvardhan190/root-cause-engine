@@ -61,8 +61,8 @@ export function PlanBanner() {
 
   const Icon = kind === "free" ? Sparkles : Clock;
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--color-accent)]/30 bg-[var(--color-accent-muted)] px-4 py-2">
-      <Icon size={18} strokeWidth={1.75} className="shrink-0 text-[var(--color-accent-strong)]" />
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-l-2 border-[var(--color-border)] border-l-[var(--color-accent)] bg-[var(--color-bg-surface)] px-4 py-2">
+      <Icon size={18} strokeWidth={1.75} className="shrink-0 text-[var(--color-accent)]" />
       <p className="min-w-0 flex-1 text-[15.5px] text-[var(--color-text-secondary)]">{text}</p>
       <UpgradeMessage />
       <UpgradeButton label={button} />
@@ -70,7 +70,7 @@ export function PlanBanner() {
         type="button"
         onClick={close}
         aria-label="Hide this message"
-        className="rounded-sm p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-text-primary)]"
+        className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-md text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-text-primary)]"
       >
         <X size={17} />
       </button>

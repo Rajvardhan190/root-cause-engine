@@ -51,7 +51,7 @@ export function NotificationsPopover({ open, onClose, signals, anchorRef }: Noti
           ref={popoverRef}
           role="menu"
           aria-label="Recent notifications"
-          className="absolute right-4 top-[calc(var(--spacing-topbar)+4px)] z-40 w-80 overflow-hidden rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] shadow-2xl"
+          className="absolute right-4 top-[calc(var(--spacing-topbar)+4px)] z-40 w-80 overflow-hidden rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)]"
           initial={{ opacity: 0, scale: 0.94, y: -8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: -6 }}
@@ -59,9 +59,7 @@ export function NotificationsPopover({ open, onClose, signals, anchorRef }: Noti
           style={{ transformOrigin: "top right" }}
         >
           <div className="border-b border-[var(--color-border)] px-3 py-2">
-            <span className="font-mono text-[16px] uppercase tracking-wider text-[var(--color-text-muted)]">
-              Recent Signals
-            </span>
+            <span className="text-[16px] font-medium text-[var(--color-text-secondary)]">Recent Signals</span>
           </div>
           {notable.length === 0 ? (
             <p className="px-3 py-4 text-[19px] text-[var(--color-text-muted)]">
@@ -83,7 +81,7 @@ export function NotificationsPopover({ open, onClose, signals, anchorRef }: Noti
                     <StatusDot status={signal.severity} className="mt-1.5" />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="font-mono text-[16.5px] text-[var(--color-text-muted)]">
+                        <span className="font-mono text-[16.5px] text-[var(--color-secondary)]">
                           {signal.timestamp}
                         </span>
                         <span className="font-mono text-[16.5px] text-[var(--color-text-primary)]">

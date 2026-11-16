@@ -10,6 +10,9 @@
 /* Hallmark · reworded the intro screen lines from capitals to sentence case ("Initializing root-cause engine" and the rest) · 67 names tracked capitals */
 /* Hallmark · dropped onMouseMove={heroCtaOnMouseMove}, onMouseLeave={heroCtaOnMouseLeave}, onMouseMove={onMouseMove}, onMouseLeave={onMouseLeave} · they drove the magnetic call to action and the tilting hero preview, and Console stays still under the pointer */
 /* Hallmark · the cause illustration on / plays once and stops on its conclusion, with a "Play again" button · 18 asks for a pause on any loop */
+/* Hallmark · the app sidebar is a labelled column at every width above lg instead of an icon rail that widened on hover · 10a names the width transition, and the labels and group questions now read at once */
+/* Hallmark · reworded "Something's wrong — what's going on?" to "Something's wrong. What's going on?" in the sidebar · 19 names the dash in copy */
+/* Hallmark · the app page headings (PageHeading) now open the line beneath the title with their question instead of setting it above as a small label · 54 names the eyebrow */
 @import "tailwindcss";
 @import url("./tokens.css");
 @import url("./base.css") layer(base);
@@ -85,7 +88,7 @@
   /* Layout constants: the sidebar is a hover-expand rail. */
   --spacing-sidebar-collapsed: 5rem;
   --spacing-sidebar-expanded: 16rem;
-  --spacing-topbar: 4rem;
+  --spacing-topbar: 3rem;
 }
 
 /* ==========================================================================
@@ -261,6 +264,15 @@
     --glitch: 0;
     opacity: calc(1 - var(--glitch) * 0.7);
   }
+}
+
+/* Form controls: the edge is drawn a step brighter than a hairline so a field
+   reads at 3:1 against the panel it sits on (unlayered, so it wins over the
+   per-component border colours). Error styling stays on the message. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-color: var(--color-text-disabled);
 }
 
 @keyframes page-enter {

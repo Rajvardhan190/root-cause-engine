@@ -112,7 +112,7 @@ export function CommandPalette({ open, onClose, services, incidents }: CommandPa
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 pt-[15vh]"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--color-bg-deep)]/80 pt-[15vh]"
           onClick={onClose}
           role="presentation"
           initial={{ opacity: 0 }}
@@ -125,7 +125,7 @@ export function CommandPalette({ open, onClose, services, incidents }: CommandPa
             aria-modal="true"
             aria-label="Quick search"
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[60vh] w-full max-w-lg flex-col overflow-hidden rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] shadow-2xl"
+            className="flex max-h-[60vh] w-full max-w-lg flex-col overflow-hidden rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)]"
             initial={{ opacity: 0, scale: 0.95, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
@@ -143,7 +143,7 @@ export function CommandPalette({ open, onClose, services, incidents }: CommandPa
             aria-label="Search services and incidents"
             className="w-full bg-transparent text-[19.5px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
           />
-          <kbd className="shrink-0 rounded-xs border border-[var(--color-border-strong)] px-1.5 py-0.5 font-mono text-[15px] text-[var(--color-text-muted)]">
+          <kbd className="shrink-0 rounded-sm border border-[var(--color-border-strong)] px-1.5 py-0.5 text-[15px] text-[var(--color-text-muted)]">
             Esc
           </kbd>
         </div>

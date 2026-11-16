@@ -70,7 +70,7 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: "Investigate",
-    question: "Something's wrong — what's going on?",
+    question: "Something's wrong. What's going on?",
     items: [
       { label: "Incidents", path: "/incidents", icon: Siren },
       { label: "Dependencies", path: "/dependencies", icon: Waypoints, pro: true },

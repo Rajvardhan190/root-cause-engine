@@ -28,10 +28,9 @@ interface TopbarProps {
 }
 
 /**
- * Full-width glassmorphic topbar, matching the Stitch export's chrome:
- * wordmark on the left, current section title, search / notifications /
- * settings / avatar on the right. The sidebar sits below this, not beside
- * it — this bar spans the whole viewport width.
+ * The full-width top bar: wordmark and the current page on the left;
+ * environment, search, notifications, settings and avatar on the right.
+ * The sidebar sits below it, not beside it.
  */
 export function Topbar({ onOpenNav }: TopbarProps) {
   const title = useCurrentTitle();
@@ -64,30 +63,30 @@ export function Topbar({ onOpenNav }: TopbarProps) {
   }, []);
 
   return (
-    <header className="relative z-30 flex h-[var(--spacing-topbar)] shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-bg-surface)]/70 px-4 backdrop-blur-2xl sm:px-5">
+    <header className="relative z-30 flex h-[var(--spacing-topbar)] shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-bg-deep)] px-4 sm:px-5">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onOpenNav}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-text-primary)] lg:hidden"
+          className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-md text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-text-primary)] lg:hidden"
           aria-label="Open navigation"
         >
           <Menu size={24} strokeWidth={1.75} />
         </button>
         <Logo size={30} withWordmark className="hidden sm:flex" />
         <div className="hidden h-6 w-px bg-[var(--color-border-strong)] sm:block" />
-        <h1 className="truncate label-caps text-[var(--color-text-secondary)]">{title}</h1>
+        <h1 className="truncate text-[19px] font-medium text-[var(--color-text-primary)]">{title}</h1>
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">
-        <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-[var(--color-healthy)]/40 bg-[var(--color-healthy-muted)] px-2 py-0.5 label-caps text-[var(--color-healthy-strong)] sm:inline-flex">
+        <span className="mr-1 hidden items-center gap-1.5 rounded-sm border border-[var(--color-border)] bg-[var(--color-healthy-muted)] px-2 py-0.5 text-[15px] font-medium text-[var(--color-healthy-strong)] sm:inline-flex">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-healthy)]" />
           production
         </span>
         <button
           type="button"
           onClick={() => setPaletteOpen(true)}
-          className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-accent)]"
+          className="flex h-[44px] w-[44px] items-center justify-center rounded-md text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-text-primary)]"
           aria-label="Search services and incidents"
           title="Search (press /)"
         >
@@ -97,23 +96,23 @@ export function Topbar({ onOpenNav }: TopbarProps) {
           ref={bellRef}
           type="button"
           onClick={() => setNotifOpen((open) => !open)}
-          className="relative flex h-8 w-8 items-center justify-center rounded-sm text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-accent)]"
+          className="relative flex h-[44px] w-[44px] items-center justify-center rounded-md text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-text-primary)]"
           aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ""}`}
           aria-expanded={notifOpen}
         >
           <Bell size={24} strokeWidth={1.75} />
           {unreadCount > 0 && (
-            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[var(--color-critical)] shadow-[0_0_6px_var(--color-critical)]" />
+            <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full border border-[var(--color-bg-deep)] bg-[var(--color-critical)]" />
           )}
         </button>
         <Link
           to={SETTINGS_ITEM.path}
-          className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-accent)]"
+          className="flex h-[44px] w-[44px] items-center justify-center rounded-md text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-bg-raised)] hover:text-[var(--color-text-primary)]"
           aria-label="Settings"
         >
           <Settings size={24} strokeWidth={1.75} />
         </Link>
-        <div className="ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] label-caps text-[var(--color-text-secondary)]">
+        <div className="ml-1 flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[15px] font-medium text-[var(--color-text-secondary)]">
           RC
         </div>
       </div>

@@ -10,15 +10,10 @@ import { SampleDataBanner } from "../components/demo/SampleDataBanner";
 import { PlanProvider } from "../context/PlanContext";
 
 /**
- * Top-level application shell, matching the Stitch structure: a full-width
- * glass topbar across the top (wordmark, search, notifications, settings,
- * avatar), with the icon-rail sidebar and scrollable content below it —
- * rather than the sidebar running the full viewport height beside a
- * shorter topbar.
- *
- * The desktop rail hover-expands in place (reflowing content, per the
- * source markup); below `lg` it's an off-canvas drawer opened from the
- * Topbar's menu button.
+ * Top-level application shell: a full-width top bar (wordmark, current
+ * page, search, notifications, settings, avatar), with the labelled sidebar
+ * and the scrolling content below it. Below `lg` the sidebar is an
+ * off-canvas drawer opened from the top bar's menu button.
  */
 export function AppLayout() {
   const [navOpen, setNavOpen] = useState(false);
