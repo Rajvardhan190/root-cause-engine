@@ -51,7 +51,7 @@ interface StatProps {
 function Stat({ label, value, help }: StatProps) {
   return (
     <div className="flex flex-col gap-0.5 px-4 py-3">
-      <span className="font-mono text-[16px] uppercase tracking-wider text-[var(--color-text-muted)]">
+      <span className="font-medium text-[16px] text-[var(--color-text-muted)]">
         {help ? <InfoTooltip text={help}>{label}</InfoTooltip> : label}
       </span>
       <span className="font-mono text-[24px] font-semibold text-[var(--color-text-primary)]">
@@ -92,7 +92,7 @@ export function ServiceDetailPanel({ service, serviceById, onSelectService }: Se
               <h2 className="text-[21px] font-medium text-[var(--color-text-primary)]">
                 {service.name}
               </h2>
-              <span className="rounded-xs border border-[var(--color-border-strong)] px-1.5 py-0.5 font-mono text-[16px] uppercase tracking-wider text-[var(--color-text-muted)]">
+              <span className="rounded-xs border border-[var(--color-border-strong)] px-1.5 py-0.5 font-medium text-[16px] text-[var(--color-text-muted)]">
                 {SERVICE_CATEGORY_LABEL[service.category]}
               </span>
             </div>
@@ -182,7 +182,7 @@ export function ServiceDetailPanel({ service, serviceById, onSelectService }: Se
 
         <PanelBody className="flex flex-1 flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-mono text-[16px] uppercase tracking-wider text-[var(--color-text-muted)]">
+            <h3 className="font-medium text-[16px] text-[var(--color-text-muted)]">
               Recent activity
             </h3>
             {service.monitored && (
@@ -214,7 +214,7 @@ export function ServiceDetailPanel({ service, serviceById, onSelectService }: Se
                       <span className="font-mono text-[16.5px] text-[var(--color-text-muted)]">
                         {event.timestamp}
                       </span>
-                      <span className="font-mono text-[16px] uppercase tracking-wide text-[var(--color-text-muted)]">
+                      <span className="font-medium text-[16px] text-[var(--color-text-muted)]">
                         {event.type}
                       </span>
                     </div>

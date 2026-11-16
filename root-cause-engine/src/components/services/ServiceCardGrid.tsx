@@ -107,7 +107,7 @@ export function ServiceCardGrid({ services, selectedId, onSelect }: ServiceCardG
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
-        <label className="flex w-full max-w-sm items-center gap-2 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5">
+        <label className="flex w-full max-w-sm items-center gap-2 rounded-md border border-[var(--color-text-disabled)] bg-[var(--color-bg-deep)] focus-within:outline focus-within:outline-2 focus-within:outline-[var(--color-accent)] px-2.5 py-1.5">
           <Search size={20} strokeWidth={1.75} className="shrink-0 text-[var(--color-text-muted)]" />
           <input
             type="text"
@@ -126,7 +126,7 @@ export function ServiceCardGrid({ services, selectedId, onSelect }: ServiceCardG
               onClick={() => setStatusFilter(f.key)}
               aria-pressed={statusFilter === f.key}
               className={cn(
-                "rounded-xs border px-2 py-1 font-mono text-[16px] uppercase tracking-wider transition-colors",
+                "rounded-xs border px-2 py-1 font-medium text-[16px] transition-colors",
                 statusFilter === f.key
                   ? "border-[var(--color-accent)] bg-[var(--color-accent-muted)] text-[var(--color-accent-strong)]"
                   : "border-[var(--color-border-strong)] text-[var(--color-text-muted)] hover:border-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]",
@@ -181,7 +181,7 @@ export function ServiceCardGrid({ services, selectedId, onSelect }: ServiceCardG
                     <motion.span
                       layoutId="service-card-focus-ring"
                       className="glow-active pointer-events-none absolute inset-0 rounded-md"
-                      style={{ ["--glow-color" as string]: "rgb(0 240 255 / 45%)" }}
+                      style={{ ["--glow-color" as string]: "var(--color-border-strong)" }}
                       transition={{ type: "spring", stiffness: 380, damping: 34 }}
                     />
                   )}

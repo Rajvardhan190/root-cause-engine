@@ -302,7 +302,7 @@ export function MonitorPanel({ service, onChanged }: MonitorPanelProps) {
 
         {service.monitored && (
           <div className="flex flex-col gap-1">
-            <h3 className="font-mono text-[16px] uppercase tracking-wider text-[var(--color-text-muted)]">
+            <h3 className="font-medium text-[16px] text-[var(--color-text-muted)]">
               Check history
             </h3>
             {visible.length === 0 ? (

@@ -429,7 +429,7 @@ export function AlertsPage() {
                     <span className="font-medium">{EVENT_LABEL[row.event]}</span>
                     <span
                       className={cn(
-                        "rounded-xs border px-1.5 py-0.5 font-mono text-[12.5px] uppercase tracking-wider",
+                        "rounded-xs border px-1.5 py-0.5 font-medium text-[12.5px]",
                         STATUS_STYLE[row.status],
                       )}
                     >

@@ -90,12 +90,11 @@ export function IncidentDetailPage() {
         <Panel
           rail={incident.severity}
           className={isCriticalActive ? "glow-active" : undefined}
-          style={isCriticalActive ? ({ "--glow-color": "rgb(255 0 60 / 14%)" } as never) : undefined}
+          style={isCriticalActive ? ({ "--glow-color": "var(--color-critical)" } as never) : undefined}
         >
           <PanelHeader className="flex-col items-start gap-2 sm:flex-row sm:items-center">
             <div>
-              <span className="label-caps text-[var(--color-text-muted)]">What's wrong?</span>
-              <div className="mt-1 flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-[22.5px] font-medium text-[var(--color-text-primary)]">
                   {incident.title}
                 </h2>
@@ -184,7 +183,7 @@ export function IncidentDetailPage() {
                         <span className="font-mono text-[16.5px] text-[var(--color-text-muted)]">
                           {signal.timestamp}
                         </span>
-                        <span className="font-mono text-[16px] uppercase tracking-wide text-[var(--color-text-muted)]">
+                        <span className="font-medium text-[16px] text-[var(--color-text-muted)]">
                           {signal.type}
                         </span>
                       </div>
@@ -206,7 +205,7 @@ export function IncidentDetailPage() {
 function DetailStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-0.5 px-4 py-3">
-      <span className="font-mono text-[16px] uppercase tracking-wider text-[var(--color-text-muted)]">
+      <span className="font-medium text-[16px] text-[var(--color-text-muted)]">
         {label}
       </span>
       <span className="font-mono text-[19.5px] font-medium text-[var(--color-text-primary)]">

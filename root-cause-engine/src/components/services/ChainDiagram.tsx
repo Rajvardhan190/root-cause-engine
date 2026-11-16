@@ -123,7 +123,7 @@ export function ChainDiagram({ parts, links, selectedId, onSelect, causeIds = []
               style={{ left: `${pos.x}%`, top: `${pos.y}%`, borderColor: color }}
             >
               {isCause && (
-                <span className="absolute -top-2.5 left-2 rounded-xs bg-[var(--color-critical)] px-1.5 py-0.5 font-mono text-[11.5px] uppercase tracking-wider text-white">
+                <span className="absolute -top-2.5 left-2 rounded-xs bg-[var(--color-critical)] px-1.5 py-0.5 font-medium text-[11.5px] text-white">
                   Likely cause
                 </span>
               )}

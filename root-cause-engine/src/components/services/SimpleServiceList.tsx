@@ -29,7 +29,7 @@ export function SimpleServiceList({ services, selectedId, onSelect }: SimpleServ
 
   return (
     <div className="flex flex-col gap-3">
-      <label className="flex w-full max-w-sm items-center gap-2 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5">
+      <label className="flex w-full max-w-sm items-center gap-2 rounded-md border border-[var(--color-text-disabled)] bg-[var(--color-bg-deep)] focus-within:outline focus-within:outline-2 focus-within:outline-[var(--color-accent)] px-2.5 py-1.5">
         <Search size={20} strokeWidth={1.75} className="shrink-0 text-[var(--color-text-muted)]" />
         <input
           type="text"

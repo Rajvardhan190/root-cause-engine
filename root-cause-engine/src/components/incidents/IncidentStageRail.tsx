@@ -48,7 +48,7 @@ export function IncidentStageRail({ incident, variant = "full", className }: Inc
                       ? undefined
                       : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
                   }
-                  transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                  transition={{ duration: 1.6, repeat: 2, ease: "easeInOut" }}
                 />
               )}
               {variant === "full" && (
@@ -75,7 +75,7 @@ export function IncidentStageRail({ incident, variant = "full", className }: Inc
         <p className="data-mono text-[16.5px] text-[var(--color-text-muted)]">
           {stage.resolved ? (
             <span className="text-[var(--color-healthy-strong)]">
-              Recovered to Normal — peaked at {stage.label}
+              Recovered to Normal (peaked at {stage.label})
             </span>
           ) : (
             <>

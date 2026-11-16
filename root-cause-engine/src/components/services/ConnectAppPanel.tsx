@@ -19,7 +19,7 @@ function LoadBar({ label, value }: { label: string; value?: number | null }) {
   return (
     <div className="flex items-center gap-3 text-[16px]">
       <span className="w-16 text-[var(--color-text-secondary)]">{label}</span>
-      <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--color-surface-raised,rgba(255,255,255,0.08))]">
+      <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--color-bg-raised)]">
         <div className="h-full rounded-full" style={{ width: `${value}%`, background: color }} />
       </div>
       <span className="w-14 text-right font-mono">{value.toFixed(0)}%</span>

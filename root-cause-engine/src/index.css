@@ -13,6 +13,12 @@
 /* Hallmark · the app sidebar is a labelled column at every width above lg instead of an icon rail that widened on hover · 10a names the width transition, and the labels and group questions now read at once */
 /* Hallmark · reworded "Something's wrong — what's going on?" to "Something's wrong. What's going on?" in the sidebar · 19 names the dash in copy */
 /* Hallmark · the app page headings (PageHeading) now open the line beneath the title with their question instead of setting it above as a small label · 54 names the eyebrow */
+/* Hallmark · dropped the "Archive / Investigation Files" eyebrow over "Incident History" and the "What's wrong?" eyebrow over an incident's title · 54 names both, and each heading already says it */
+/* Hallmark · reworded "ROOT-CAUSE ENGINE", "ALL SYSTEMS ACTIVE", "<n> INCIDENTS ACTIVE" and the overview intro lines ("SYSTEM INITIALIZING" and the rest) to sentence case · 67 names tracked capitals */
+/* Hallmark · reworded "<service> — <n>% error rate" to "<service>: <n>% error rate", " — on target." to ": on target.", " — below the goal." to ": below the goal.", "Recovered to Normal — peaked at" to "Recovered to Normal (peaked at …)" · 19 names the dash in copy */
+/* Hallmark · reworded "Open Full Investigation →" to "Open Full Investigation" and "View in Services →" to "View in Services" · 63 names the arrow glued to a label */
+/* Hallmark · the overview status pill shows a line icon instead of the ✕ ⚠ ✓ characters · 30a names an emoji as an icon */
+/* Hallmark · the overview keeps its scroll-driven network story, without the shader, scanlines, glitch and glow; endless pulses on live markers now run three times · 18 asks for no endless loop */
 @import "tailwindcss";
 @import url("./tokens.css");
 @import url("./base.css") layer(base);

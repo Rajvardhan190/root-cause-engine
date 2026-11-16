@@ -36,7 +36,7 @@ function StatCell({ label, value, tone = "neutral", isFocused = false }: StatCel
       animate={isFocused ? { filter: ["brightness(1)", "brightness(1.7)", "brightness(1)"] } : { filter: "brightness(1)" }}
       transition={{ duration: 0.7, ease: "easeOut" }}
     >
-      <span className="font-mono text-[16px] uppercase tracking-wider text-[var(--color-text-muted)]">
+      <span className="font-medium text-[16px] text-[var(--color-text-muted)]">
         {label}
       </span>
       <span className={`font-mono font-tabular text-[30px] font-semibold leading-none ${TONE_TEXT[tone]}`}>

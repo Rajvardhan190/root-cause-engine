@@ -69,7 +69,7 @@ function DependencyChip({
         {other?.name ?? otherId}
       </span>
       {edge.critical && (
-        <span className="shrink-0 font-mono text-[13.5px] uppercase tracking-wide text-[var(--color-text-muted)]">
+        <span className="shrink-0 font-medium text-[13.5px] text-[var(--color-text-muted)]">
           critical
         </span>
       )}
@@ -82,7 +82,7 @@ function FlowLine({ atRisk }: { atRisk: boolean }) {
   const color = atRisk ? "var(--color-critical)" : "var(--color-accent)";
   return (
     <div className="flex h-full min-w-8 flex-1 items-center px-1">
-      <svg width="100%" height="4" preserveAspectRatio="none" className="block overflow-visible">
+      <svg width="100%" height="4" preserveAspectRatio="none" className="block overflow-visible" aria-hidden="true">
         <line
           x1="0"
           y1="2"
@@ -176,7 +176,7 @@ export function ServiceFocusMap({ service, serviceById, onSelectService }: Servi
               animate={
                 prefersReducedMotion ? { opacity: 0.6, scale: 1 } : { opacity: [0.6, 0, 0.6], scale: [1, 1.18, 1] }
               }
-              transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
+              transition={{ duration: 2, repeat: 2, ease: "easeOut" }}
             />
           )}
           <div

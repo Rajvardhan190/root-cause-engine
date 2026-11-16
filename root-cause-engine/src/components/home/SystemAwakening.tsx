@@ -20,7 +20,7 @@ import { summarizeServices, OVERALL_STATUS_LABEL } from "../../utils/overview";
 import { cn } from "../../utils/cn";
 import { AnimatedNumber } from "../ui/AnimatedNumber";
 import { Button } from "../ui/Button";
-import { ShaderBackground } from "../effects/ShaderBackground";
+import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
 
 /**
  * "System Awakening" — the Overview page's hero: a from-scratch, canvas-
@@ -57,12 +57,15 @@ const HERO_VH_PER_SECTION = 92;
 const INTRO_SESSION_KEY = "rce.home-awakening-seen";
 const AMBIENT_PARTICLE_COUNT = 90;
 
+// Canvas colours (the canvas needs plain hex). These are the Console
+// tokens in sRGB: ok, amber (a deviation), bad, cool blue (the instrument:
+// edges and particles) and muted ink. Keep in step with src/tokens.css.
 const COLOR = {
-  healthy: "#00f990",
-  warning: "#d05bff",
-  critical: "#ff003c",
-  accent: "#00f0ff",
-  textMuted: "#8a9a9b",
+  healthy: "#5fc47e",
+  warning: "#f1b94a",
+  critical: "#f0756a",
+  accent: "#70b4ef",
+  textMuted: "#a4a8ae",
 } as const;
 
 function statusColor(status: Service["status"]): string {
@@ -516,7 +519,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
         // Glow
         const glowR = radius * (3.2 + intensity * 3 + (isFocused ? 2.5 : 0));
         const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, glowR);
-        glow.addColorStop(0, rgba(color, 0.5 * alpha));
+        glow.addColorStop(0, rgba(color, 0.16 * alpha));
         glow.addColorStop(1, rgba(color, 0));
         ctx.fillStyle = glow;
         ctx.beginPath();
@@ -730,7 +733,6 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
         ref={stickyRef}
         className="sticky top-0 h-screen w-full overflow-hidden bg-[var(--color-bg-base)]"
       >
-        <ShaderBackground className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]" />
         <canvas
           ref={canvasRef}
           role="img"
@@ -744,36 +746,21 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at center, transparent 40%, rgba(5,5,5,0.55) 88%, rgba(5,5,5,0.85) 100%)",
+              "radial-gradient(ellipse at center, transparent 40%, color-mix(in oklab, var(--color-bg-base) 55%, transparent) 88%, color-mix(in oklab, var(--color-bg-base) 85%, transparent) 100%)",
           }}
         />
-
-        {/* A slow, near-invisible scanline sweep — the one purely atmospheric
-            texture pulled from the reference mockup's HeroCanvas, kept subtle
-            enough to read as "this is a live technical surface" rather than a
-            gimmick, and switched off entirely under reduced motion. */}
-        {!prefersReducedMotion && (
-          <div
-            className="pointer-events-none absolute inset-0 overflow-hidden opacity-40 mix-blend-overlay"
-            style={{
-              backgroundImage: "linear-gradient(rgba(0,240,255,0.35) 1px, transparent 1px)",
-              backgroundSize: "100% 3px",
-              animation: "scanline-drift 9s linear infinite",
-            }}
-          />
-        )}
 
         {/* Corner instrumentation labels — the reference mockup's persistent
             "ROOT-CAUSE ENGINE" / status-line corner readouts, reproduced here
             with this app's own real incident count rather than a fixed demo
             string, so the label is never lying about system state. */}
         <div className="pointer-events-none absolute inset-x-4 top-1 z-10 flex items-center justify-between sm:inset-x-6">
-          <span className="data-mono flex items-center gap-1.5 text-[13px] tracking-[0.2em] text-[var(--color-text-muted)]/70">
-            <span className="inline-block h-1 w-1 rounded-full bg-[var(--color-accent)]" />
-            ROOT-CAUSE ENGINE
+          <span className="flex items-center gap-1.5 text-[15px] font-medium text-[var(--color-text-muted)]">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
+            Root-Cause Engine
           </span>
           <span
-            className="data-mono flex items-center gap-1.5 text-[13px] tracking-[0.2em]"
+            className="flex items-center gap-1.5 text-[15px] font-medium"
             style={{ color: openIncidentCount > 0 ? COLOR.critical : COLOR.healthy }}
           >
             <span
@@ -781,8 +768,8 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
               style={{ background: openIncidentCount > 0 ? COLOR.critical : COLOR.healthy }}
             />
             {openIncidentCount > 0
-              ? `${openIncidentCount} INCIDENT${openIncidentCount === 1 ? "" : "S"} ACTIVE`
-              : "ALL SYSTEMS ACTIVE"}
+              ? `${openIncidentCount} incident${openIncidentCount === 1 ? "" : "s"} active`
+              : "All systems active"}
           </span>
         </div>
 
@@ -800,18 +787,20 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
           <button
             type="button"
             onClick={() => navigate(calmOverall === "healthy" ? "/services" : "/incidents")}
-            className="glass-panel pointer-events-auto flex items-center gap-2.5 rounded-full border px-4 py-2 transition-transform hover:scale-[1.02]"
+            className="pointer-events-auto flex items-center gap-3 rounded-lg border bg-[var(--color-bg-surface)] px-4 py-2.5 transition-colors hover:bg-[var(--color-bg-raised)]"
             style={{ borderColor: statusColor(calmOverall) }}
           >
-            <span
-              className="text-[24px] leading-none"
-              style={{ color: statusColor(calmOverall) }}
-              aria-hidden="true"
-            >
-              {calmOverall === "critical" ? "✕" : calmOverall === "warning" ? "⚠" : "✓"}
+            <span className="leading-none" style={{ color: statusColor(calmOverall) }} aria-hidden="true">
+              {calmOverall === "critical" ? (
+                <XCircle size={24} strokeWidth={1.75} />
+              ) : calmOverall === "warning" ? (
+                <AlertTriangle size={24} strokeWidth={1.75} />
+              ) : (
+                <CheckCircle2 size={24} strokeWidth={1.75} />
+              )}
             </span>
             <span className="flex flex-col items-start leading-tight">
-              <span className="text-[19.5px] font-semibold" style={{ color: statusColor(calmOverall) }}>
+              <span className="text-[19.5px] font-medium" style={{ color: statusColor(calmOverall) }}>
                 {calmOverall === "critical"
                   ? "Critical problem detected"
                   : calmOverall === "warning"
@@ -842,23 +831,23 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
               </span>{" "}
               active problem{openIncidentCount === 1 ? "" : "s"}
             </span>
-            <span className="opacity-40">·</span>
+            <span aria-hidden="true" className="h-4 w-px bg-[var(--color-border-strong)]" />
             <span>
               <span className="text-[var(--color-text-secondary)]">{summary.total}</span> services
             </span>
             {system && (
               <>
-                <span className="opacity-40">·</span>
+                <span aria-hidden="true" className="h-4 w-px bg-[var(--color-border-strong)]" />
                 <span>
                   CPU <span className="text-[var(--color-text-secondary)]">{Math.round(system.cpu.current)}%</span>
                 </span>
-                <span className="opacity-40">·</span>
+                <span aria-hidden="true" className="h-4 w-px bg-[var(--color-border-strong)]" />
                 <span>
                   MEM <span className="text-[var(--color-text-secondary)]">{Math.round(system.memory.current)}%</span>
                 </span>
                 {system.network.points.length > 0 && (
                   <>
-                    <span className="opacity-40">·</span>
+                    <span aria-hidden="true" className="h-4 w-px bg-[var(--color-border-strong)]" />
                     <span>
                       NET{" "}
                       <span className="text-[var(--color-text-secondary)]">
@@ -891,11 +880,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
           className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-2"
         >
           <span className="label-caps text-[15px] text-[var(--color-text-muted)]">Scroll to enter the system</span>
-          <motion.div
-            animate={prefersReducedMotion ? undefined : { y: [0, 6, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="h-8 w-px bg-gradient-to-b from-[var(--color-accent)] to-transparent"
-          />
+          <span aria-hidden="true" className="h-8 w-px bg-[var(--color-accent)]" />
         </motion.div>
 
         {/* ---- Section 1: topology stats ---- */}
@@ -903,7 +888,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
           style={{ opacity: useSectionOpacity(1) }}
           className="pointer-events-none absolute inset-x-0 top-[18%] flex flex-col items-center gap-2 text-center"
         >
-          <span className="label-caps text-[16.5px] tracking-[0.3em] text-[var(--color-accent-strong)]">
+          <span className="label-caps text-[16.5px] text-[var(--color-accent-strong)]">
             {SECTION_LABELS[1]}
           </span>
           <p className="data-mono text-[22.5px] text-[var(--color-text-secondary)]">
@@ -917,10 +902,10 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
           style={{ opacity: titleOpacity, y: titleY, ["--glitch" as string]: glitch }}
           className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3"
         >
-          <span className="label-caps text-[16px] tracking-[0.35em] text-[var(--color-text-muted)]">
+          <span className="label-caps text-[16px] text-[var(--color-text-muted)]">
             {SECTION_LABELS[2]}
           </span>
-          <h1 className="title-glitch text-center font-display text-[15vw] font-bold uppercase leading-[0.92] tracking-tight text-[var(--color-text-primary)] sm:text-[9vw] lg:text-[7vw]">
+          <h1 className="title-glitch max-w-none text-center text-[15vw] font-medium leading-[0.95] tracking-[-0.03em] text-[var(--color-text-primary)] sm:text-[9vw] lg:text-[7vw]">
             Root-Cause
             <br />
             Engine
@@ -935,21 +920,21 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
           style={{ opacity: statusOpacity }}
           className="pointer-events-none absolute inset-x-0 bottom-[14%] flex flex-col items-center gap-4"
         >
-          <span className="label-caps text-[16px] tracking-[0.3em] text-[var(--color-text-muted)]">
+          <span className="label-caps text-[16px] text-[var(--color-text-muted)]">
             {SECTION_LABELS[3]}
           </span>
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
             <div className="flex flex-col items-center gap-0.5">
               <span className="label-caps text-[14px] text-[var(--color-text-muted)]">System Health</span>
-              <span className="data-mono text-[33px] font-bold text-[var(--color-accent)] drop-shadow-[0_0_14px_var(--color-accent)]">
+              <span className="reading text-[36px] text-[var(--color-accent)]">
                 <AnimatedNumber value={summary.total === 0 ? 100 : Math.round((summary.healthy / summary.total) * 1000) / 10} decimals={1} />%
               </span>
             </div>
             <div className="flex flex-col items-center gap-0.5">
               <span className="label-caps text-[14px] text-[var(--color-text-muted)]">System Status</span>
               <span
-                className="data-mono text-[33px] font-bold uppercase"
-                style={{ color: statusColor(calmOverall), textShadow: `0 0 14px ${statusColor(calmOverall)}` }}
+                className="reading text-[36px]"
+                style={{ color: statusColor(calmOverall) }}
               >
                 {OVERALL_STATUS_LABEL[calmOverall]}
               </span>
@@ -958,8 +943,8 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
               <span className="label-caps text-[14px] text-[var(--color-text-muted)]">Active Incidents</span>
               <span
                 className={cn(
-                  "data-mono text-[33px] font-bold",
-                  openIncidentCount > 0 ? "text-[var(--color-critical)] drop-shadow-[0_0_14px_var(--color-critical)]" : "text-[var(--color-text-disabled)]",
+                  "reading text-[36px]",
+                  openIncidentCount > 0 ? "text-[var(--color-critical)]" : "text-[var(--color-text-disabled)]",
                 )}
               >
                 <AnimatedNumber value={openIncidentCount} />
@@ -967,7 +952,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
             </div>
             <div className="flex flex-col items-center gap-0.5">
               <span className="label-caps text-[14px] text-[var(--color-text-muted)]">Throughput</span>
-              <span className="data-mono text-[33px] font-bold text-[var(--color-secondary)] drop-shadow-[0_0_14px_var(--color-secondary)]">
+              <span className="reading text-[36px] text-[var(--color-secondary)]">
                 <AnimatedNumber value={throughputK} decimals={1} />k/s
               </span>
             </div>
@@ -980,14 +965,14 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
             style={{ opacity: anomalyOpacity }}
             className="pointer-events-none absolute inset-x-0 top-[16%] flex flex-col items-center gap-1.5 text-center"
           >
-            <span className="label-caps text-[16px] tracking-[0.3em] text-[var(--color-critical-strong)]">
+            <span className="label-caps text-[16px] text-[var(--color-critical-strong)]">
               {SECTION_LABELS[4]}
             </span>
             <p className="data-mono text-[22.5px] text-[var(--color-text-primary)]">
               <span className="font-bold" style={{ color: statusColor(symptomService.status) }}>
                 {symptomService.name}
-              </span>{" "}
-              — {symptomService.errorRatePct}% error rate, {symptomService.latencyMs}ms latency
+              </span>
+              : {symptomService.errorRatePct}% error rate, {symptomService.latencyMs}ms latency
             </p>
           </motion.div>
         )}
@@ -998,7 +983,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
             style={{ opacity: propagationOpacity }}
             className="pointer-events-none absolute inset-x-0 bottom-[16%] flex flex-col items-center gap-1.5 text-center"
           >
-            <span className="label-caps text-[16px] tracking-[0.3em] text-[var(--color-secondary-strong)]">
+            <span className="label-caps text-[16px] text-[var(--color-secondary-strong)]">
               {SECTION_LABELS[5]}
             </span>
             <p className="data-mono text-[20px] text-[var(--color-text-secondary)]">
@@ -1013,7 +998,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
             style={{ opacity: investigationOpacity }}
             className="pointer-events-none absolute inset-x-0 top-[14%] flex flex-col items-center gap-3 text-center"
           >
-            <span className="label-caps text-[16px] tracking-[0.3em] text-[var(--color-text-muted)]">
+            <span className="label-caps text-[16px] text-[var(--color-text-muted)]">
               {SECTION_LABELS[6]}
             </span>
             <div className="glass-panel flex flex-col gap-1.5 rounded-md border border-[var(--color-border-strong)] px-5 py-4">
@@ -1033,15 +1018,15 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
             style={{ opacity: revealOpacity }}
             className="pointer-events-none absolute inset-x-0 bottom-[10%] flex flex-col items-center gap-3 px-4 text-center"
           >
-            <span className="label-caps text-[16px] tracking-[0.3em] text-[var(--color-accent-strong)]">
+            <span className="label-caps text-[16px] text-[var(--color-accent-strong)]">
               {SECTION_LABELS[7]}
             </span>
-            <div className="glass-panel glow-active pointer-events-auto flex max-w-lg flex-col items-center gap-3 rounded-md border border-[var(--color-accent)]/50 px-6 py-5">
+            <div className="glass-panel pointer-events-auto flex max-w-lg flex-col items-center gap-3 rounded-lg border-t-2 border-t-[var(--color-accent)] px-6 py-5">
               <span className="label-caps text-[15px] text-[var(--color-text-muted)]">Probable Root Cause</span>
               <p className="text-[24px] font-medium leading-snug text-[var(--color-text-primary)]">
                 {topFactor.description}
               </p>
-              <span className="data-mono text-[42px] font-bold text-[var(--color-accent)] drop-shadow-[0_0_16px_var(--color-accent)]">
+              <span className="reading text-[48px] text-[var(--color-text-primary)]">
                 <AnimatedNumber value={topFactor.confidencePct} />
                 <span className="text-[19.5px] text-[var(--color-text-muted)]"> % confidence</span>
               </span>
@@ -1049,7 +1034,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
                 variant="primary"
                 onClick={() => navigate(`/root-cause?incident=${primaryIncident.id}`)}
               >
-                Open Full Investigation →
+                Open Full Investigation
               </Button>
             </div>
           </motion.div>
@@ -1063,7 +1048,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 16 }}
               transition={{ duration: 0.25 }}
-              className="glass-panel pointer-events-auto absolute right-4 top-4 z-10 w-[280px] rounded-md border border-[var(--color-border-strong)] p-4 sm:right-6 sm:top-6"
+              className="glass-panel pointer-events-auto absolute right-4 top-4 z-10 w-[280px] rounded-lg border border-[var(--color-border-strong)] p-4 sm:right-6 sm:top-6"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -1085,19 +1070,19 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
               </p>
               <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                 <div>
-                  <div className="data-mono text-[19.5px] font-bold" style={{ color: statusColor(focusedService.status) }}>
+                  <div className="data-mono text-[19.5px] font-medium" style={{ color: statusColor(focusedService.status) }}>
                     {focusedService.latencyMs}ms
                   </div>
                   <div className="label-caps text-[13px] text-[var(--color-text-muted)]">Latency</div>
                 </div>
                 <div>
-                  <div className="data-mono text-[19.5px] font-bold" style={{ color: statusColor(focusedService.status) }}>
+                  <div className="data-mono text-[19.5px] font-medium" style={{ color: statusColor(focusedService.status) }}>
                     {focusedService.errorRatePct}%
                   </div>
                   <div className="label-caps text-[13px] text-[var(--color-text-muted)]">Errors</div>
                 </div>
                 <div>
-                  <div className="data-mono text-[19.5px] font-bold text-[var(--color-text-primary)]">
+                  <div className="data-mono text-[19.5px] font-medium text-[var(--color-text-primary)]">
                     {focusedService.requestsPerSec}
                   </div>
                   <div className="label-caps text-[13px] text-[var(--color-text-muted)]">req/s</div>
@@ -1112,7 +1097,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
                 className="mt-3 w-full"
                 onClick={() => navigate(`/services?service=${focusedService.id}`)}
               >
-                View in Services →
+                View in Services
               </Button>
             </motion.div>
           )}
@@ -1122,7 +1107,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
         <div className="pointer-events-none absolute inset-y-0 left-4 hidden w-px bg-[var(--color-border)] sm:block sm:left-6">
           <motion.div
             className="w-full origin-top bg-[var(--color-accent)]"
-            style={{ height: "100%", scaleY: heroProgressScale, boxShadow: "0 0 8px var(--color-accent)" }}
+            style={{ height: "100%", scaleY: heroProgressScale }}
           />
         </div>
         <div className="pointer-events-none absolute inset-x-0 top-4 flex items-center justify-between px-4 sm:top-6 sm:px-6">
@@ -1132,7 +1117,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
           <button
             type="button"
             onClick={scrollToEnd}
-            className="pointer-events-auto label-caps rounded-xs border border-[var(--color-border-strong)] bg-[var(--color-bg-base)]/60 px-2.5 py-1 text-[15px] text-[var(--color-text-muted)] backdrop-blur transition-colors hover:text-[var(--color-text-primary)]"
+            className="pointer-events-auto label-caps whitespace-nowrap rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3 py-1.5 text-[15px] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
           >
             Skip to dashboard ↓
           </button>
@@ -1162,11 +1147,11 @@ interface IntroCurtainProps {
 }
 
 const INTRO_LINES = [
-  "SYSTEM INITIALIZING",
-  "TELEMETRY CONNECTED",
-  "SERVICES DISCOVERED",
-  "DEPENDENCIES MAPPED",
-  "SIGNAL ENGINE ONLINE",
+  "System initializing",
+  "Telemetry connected",
+  "Services discovered",
+  "Dependencies mapped",
+  "Signal engine online",
 ];
 
 /**
@@ -1193,24 +1178,24 @@ function IntroCurtain({ onDismiss }: IntroCurtainProps) {
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="absolute inset-0 z-20 flex cursor-pointer flex-col items-center justify-center gap-2 bg-[var(--color-bg-base)]"
     >
-      <div className="flex h-[130px] w-[300px] flex-col items-start gap-1.5 font-mono text-[16.5px] text-[var(--color-text-muted)] sm:w-[360px]">
+      <div className="flex h-[150px] w-[300px] flex-col items-start gap-1.5 text-[17px] text-[var(--color-text-muted)] sm:w-[360px]">
         {INTRO_LINES.slice(0, lineIndex).map((line, i) => (
           <motion.div
             key={line}
-            initial={{ opacity: 0, x: -14, filter: "blur(3px)" }}
-            animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="flex items-center gap-2"
           >
             <span className="text-[var(--color-healthy)]">&#10003;</span>
             <span>{line}</span>
             {i === lineIndex - 1 && (
-              <span className="ml-1 inline-block h-3 w-1.5 bg-[var(--color-accent)]" style={{ animation: "boot-cursor-blink 1s step-end infinite" }} />
+              <span className="ml-1 inline-block h-3 w-1.5 bg-[var(--color-accent)]" />
             )}
           </motion.div>
         ))}
       </div>
-      <span className="absolute bottom-8 label-caps text-[15px] text-[var(--color-text-disabled)]">
+      <span className="absolute bottom-8 label-caps text-[15px] text-[var(--color-text-muted)]">
         Click or press any key to skip
       </span>
     </motion.div>

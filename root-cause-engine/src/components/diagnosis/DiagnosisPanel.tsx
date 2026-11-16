@@ -109,7 +109,7 @@ function CauseBlock({ cause, note, primary }: { cause: DiagnosisCause; note: str
         <span className="text-[21px] font-medium text-[var(--color-text-primary)]">{cause.serviceName}</span>
         <span
           className={cn(
-            "rounded-xs border px-1.5 py-0.5 font-mono text-[13.5px] uppercase tracking-wider",
+            "rounded-xs border px-1.5 py-0.5 font-medium text-[13.5px]",
             CONFIDENCE_STYLE[cause.confidence],
           )}
         >
@@ -171,7 +171,7 @@ export function DiagnosisPanel({ incidentId, live = false }: DiagnosisPanelProps
           <Search size={20} strokeWidth={1.75} className="text-[var(--color-accent-strong)]" />
           <PanelTitle>Root cause analysis</PanelTitle>
         </div>
-        <span className="rounded-xs border border-dashed border-[var(--color-border-strong)] px-1.5 py-0.5 font-mono text-[13.5px] uppercase tracking-wider text-[var(--color-text-muted)]">
+        <span className="rounded-xs border border-dashed border-[var(--color-border-strong)] px-1.5 py-0.5 font-medium text-[13.5px] text-[var(--color-text-muted)]">
           Automatic · best guess
         </span>
       </PanelHeader>

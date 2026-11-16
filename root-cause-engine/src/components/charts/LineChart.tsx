@@ -249,7 +249,7 @@ export function LineChart({
                   ? { opacity: 0 }
                   : { r: [isAnomalous ? 3 : 2.5, isAnomalous ? 10 : 6], opacity: [0.65, 0] }
               }
-              transition={{ duration: isAnomalous ? 1.1 : 1.6, repeat: Infinity, ease: "easeOut" }}
+              transition={{ duration: isAnomalous ? 1.1 : 1.6, repeat: 2, ease: "easeOut" }}
               style={{ transformOrigin: `${end.x}px ${end.y}px` }}
             />
           </g>

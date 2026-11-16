@@ -105,7 +105,7 @@ export function ReliabilityPanel({ service, onChanged }: ReliabilityPanelProps) 
             <>
               <p className="text-[16.5px] text-[var(--color-text-secondary)]">
                 Now <strong className="text-[var(--color-text-primary)]">{service.uptimePct30d.toFixed(2)}%</strong>
-                {budget.met ? " — on target." : " — below the goal."} Allowed downtime:{" "}
+                {budget.met ? ": on target." : ": below the goal."} Allowed downtime:{" "}
                 {formatMinutes(budget.allowed)}; used {formatMinutes(budget.used)}.
               </p>
               <div

@@ -42,7 +42,7 @@ export function ServiceListPanel({ services, selectedId, onSelect }: ServiceList
       </PanelHeader>
 
       <div className="border-b border-[var(--color-border)] p-2">
-        <label className="flex items-center gap-2 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5">
+        <label className="flex items-center gap-2 rounded-md border border-[var(--color-text-disabled)] bg-[var(--color-bg-deep)] focus-within:outline focus-within:outline-2 focus-within:outline-[var(--color-accent)] px-2.5 py-1.5">
           <Search size={20} strokeWidth={1.75} className="shrink-0 text-[var(--color-text-muted)]" />
           <input
             type="text"

@@ -86,7 +86,7 @@ export function LogsPanel({ service }: { service: Service }) {
             {lines.map((l) => (
               <li key={l.id} className="flex gap-3 border-b border-[var(--color-border)] py-1">
                 <span className="shrink-0 text-[var(--color-text-muted)]">{new Date(l.time).toLocaleTimeString()}</span>
-                <span className="w-12 shrink-0 uppercase" style={{ color: LEVEL_COLOR[l.level] }}>
+                <span className="w-12 shrink-0" style={{ color: LEVEL_COLOR[l.level] }}>
                   {l.level}
                 </span>
                 <span className="break-words text-[var(--color-text-primary)]">{l.message}</span>

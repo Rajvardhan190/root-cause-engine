@@ -90,7 +90,7 @@ export function IncidentsPage() {
   if (loading) {
     return (
       <Panel className="flex min-h-[50vh] items-center justify-center">
-        <p className="font-mono text-[19px] text-[var(--color-text-muted)]">
+        <p className="text-[19px] text-[var(--color-text-muted)]">
           Loading incidents&hellip;
         </p>
       </Panel>
@@ -101,22 +101,12 @@ export function IncidentsPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Hero, matching the Stitch "Incident History" archive screen:
-          breadcrumb eyebrow + large display headline + one-line summary. */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="flex flex-col gap-2 py-2"
-      >
-        <span className="flex items-center gap-2 label-caps text-[var(--color-text-muted)]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
-          Archive / Investigation Files
-        </span>
-        <h1 className="font-display text-[48px] font-bold leading-tight tracking-tight text-[var(--color-text-primary)] sm:text-[60px]">
+      {/* Page header: the heading and its one-line summary. */}
+      <motion.div className="flex flex-col gap-1.5 px-1 py-1">
+        <h1 className="text-[32px] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--color-text-primary)]">
           Incident History
         </h1>
-        <p className="max-w-xl text-[20px] leading-relaxed text-[var(--color-text-secondary)]">
+        <p className="max-w-[80ch] text-[18px] leading-relaxed text-[var(--color-text-muted)]">
           Historical ledger of system failures, degradation events, and root-cause analyses.
           {" "}
           {incidents.length} total, {openCount} still open.

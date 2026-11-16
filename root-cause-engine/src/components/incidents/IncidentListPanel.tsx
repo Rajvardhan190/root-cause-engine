@@ -79,7 +79,7 @@ export function IncidentListPanel({ incidents, emptyText }: IncidentListPanelPro
                   )}
                   style={
                     isCriticalActive
-                      ? ({ ["--glow-color" as string]: "rgb(255 0 60 / 16%)" } as never)
+                      ? ({ ["--glow-color" as string]: "var(--color-critical)" } as never)
                       : undefined
                   }
                 >
