@@ -1,6 +1,7 @@
 /* Hallmark · shape: Split (/), Ledger (/pricing), Form (/login, /signup, /forgot-password), Long Document (/docs, /privacy, /terms), app screen (app) · genre: atmospheric · theme: Terminal (deal 3/3, seed monitoring-tool-developers-small-773f·0466e13e·2026-11-16·r1) · redesign: full
  * hero: Split (/), Settled (other public pages), none (app) · nav: a tab row with the wordmark as a lit block · footer: a man-page index on the session well · imagery: the product, typed as a session · signature: the investigation typed as a shell session, its chain drawn in + - | · console: phosphor
- * axes: dark/mono/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+ * axes: dark/mono/chromatic-cyan · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · colours: the project's original palette (near-black, #00f0ff cyan, #d05bff purple, #00f990 green, #ff003c red), restored at the owner's request over Terminal's phosphor green */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a monitoring app needs states a single green cannot carry, so warning and critical keep a dim amber and a dim red on status marks only (design.md, Variants) */
 /* Hallmark · dropped the "Root-Cause Engine" eyebrow over the / heading · 54 names it, and the nav already carries the name */
 /* Hallmark · reworded "One place to see why things break" to "Product", "Built for the team that gets paged" to "Solutions", "Simple pricing that scales with your team" to "Pricing", "Get up to speed quickly" to "Resources", "See Root-Cause Engine on a real scenario" to "Book a Demo", "Connect your website or app" to "Docs", "What we keep, in plain words" to "Privacy", "The ground rules, in plain words" to "Terms" as the page headings · 54 names the eyebrow above them; each old heading stays word for word as the lede beneath */
@@ -43,52 +44,52 @@
   --font-mono: "Martian Mono Variable", "Martian Mono", ui-monospace, monospace;
 
   /* Surfaces: ground, the session well, hover and selection. */
-  --color-bg-base: oklch(12.5% 0.012 150);
-  --color-bg-surface: oklch(16% 0.016 150);
-  --color-bg-raised: oklch(20.5% 0.022 150);
-  --color-bg-overlay: oklch(23% 0.026 150);
-  --color-bg-deep: oklch(10% 0.01 150);
+  --color-bg-base: #050505;
+  --color-bg-surface: #0a0a0a;
+  --color-bg-raised: #141414;
+  --color-bg-overlay: #1c1b1b;
+  --color-bg-deep: #000000;
 
-  --color-border: oklch(27% 0.028 148);
-  --color-border-strong: oklch(38% 0.045 146);
+  --color-border: #1f1f1f;
+  --color-border-strong: #333333;
 
-  --color-text-primary: oklch(94% 0.03 140);
-  --color-text-secondary: oklch(82% 0.05 142);
-  --color-text-muted: oklch(68% 0.06 145);
-  --color-text-disabled: oklch(56% 0.05 146);
+  --color-text-primary: #e5e2e1;
+  --color-text-secondary: #b9cacb;
+  --color-text-muted: #8a9a9b;
+  --color-text-disabled: #5f6b6c;
 
   /* The one signal: bright phosphor green, and a dim wash of it. */
-  --color-accent: oklch(87% 0.2 142);
-  --color-accent-strong: oklch(92% 0.16 140);
-  --color-accent-muted: oklch(23% 0.06 145);
-  --color-accent-ink: oklch(14% 0.02 150);
+  --color-accent: #00f0ff;
+  --color-accent-strong: #7df4ff;
+  --color-accent-muted: #04191b;
+  --color-accent-ink: #000000;
 
   /* The second voice is the same green, quieter (no second hue). */
-  --color-secondary: oklch(78% 0.12 150);
-  --color-secondary-strong: oklch(86% 0.1 148);
-  --color-secondary-muted: oklch(21% 0.04 150);
+  --color-secondary: #d05bff;
+  --color-secondary-strong: #ecb1ff;
+  --color-secondary-muted: #1f0a29;
 
   /* Status (app only, see design.md Variants): healthy is the signal green;
      warning and critical are dimmed to sit in the green cast. */
-  --color-healthy: oklch(87% 0.2 142);
-  --color-healthy-strong: oklch(92% 0.16 140);
-  --color-healthy-muted: oklch(23% 0.06 145);
+  --color-healthy: #00f990;
+  --color-healthy-strong: #7cffc0;
+  --color-healthy-muted: #062818;
 
-  --color-warning: oklch(84% 0.13 95);
-  --color-warning-strong: oklch(90% 0.1 95);
-  --color-warning-muted: oklch(24% 0.05 95);
+  --color-warning: #d05bff;
+  --color-warning-strong: #ecb1ff;
+  --color-warning-muted: #1f0a29;
 
-  --color-critical: oklch(72% 0.15 32);
-  --color-critical-strong: oklch(82% 0.1 32);
-  --color-critical-muted: oklch(23% 0.05 32);
+  --color-critical: #ff003c;
+  --color-critical-strong: #ff7590;
+  --color-critical-muted: #300810;
 
-  --color-info: oklch(78% 0.12 150);
-  --color-info-strong: oklch(86% 0.1 148);
-  --color-info-muted: oklch(21% 0.04 150);
+  --color-info: #00f0ff;
+  --color-info-strong: #7df4ff;
+  --color-info-muted: #04191b;
 
-  --color-unknown: oklch(60% 0.04 146);
-  --color-unknown-strong: oklch(74% 0.04 146);
-  --color-unknown-muted: oklch(20% 0.02 150);
+  --color-unknown: #6b6b6b;
+  --color-unknown-strong: #9a9a9a;
+  --color-unknown-muted: #1a1a1a;
 
   /* Square: no rounded corners anywhere (dots stay round). */
   --radius-xs: 0;

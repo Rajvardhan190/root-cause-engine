@@ -62,11 +62,11 @@ const AMBIENT_PARTICLE_COUNT = 90;
 // a quieter green for edges and particles, and muted ink. Keep in step with
 // src/index.css.
 const COLOR = {
-  healthy: "#7cf07f",
-  warning: "#e2d47a",
-  critical: "#e9786a",
-  accent: "#79c98c",
-  textMuted: "#8faa92",
+  healthy: "#00f990",
+  warning: "#d05bff",
+  critical: "#ff003c",
+  accent: "#00f0ff",
+  textMuted: "#8a9a9b",
 } as const;
 
 function statusColor(status: Service["status"]): string {
