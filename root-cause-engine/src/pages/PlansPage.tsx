@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
+import { ScreenHeader } from "../app-shell/screen";
 import { Check, Receipt } from "lucide-react";
 import { Link } from "react-router-dom";
-import { PageHeading } from "../components/shared/PageHeading";
 import { UpgradeButton, UpgradeMessage } from "../components/plan/UpgradeButton";
 import { Panel, PanelBody, PanelHeader, PanelTitle } from "../components/ui/Panel";
 import { daysLeft, usePlan } from "../context/PlanContext";
@@ -39,25 +39,26 @@ export function PlansPage() {
   const onPro = plan?.planId === "pro" || plan?.planId === "enterprise";
 
   return (
-    <div className="flex flex-col gap-4">
-      <PageHeading
-        question="What am I paying for?"
-        simple="Plans & billing"
+    <div className="flex flex-col gap-6">
+      <ScreenHeader
+        title="Plans & billing"
         technical="Subscription"
-        description="Your current plan, what each plan includes, upgrades and your receipts."
+        line="What am I paying for? Your current plan, what each plan includes, upgrades and your receipts."
       />
 
       {plan && <CurrentPlan />}
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 border border-[var(--color-border-strong)] lg:grid-cols-3">
         {plans.map((p) => {
           const isCurrent = plan !== null && p.id === plan.planId;
           return (
-            <Panel
+            <section
               key={p.id}
+              aria-label={p.name}
               className={cn(
-                "flex flex-col gap-4 p-5",
-                p.featured && "border-[var(--color-accent)] bg-[var(--color-accent-muted)]",
+                "flex flex-col gap-4 border-[var(--color-border-strong)] p-6 [&:not(:first-child)]:border-t lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-t-0",
+                p.featured && "bg-[var(--color-accent-muted)]",
+                isCurrent && "outline outline-2 -outline-offset-2 outline-[var(--color-accent)]",
               )}
             >
               <div className="flex items-start justify-between gap-2">
@@ -72,7 +73,7 @@ export function PlansPage() {
                 )}
               </div>
               <div className="flex items-baseline gap-1">
-                <span className="text-[38px] font-semibold text-[var(--color-text-primary)]">{p.price}</span>
+                <span className="reading text-[48px]">{p.price}</span>
                 {p.period && <span className="text-[15px] text-[var(--color-text-muted)]">{p.period}</span>}
               </div>
               <PlanAction plan={p} isCurrent={isCurrent} onPro={onPro} />
@@ -84,7 +85,7 @@ export function PlansPage() {
                   </li>
                 ))}
               </ul>
-            </Panel>
+            </section>
           );
         })}
       </div>

@@ -1,11 +1,10 @@
 import { Download } from "lucide-react";
+import { Block, RegionState, ScreenHeader } from "../app-shell/screen";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { TraceListPanel } from "../components/traces/TraceListPanel";
 import { TraceWaterfallPanel } from "../components/traces/TraceWaterfallPanel";
-import { PageHeading } from "../components/shared/PageHeading";
-import { Button } from "../components/ui/Button";
-import { Panel, PanelTitle } from "../components/ui/Panel";
+import { Panel } from "../components/ui/Panel";
 import { useServices } from "../hooks/useServices";
 import { useTraces } from "../hooks/useTraces";
 
@@ -55,67 +54,60 @@ export function TracesPage() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <PageHeading
-        question="How did the request travel?"
-        simple="Request Path"
+    <div className="flex flex-col gap-6">
+      <ScreenHeader
+        title="Request Path"
         technical="Distributed Traces"
-        description="See how a single request moved through the system, service by service."
+        line={
+          selected
+            ? `How did the request travel? trace_id: ${selected.id}, ${selected.timestamp} UTC`
+            : "How did the request travel? See how a single request moved through the system, service by service."
+        }
+        actions={
+          <button
+            type="button"
+            disabled={!selected}
+            onClick={() => {
+              if (!selected) return;
+              const url = URL.createObjectURL(new Blob([JSON.stringify(selected, null, 2)], { type: "application/json" }));
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = `${selected.id}.json`;
+              a.click();
+              URL.revokeObjectURL(url);
+            }}
+            className="flex h-[40px] items-center gap-2 border border-[var(--color-text-secondary)] px-3 text-[14px] hover:bg-[var(--color-bg-raised)] disabled:opacity-40"
+          >
+            <Download size={16} strokeWidth={1.75} />
+            Export JSON
+          </button>
+        }
       />
-      <div className="flex flex-wrap items-center justify-between gap-3 py-1">
-        <div>
-          <PanelTitle>Trace Analysis</PanelTitle>
-          {selected && (
-            <p className="mt-1 data-mono text-[15px] text-[var(--color-text-muted)]">
-              trace_id: {selected.id} · {selected.timestamp} UTC
-            </p>
-          )}
-        </div>
-        <Button
-          size="sm"
-          variant="ghost"
-          disabled={!selected}
-          onClick={() => {
-            if (!selected) return;
-            const url = URL.createObjectURL(
-              new Blob([JSON.stringify(selected, null, 2)], { type: "application/json" }),
-            );
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `${selected.id}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-          }}
-        >
-          <Download size={20} strokeWidth={1.75} />
-          Export JSON
-        </Button>
-      </div>
 
       {traces.length === 0 && (
-        <Panel className="p-5">
-          <p className="text-[16px] leading-relaxed text-[var(--color-text-secondary)]">
-            No traces yet. Your app can send the path of a request in its report (a <code className="font-mono">traces</code>{" "}
-            list with the steps and how long each took). See the docs for an example.
-          </p>
-        </Panel>
+        <Block title="Trace Analysis">
+          <RegionState kind="empty">
+            <p>
+              No traces yet. Your app can send the path of a request in its report (a <code>traces</code> list with the
+              steps and how long each took). See the docs for an example.
+            </p>
+          </RegionState>
+        </Block>
       )}
 
       {serviceFilter && (
-        <Panel className="px-4 py-2.5">
-          <p className="text-[16px] text-[var(--color-text-secondary)]">
-            Showing traces that pass through{" "}
-            <span className="data-mono text-[var(--color-text-primary)]">
-              {serviceById.get(serviceFilter)?.name ?? serviceFilter}
-            </span>
-          </p>
-        </Panel>
+        <p className="border-l-2 border-[var(--color-accent)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-[14.5px] text-[var(--color-text-secondary)]">
+          Showing traces that pass through{" "}
+          <span className="text-[var(--color-text-primary)]">{serviceById.get(serviceFilter)?.name ?? serviceFilter}</span>
+        </p>
       )}
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,440px)_minmax(0,1fr)] xl:items-start">
-        <TraceListPanel traces={filtered} selectedId={selected?.id ?? null} onSelect={setSelectedId} />
-        <TraceWaterfallPanel trace={selected} serviceById={serviceById} />
-      </div>
+      {traces.length > 0 && (
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,440px)_minmax(0,1fr)] xl:items-start">
+          <TraceListPanel traces={filtered} selectedId={selected?.id ?? null} onSelect={setSelectedId} />
+          <TraceWaterfallPanel trace={selected} serviceById={serviceById} />
+        </div>
+      )}
     </div>
   );
 }

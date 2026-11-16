@@ -155,6 +155,46 @@ export function IncidentsPage() {
               className="w-full bg-transparent text-[14px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
             />
           </label>
+          {/* Under lg the rail folds into three selects. */}
+          <div className="grid gap-2 sm:grid-cols-3 lg:hidden">
+            <select
+              value={severity}
+              onChange={(e) => update({ severity: e.target.value as IncidentFilters["severity"] })}
+              aria-label="Severity"
+              className="h-[40px] border bg-[var(--color-bg-deep)] px-2 text-[14px] text-[var(--color-text-primary)]"
+            >
+              {SEVERITY_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            <select
+              value={status}
+              onChange={(e) => update({ status: e.target.value as IncidentFilters["status"] })}
+              aria-label="Status"
+              className="h-[40px] border bg-[var(--color-bg-deep)] px-2 text-[14px] text-[var(--color-text-primary)]"
+            >
+              {STATUS_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            <select
+              value={sort}
+              onChange={(e) => update({ sort: e.target.value as IncidentSort })}
+              aria-label="Sort"
+              className="h-[40px] border bg-[var(--color-bg-deep)] px-2 text-[14px] text-[var(--color-text-primary)]"
+            >
+              {SORT_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="hidden flex-col gap-6 lg:flex">
           <FilterGroup
             label="Severity"
             value={severity}
@@ -168,6 +208,7 @@ export function IncidentsPage() {
             options={STATUS_OPTIONS.map((o) => ({ ...o, count: countStatus(o.value) }))}
           />
           <FilterGroup label="Sort" value={sort} onChange={(v) => update({ sort: v })} options={SORT_OPTIONS} />
+          </div>
         </aside>
 
         {/* ---- The ledger ---- */}

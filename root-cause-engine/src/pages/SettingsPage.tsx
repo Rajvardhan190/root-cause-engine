@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { ScreenHeader } from "../app-shell/screen";
 import { Link, useNavigate } from "react-router-dom";
 import { UpgradeButton, UpgradeMessage } from "../components/plan/UpgradeButton";
 import { daysLeft, usePlan } from "../context/PlanContext";
@@ -6,7 +7,6 @@ import { Download, Gem, KeyRound, LogOut, ShieldCheck, Sparkles, Trash2, UserRou
 import QRCode from "qrcode";
 import { Button } from "../components/ui/Button";
 import { Panel, PanelBody, PanelHeader, PanelTitle } from "../components/ui/Panel";
-import { PageHeading } from "../components/shared/PageHeading";
 import { useAuth } from "../context/AuthContext";
 import {
   addSampleData,
@@ -52,6 +52,16 @@ function errorText(err: unknown, fallback: string): string {
  * authenticator app, signing out other devices, and your data (download it,
  * or delete the account and everything in it).
  */
+const SECTIONS = [
+  { id: "profile", label: "Profile" },
+  { id: "plan", label: "Plan" },
+  { id: "sample-data", label: "Sample data" },
+  { id: "password", label: "Password" },
+  { id: "two-step", label: "Two-step login" },
+  { id: "sessions", label: "Signed-in devices" },
+  { id: "data", label: "Your data" },
+];
+
 export function SettingsPage() {
   const [account, setAccount] = useState<Account | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -70,24 +80,37 @@ export function SettingsPage() {
   }, [load]);
 
   return (
-    <div className="flex flex-col gap-4">
-      <PageHeading
-        question="Is my account safe?"
-        simple="Account & security"
+    <div className="flex flex-col gap-6">
+      <ScreenHeader
+        title="Account & security"
         technical="Settings"
-        description="Your password, two-step login, signed-in devices and your data."
+        line="Is my account safe? Your password, two-step login, signed-in devices and your data."
       />
       {error && <Message kind="error" text={error} />}
       {account && (
-        <>
-          <ProfilePanel account={account} />
-          <PlanPanel />
-          <SampleDataPanel />
-          <PasswordPanel />
-          <TwoStepPanel account={account} onChanged={load} />
-          <SessionsPanel />
-          <DataPanel account={account} />
-        </>
+        <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
+          {/* An index of the sections; each one a jump within the page. */}
+          <nav aria-label="Settings sections" className="flex flex-col lg:sticky lg:top-0 lg:self-start">
+            {SECTIONS.map((sec) => (
+              <a
+                key={sec.id}
+                href={`#${sec.id}`}
+                className="flex min-h-[40px] items-center border-l-2 border-[var(--color-border)] px-3 text-[14px] text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-text-primary)]"
+              >
+                {sec.label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex min-w-0 flex-col gap-6">
+            <div id="profile" className="scroll-mt-4"><ProfilePanel account={account} /></div>
+            <div id="plan" className="scroll-mt-4"><PlanPanel /></div>
+            <div id="sample-data" className="scroll-mt-4"><SampleDataPanel /></div>
+            <div id="password" className="scroll-mt-4"><PasswordPanel /></div>
+            <div id="two-step" className="scroll-mt-4"><TwoStepPanel account={account} onChanged={load} /></div>
+            <div id="sessions" className="scroll-mt-4"><SessionsPanel /></div>
+            <div id="data" className="scroll-mt-4"><DataPanel account={account} /></div>
+          </div>
+        </div>
       )}
     </div>
   );

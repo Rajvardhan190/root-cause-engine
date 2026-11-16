@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
+import { Block, Readings, ScreenHeader } from "../app-shell/screen";
 import { useSearchParams } from "react-router-dom";
 import { LogFilterBar, type LogFilters } from "../components/logs/LogFilterBar";
 import { LogHistogram, type LogTimeRange } from "../components/logs/LogHistogram";
 import { LogListPanel } from "../components/logs/LogListPanel";
-import { PageHeading } from "../components/shared/PageHeading";
 import { Panel } from "../components/ui/Panel";
 import { useLogs } from "../hooks/useLogs";
 
@@ -96,22 +96,22 @@ export function LogsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <PageHeading
-        question="What did the system report?"
-        simple="System Signals"
+    <div className="flex flex-col gap-6">
+      <ScreenHeader
+        title="System Signals"
         technical="Logs"
-        description="The raw structured messages every service writes out as it runs."
+        line="What did the system report? The raw structured messages every service writes out as it runs."
       />
-      <Panel className="flex flex-col">
+      <Readings
+        items={[
+          { label: "lines shown", value: filtered.length },
+          { label: "services", value: services.length },
+        ]}
+      />
+      <Block title="Log volume" meta="drag across the bars to pick a time window">
         <LogHistogram logs={filteredByFacets} selectedRange={timeRange} onSelectRange={setTimeRange} />
-        <LogFilterBar
-          filters={filters}
-          onChange={setFilters}
-          services={services}
-          resultCount={filtered.length}
-        />
-      </Panel>
+        <LogFilterBar filters={filters} onChange={setFilters} services={services} resultCount={filtered.length} />
+      </Block>
 
       <LogListPanel logs={filtered} />
     </div>

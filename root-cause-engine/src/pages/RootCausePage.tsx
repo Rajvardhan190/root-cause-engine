@@ -1,9 +1,7 @@
 import { useMemo } from "react";
+import { Block, Readings, RegionState, ScreenHeader } from "../app-shell/screen";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { DiagnosisPanel } from "../components/diagnosis/DiagnosisPanel";
-import { PageHeading } from "../components/shared/PageHeading";
-import { Button } from "../components/ui/Button";
-import { Panel, PanelTitle } from "../components/ui/Panel";
 import { useIncidents } from "../hooks/useIncidents";
 
 /**
@@ -35,72 +33,78 @@ export function RootCausePage() {
     setSearchParams({ incident: id }, { replace: true });
   }
 
+  const openCount = real.filter((i) => !i.resolvedAt).length;
   return (
-    <div className="flex flex-col gap-4">
-      <PageHeading
-        question="Why did it happen?"
-        simple="Root Cause"
+    <div className="flex flex-col gap-6">
+      <ScreenHeader
+        title="Root Cause"
         technical="Root cause analysis"
-        description="Automatic best guess at which part failed first, built from your real checks and the connections you drew."
+        line="Why did it happen? Automatic best guess at which part failed first, built from your real checks and the connections you drew."
+        actions={
+          selected && (
+            <button
+              type="button"
+              onClick={() => navigate(`/incidents/${selected.id}`)}
+              className="flex h-[40px] items-center whitespace-nowrap border border-[var(--color-text-secondary)] px-3 text-[14px] hover:bg-[var(--color-bg-raised)]"
+            >
+              Open incident {selected.id}
+            </button>
+          )
+        }
       />
 
-      {loading && (
-        <Panel className="p-5">
-          <p className="font-mono text-[16px] text-[var(--color-text-muted)]">Loading&hellip;</p>
-        </Panel>
-      )}
-
-      {!loading && real.length === 0 && (
-        <Panel className="flex flex-col gap-2 p-5">
-          <PanelTitle>No incidents yet</PanelTitle>
-          <p className="text-[16px] leading-relaxed text-[var(--color-text-secondary)]">
-            Good news: nothing has failed. When a connected part goes down, an incident opens by itself and its
-            analysis shows up here.
-          </p>
-        </Panel>
-      )}
-
       {real.length > 0 && (
-        <div className="grid grid-cols-1 gap-4 xl:grid-cols-[320px_1fr]">
-          <Panel className="flex flex-col gap-1 p-3">
-            <PanelTitle>Incidents</PanelTitle>
-            <ul className="mt-2 flex max-h-[70vh] flex-col gap-1 overflow-y-auto">
-              {real.map((i) => (
-                <li key={i.id}>
-                  <button
-                    type="button"
-                    onClick={() => select(i.id)}
-                    aria-pressed={selected?.id === i.id}
-                    className={
-                      selected?.id === i.id
-                        ? "w-full rounded-sm border border-[var(--color-accent)] bg-[var(--color-accent-muted)] px-3 py-2 text-left"
-                        : "w-full rounded-sm border border-[var(--color-border)] px-3 py-2 text-left hover:border-[var(--color-border-strong)]"
-                    }
-                  >
-                    <span className="block text-[15.5px] text-[var(--color-text-primary)]">{i.title}</span>
-                    <span className="block font-mono text-[14px] text-[var(--color-text-muted)]">
-                      {i.id} &middot; {i.resolvedAt ? "resolved" : "open"} &middot; {i.startedAt}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </Panel>
+        <Readings
+          items={[
+            { label: "incidents analysed", value: real.length },
+            { label: "still open", value: openCount, color: openCount > 0 ? "var(--color-warning)" : undefined },
+            { label: "resolved", value: real.length - openCount, color: "var(--color-healthy)" },
+          ]}
+        />
+      )}
 
-          <div className="flex flex-col gap-3">
-            {selected && (
-              <>
-                <DiagnosisPanel key={selected.id} incidentId={selected.id} live={!selected.resolvedAt} />
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  className="self-start"
-                  onClick={() => navigate(`/incidents/${selected.id}`)}
-                >
-                  Open incident {selected.id}
-                </Button>
-              </>
-            )}
+      {loading ? (
+        <Block title="Incidents">
+          <RegionState kind="loading" />
+        </Block>
+      ) : real.length === 0 ? (
+        <Block title="No incidents yet">
+          <RegionState kind="empty">
+            Good news: nothing has failed. When a connected part goes down, an incident opens by itself and its analysis
+            shows up here.
+          </RegionState>
+        </Block>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[340px_minmax(0,1fr)]">
+          <Block title="Incidents" meta={`${real.length}`} className="xl:sticky xl:top-0 xl:self-start">
+            <ul className="flex max-h-[70vh] flex-col overflow-y-auto">
+              {real.map((i) => {
+                const active = selected?.id === i.id;
+                return (
+                  <li key={i.id}>
+                    <button
+                      type="button"
+                      onClick={() => select(i.id)}
+                      aria-pressed={active}
+                      className={
+                        active
+                          ? "w-full border-b border-l-2 border-[var(--color-border)] border-l-[var(--color-accent)] bg-[var(--color-accent-muted)] px-4 py-2.5 text-left"
+                          : "w-full border-b border-l-2 border-[var(--color-border)] border-l-transparent px-4 py-2.5 text-left hover:bg-[var(--color-bg-raised)]"
+                      }
+                    >
+                      <span className="block text-[14.5px] text-[var(--color-text-primary)]">{i.title}</span>
+                      <span className="block text-[13px] text-[var(--color-text-muted)]">
+                        {i.id}, {i.resolvedAt ? "resolved" : "open"}, {i.startedAt}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </Block>
+
+          <div className="flex min-w-0 flex-col gap-3">
+            {selected && <DiagnosisPanel key={selected.id} incidentId={selected.id} live={!selected.resolvedAt} />}
           </div>
         </div>
       )}

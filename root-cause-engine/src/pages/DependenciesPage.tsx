@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
+import { Block, RegionState, ScreenHeader } from "../app-shell/screen";
 import { useSearchParams } from "react-router-dom";
 import { DependencyDetailPanel } from "../components/dependencies/DependencyDetailPanel";
 import { DependencyGraph } from "../components/dependencies/DependencyGraph";
-import { PageHeading } from "../components/shared/PageHeading";
 import { ServiceListPanel } from "../components/shared/ServiceListPanel";
-import { Panel, PanelTitle } from "../components/ui/Panel";
+import { Panel } from "../components/ui/Panel";
 import { useAllDependencies } from "../hooks/useAllDependencies";
 import { useDependencies } from "../hooks/useDependencies";
 import { useServices } from "../hooks/useServices";
@@ -63,47 +63,36 @@ export function DependenciesPage() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <PageHeading
-        question="What depends on what?"
-        simple="Service Connections"
+    <div className="flex flex-col gap-6">
+      <ScreenHeader
+        title="Service Connections"
         technical="Dependencies"
-        description="See which services depend on each other, so you can tell what else a failure might reach."
+        line="What depends on what? See which services depend on each other, so you can tell what else a failure might reach."
+        actions={selected && <span className="text-[13px] text-[var(--color-text-muted)]">Focused on {selected.name}</span>}
       />
-      <div className="flex items-center gap-3">
-        <PanelTitle>Dependency Topology</PanelTitle>
-        <div className="divider-fade flex-1" />
-      </div>
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[360px_1fr]">
-        <ServiceListPanel services={services} selectedId={selected?.id ?? null} onSelect={handleSelect} />
-
-        <div className="flex flex-col gap-4">
-          {loading || !selected ? (
-            <Panel className="flex h-full min-h-[240px] items-center justify-center">
-              <p className="data-mono text-[16px] text-[var(--color-text-muted)]">
-                Loading dependencies&hellip;
-              </p>
-            </Panel>
-          ) : (
-            <>
-              <DependencyGraph
-                services={services}
-                edges={allEdges}
-                selectedId={selected.id}
-                onSelectService={handleSelect}
-              />
-              <DependencyDetailPanel
-                service={selected}
-                upstream={upstream}
-                downstream={downstream}
-                serviceById={serviceById}
-                onSelectService={handleSelect}
-              />
-            </>
-          )}
-        </div>
-      </div>
+      {/* The topology first, full width: it is the screen. */}
+      {loading || !selected ? (
+        <Block title="Dependency Topology">
+          <RegionState kind="loading" />
+        </Block>
+      ) : (
+        <>
+          <Block title="Dependency Topology" meta={`${services.length} services, ${allEdges.length} connections`} bodyClassName="p-2">
+            <DependencyGraph services={services} edges={allEdges} selectedId={selected.id} onSelectService={handleSelect} />
+          </Block>
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
+            <ServiceListPanel services={services} selectedId={selected.id} onSelect={handleSelect} />
+            <DependencyDetailPanel
+              service={selected}
+              upstream={upstream}
+              downstream={downstream}
+              serviceById={serviceById}
+              onSelectService={handleSelect}
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 }

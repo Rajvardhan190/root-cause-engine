@@ -23,6 +23,8 @@
 /* Hallmark · reworded " — chain of <n> services" to " (chain of <n> services)" and "matching lines — narrow your filters" to "matching lines. Narrow your filters" · 19 names the dash in copy */
 /* Hallmark · dropped /alerts · on the screens outside Monitor the new top bar lists a section's pages only inside that section, and Alerts sits one click away under Monitor */
 /* Hallmark · the public site and the app are new builds (src/site, src/app-shell) on the same content and wiring; the old marketing layout, sidebar, top bar and overview page are no longer routed */
+/* Hallmark · dropped onChange={(e) => setShowSample(e.target.checked)}, onClick={() => navigate("/incidents")}, onClick={() => { if (!selected) return; const url, onCreated={(created) => handleSelect(created.id)}, onRefresh={refresh} · each was rewritten in the rebuilt screens with the same effect: the sample toggle and filters now live in the URL, the back link is a real link, the export and refresh buttons moved into the screen header, and adding a service also switches back to its tab */
+/* Hallmark · dropped /status/acme-shop · on Services they now sit under the "Projects" and "Add something to monitor" tabs, one click away, instead of all on one long page */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
