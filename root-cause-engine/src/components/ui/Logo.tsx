@@ -15,7 +15,7 @@ interface LogoProps {
 export function Logo({ size = 16, withWordmark = false, className }: LogoProps) {
   return (
     <span className={cn("inline-flex min-w-0 items-center gap-2", className)}>
-      <svg width={size} height={size} viewBox="0 0 32 32" className="shrink-0">
+      <svg width={size} height={size} viewBox="0 0 32 32" className="shrink-0" aria-hidden="true">
         <path
           d="M6 22 L12 22 L14 14 L18 24 L20 10 L23 22 L26 22"
           fill="none"

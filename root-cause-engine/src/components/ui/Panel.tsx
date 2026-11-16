@@ -24,7 +24,7 @@ export function Panel({ rail, className, style, children, ...props }: PanelProps
   return (
     <div
       className={cn(
-        "rounded-md border border-[var(--color-border)] bg-[var(--color-bg-surface)]",
+        "rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-surface)]",
         rail && "status-rail",
         className,
       )}
@@ -53,12 +53,7 @@ export function PanelHeader({ className, children, ...props }: PanelHeaderProps)
   );
 }
 
-/**
- * Panel title using the Stitch label-caps treatment (uppercase tracked
- * JetBrains Mono) — "Header: Use label-caps typography for section titles
- * to create a 'panel' feel" per DESIGN.md. Used on every rebuilt Stitch
- * screen's panel/card titles (SYSTEM_HEALTH, RECENT_ACTIVITY, etc).
- */
+/** Panel title: the label face, a step smaller, sentence case. */
 export function PanelTitle({ className, children, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2 className={cn("label-caps text-[var(--color-text-secondary)]", className)} {...props}>

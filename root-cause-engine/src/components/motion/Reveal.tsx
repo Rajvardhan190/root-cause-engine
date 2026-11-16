@@ -1,34 +1,25 @@
-import { motion } from "framer-motion";
 import { forwardRef } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { EASE_OUT, VIEWPORT_ONCE, fadeUp, staggerContainer } from "../../lib/motion";
+
+// Console has no scroll reveals (design.md, Motion: still). These wrappers
+// keep their names and props so every page keeps its markup, but they now
+// render their content in place at once: nothing waits for a scroll, and
+// nothing is ever left invisible.
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
-  /** Extra delay (seconds) — e.g. to offset a Reveal that sits right after a StaggerGroup. */
+  /** Kept for compatibility; there is no delay any more. */
   delay?: number;
 }
 
-/**
- * Fades + slides a block up into place the first time it scrolls into
- * view. Used for standalone sections (a closing CTA, a page's status
- * strip) that don't need child-by-child staggering — see `StaggerGroup`/
- * `StaggerItem` for grids and lists.
- */
-export function Reveal({ children, className, style, delay = 0 }: RevealProps) {
+/** A plain block (formerly faded in on scroll). */
+export function Reveal({ children, className, style }: RevealProps) {
   return (
-    <motion.div
-      className={className}
-      style={style}
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={VIEWPORT_ONCE}
-      transition={{ duration: 0.45, ease: EASE_OUT, delay }}
-    >
+    <div className={className} style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -37,22 +28,9 @@ interface StaggerGroupProps {
   className?: string;
 }
 
-/**
- * Container for `StaggerItem` children (e.g. a card grid). Reveals them
- * with a short stagger the first time the group scrolls into view.
- */
+/** A plain container for `StaggerItem` children (formerly staggered in). */
 export function StaggerGroup({ children, className }: StaggerGroupProps) {
-  return (
-    <motion.div
-      className={className}
-      variants={staggerContainer}
-      initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT_ONCE}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 interface StaggerItemProps {
@@ -60,18 +38,14 @@ interface StaggerItemProps {
   className?: string;
 }
 
-/**
- * One item inside a `StaggerGroup` — must be a direct child to inherit the
- * stagger timing. Forwards its ref (e.g. for scrollIntoView from an
- * external interaction) straight through to the underlying element.
- */
+/** One item inside a `StaggerGroup`. Forwards its ref to the element. */
 export const StaggerItem = forwardRef<HTMLDivElement, StaggerItemProps>(function StaggerItem(
   { children, className },
   ref,
 ) {
   return (
-    <motion.div ref={ref} className={className} variants={fadeUp}>
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 });

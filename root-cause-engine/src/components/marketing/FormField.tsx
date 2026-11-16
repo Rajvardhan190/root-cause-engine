@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export const FIELD_CLASS =
-  "h-9 w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 text-[19.5px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus-visible:outline-1 focus-visible:outline-[var(--color-accent)]";
+  "h-9 w-full rounded-md border border-[var(--color-text-disabled)] bg-[var(--color-bg-deep)] px-2.5 text-[19.5px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]";
 
 interface FormFieldProps {
   label: string;

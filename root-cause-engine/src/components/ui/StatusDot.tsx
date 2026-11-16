@@ -12,7 +12,7 @@ const DOT_COLOR: Record<Status, string> = {
 interface StatusDotProps {
   status: Status;
   className?: string;
-  /** Pulses for active/critical states that need attention. */
+  /** Rings active/critical states that need attention. */
   pulse?: boolean;
 }
 
@@ -23,7 +23,8 @@ export function StatusDot({ status, className, pulse = false }: StatusDotProps) 
       {pulse && (
         <span
           className={cn(
-            "absolute inline-flex h-full w-full animate-ping rounded-full opacity-60",
+            // A still ring marks "needs attention" (no endless pulse).
+            "absolute -inset-[3px] inline-flex rounded-full opacity-40",
             DOT_COLOR[status],
           )}
         />
