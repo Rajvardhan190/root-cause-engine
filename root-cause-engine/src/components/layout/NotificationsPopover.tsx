@@ -59,10 +59,10 @@ export function NotificationsPopover({ open, onClose, signals, anchorRef }: Noti
           style={{ transformOrigin: "top right" }}
         >
           <div className="border-b border-[var(--color-border)] px-3 py-2">
-            <span className="text-[16px] font-medium text-[var(--color-text-secondary)]">Recent Signals</span>
+            <span className="text-[14.5px] font-medium text-[var(--color-text-secondary)]">Recent Signals</span>
           </div>
           {notable.length === 0 ? (
-            <p className="px-3 py-4 text-[19px] text-[var(--color-text-muted)]">
+            <p className="px-3 py-4 text-[16px] text-[var(--color-text-muted)]">
               No warnings or critical signals right now.
             </p>
           ) : (
@@ -81,14 +81,14 @@ export function NotificationsPopover({ open, onClose, signals, anchorRef }: Noti
                     <StatusDot status={signal.severity} className="mt-1.5" />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="font-mono text-[16.5px] text-[var(--color-secondary)]">
+                        <span className="font-mono text-[14.5px] text-[var(--color-secondary)]">
                           {signal.timestamp}
                         </span>
-                        <span className="font-mono text-[16.5px] text-[var(--color-text-primary)]">
+                        <span className="font-mono text-[14.5px] text-[var(--color-text-primary)]">
                           {signal.source}
                         </span>
                       </div>
-                      <p className="mt-0.5 truncate text-[18px] text-[var(--color-text-secondary)]">
+                      <p className="mt-0.5 truncate text-[15.5px] text-[var(--color-text-secondary)]">
                         {signal.description}
                       </p>
                     </div>

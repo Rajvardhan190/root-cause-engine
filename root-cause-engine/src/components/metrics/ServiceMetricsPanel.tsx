@@ -50,13 +50,13 @@ function Series({
       <div className="flex items-baseline justify-between">
         <span className="label-caps text-[var(--color-text-muted)]">{label}</span>
         <div className="flex items-baseline gap-1.5">
-          <span className="data-mono font-tabular text-[19.5px] font-medium text-[var(--color-text-primary)]">
+          <span className="data-mono font-tabular text-[16px] font-medium text-[var(--color-text-primary)]">
             <AnimatedNumber value={series.current} decimals={decimalsFor(series.unit)} />
-            <span className="ml-0.5 text-[16.5px] font-normal text-[var(--color-text-muted)]">{series.unit}</span>
+            <span className="ml-0.5 text-[14.5px] font-normal text-[var(--color-text-muted)]">{series.unit}</span>
           </span>
           {Math.abs(deltaPct) >= 1 && (
             <span
-              className={`data-mono font-tabular flex items-center gap-0.5 text-[16px] font-medium ${
+              className={`data-mono font-tabular flex items-center gap-0.5 text-[14.5px] font-medium ${
                 isDramatic ? "text-[var(--color-critical)]" : "text-[var(--color-text-muted)]"
               }`}
               title="Change over the last 30 minutes"
@@ -89,7 +89,7 @@ export function ServiceMetricsPanel({ metrics, serviceName, linkedMinutesAgo, on
     <Panel className="flex flex-col">
       <PanelHeader>
         <PanelTitle>{serviceName}</PanelTitle>
-        <span className="data-mono text-[16.5px] text-[var(--color-text-muted)]">Last 30m &middot; hover to inspect</span>
+        <span className="data-mono text-[14.5px] text-[var(--color-text-muted)]">Last 30m &middot; hover to inspect</span>
       </PanelHeader>
       <PanelBody className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Series

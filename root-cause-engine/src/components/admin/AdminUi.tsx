@@ -34,9 +34,9 @@ export function KpiCard({
         <Icon size={20} strokeWidth={1.75} />
       </span>
       <div className="min-w-0">
-        <p className="label-caps text-[13.5px] text-[var(--color-text-muted)]">{label}</p>
-        <p className="font-mono text-[28px] font-semibold leading-tight text-[var(--color-text-primary)]">{value}</p>
-        {sub && <p className="text-[14.5px] text-[var(--color-text-muted)]">{sub}</p>}
+        <p className="label-caps text-[13px] text-[var(--color-text-muted)]">{label}</p>
+        <p className="font-mono text-[24px] font-semibold leading-tight text-[var(--color-text-primary)]">{value}</p>
+        {sub && <p className="text-[13.5px] text-[var(--color-text-muted)]">{sub}</p>}
       </div>
     </Panel>
   );
@@ -51,7 +51,7 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] py-1.5 pl-8 pr-2.5 text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none"
+        className="w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] py-1.5 pl-8 pr-2.5 text-[14.5px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none"
       />
     </label>
   );
@@ -73,7 +73,7 @@ export function FilterSelect<T extends string>({
       value={value}
       onChange={(e) => onChange(e.target.value as T)}
       aria-label={label}
-      className="rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 py-1.5 text-[16px] text-[var(--color-text-primary)] focus:border-[var(--color-accent)] focus:outline-none"
+      className="rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 py-1.5 text-[14.5px] text-[var(--color-text-primary)] focus:border-[var(--color-accent)] focus:outline-none"
     >
       {options.map((o) => (
         <option key={o.value} value={o.value}>
@@ -102,7 +102,7 @@ export function Pill({ children, tone = "neutral" }: { children: ReactNode; tone
 }
 
 /** Table classes used by every admin table. */
-export const TABLE = "w-full min-w-[640px] border-collapse text-left text-[16px]";
+export const TABLE = "w-full min-w-[640px] border-collapse text-left text-[14.5px]";
 export const TH = "whitespace-nowrap border-b border-[var(--color-border-strong)] px-3 py-2 label-caps text-[13px] font-medium text-[var(--color-text-muted)]";
 export const TD = "border-b border-[var(--color-border)] px-3 py-2.5 align-middle text-[var(--color-text-secondary)]";
 
@@ -173,8 +173,8 @@ export function Notice({ kind, children }: { kind: "error" | "info"; children: R
       role={kind === "error" ? "alert" : "status"}
       className={
         kind === "error"
-          ? "rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[16px] text-[var(--color-critical-strong)]"
-          : "rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-3 py-2 text-[16px] text-[var(--color-text-secondary)]"
+          ? "rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[14.5px] text-[var(--color-critical-strong)]"
+          : "rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-3 py-2 text-[14.5px] text-[var(--color-text-secondary)]"
       }
     >
       {children}

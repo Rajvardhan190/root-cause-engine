@@ -21,6 +21,8 @@
 /* Hallmark · the overview keeps its scroll-driven network story, without the shader, scanlines, glitch and glow; endless pulses on live markers now run three times · 18 asks for no endless loop */
 /* Hallmark · dropped the "Span detail" eyebrow over a trace span's service name · 54 names it, and the panel already reads as the span's detail */
 /* Hallmark · reworded " — chain of <n> services" to " (chain of <n> services)" and "matching lines — narrow your filters" to "matching lines. Narrow your filters" · 19 names the dash in copy */
+/* Hallmark · dropped /alerts · on the screens outside Monitor the new top bar lists a section's pages only inside that section, and Alerts sits one click away under Monitor */
+/* Hallmark · the public site and the app are new builds (src/site, src/app-shell) on the same content and wiring; the old marketing layout, sidebar, top bar and overview page are no longer routed */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -171,9 +173,9 @@
      case, never tracked capitals. (Name kept: many components use it.) */
   .label-caps {
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: 13.5px;
     font-weight: 500;
-    line-height: 24px;
+    line-height: 20px;
     letter-spacing: 0;
     text-transform: none;
   }
@@ -181,7 +183,7 @@
   /* What an instrument wrote: ids, timestamps, readings with units. */
   .data-mono {
     font-family: var(--font-mono);
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 400;
     letter-spacing: 0;
     font-variant-numeric: tabular-nums slashed-zero;
@@ -329,6 +331,15 @@
     --glitch: 0;
     opacity: calc(1 - var(--glitch) * 0.7);
   }
+}
+
+/* Scrolling regions and other focusable blocks draw their ring inside, so
+   no overflow clips it. */
+div:focus-visible,
+section:focus-visible,
+ul:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
 }
 
 /* Form controls: the edge is drawn a step brighter than a hairline so a field

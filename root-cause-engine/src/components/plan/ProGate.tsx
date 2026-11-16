@@ -39,7 +39,7 @@ export function ProNote({ text }: { text: string }) {
   return (
     <Panel className="flex flex-wrap items-center gap-3 px-4 py-3">
       <Lock size={18} strokeWidth={1.75} className="shrink-0 text-[var(--color-accent-strong)]" />
-      <p className="min-w-0 flex-1 text-[16px] text-[var(--color-text-secondary)]">{text}</p>
+      <p className="min-w-0 flex-1 text-[14.5px] text-[var(--color-text-secondary)]">{text}</p>
       <UpgradeButton label="Upgrade to Pro" />
       <UpgradeMessage />
     </Panel>
@@ -55,13 +55,13 @@ function LockedFeature({ feature }: { feature: ProFeature }) {
           <Lock size={26} strokeWidth={1.75} />
         </span>
         <div className="flex flex-col gap-1.5">
-          <h1 className="text-[24px] font-semibold text-[var(--color-text-primary)]">{info.name} is part of Pro</h1>
-          <p className="text-[17px] text-[var(--color-text-secondary)]">{info.what}</p>
+          <h1 className="text-[20px] font-semibold text-[var(--color-text-primary)]">{info.name} is part of Pro</h1>
+          <p className="text-[15px] text-[var(--color-text-secondary)]">{info.what}</p>
         </div>
 
         <div className="w-full rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-raised)] px-4 py-3 text-left">
           <p className="label-caps text-[13px] text-[var(--color-text-muted)]">Still included on your Free plan</p>
-          <ul className="mt-1.5 flex flex-col gap-1 text-[16px] text-[var(--color-text-secondary)]">
+          <ul className="mt-1.5 flex flex-col gap-1 text-[14.5px] text-[var(--color-text-secondary)]">
             {["Up to 3 website or API checks", "Alerts by email, Discord or Telegram", "Incidents from the last 7 days"].map(
               (item) => (
                 <li key={item} className="flex items-center gap-2">
@@ -73,12 +73,12 @@ function LockedFeature({ feature }: { feature: ProFeature }) {
           </ul>
         </div>
 
-        <p className="text-[15.5px] text-[var(--color-text-muted)]">
+        <p className="text-[14px] text-[var(--color-text-muted)]">
           Anything you set up during your trial is kept, and comes back as soon as you upgrade.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <UpgradeButton size="md" />
-          <Link to="/plans" className="text-[16px] text-[var(--color-accent-strong)] hover:underline">
+          <Link to="/plans" className="text-[14.5px] text-[var(--color-accent-strong)] hover:underline">
             Compare plans
           </Link>
         </div>

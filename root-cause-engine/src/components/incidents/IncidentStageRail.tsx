@@ -72,7 +72,7 @@ export function IncidentStageRail({ incident, variant = "full", className }: Inc
         })}
       </div>
       {variant === "full" && (
-        <p className="data-mono text-[16.5px] text-[var(--color-text-muted)]">
+        <p className="data-mono text-[14.5px] text-[var(--color-text-muted)]">
           {stage.resolved ? (
             <span className="text-[var(--color-healthy-strong)]">
               Recovered to Normal (peaked at {stage.label})

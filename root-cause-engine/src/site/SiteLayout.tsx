@@ -50,13 +50,13 @@ function Masthead() {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-border-strong)] bg-[var(--color-bg-base)]">
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:justify-center lg:py-4">
-        <NavLink to="/" aria-label="Root-Cause Engine home" className="w-fit">
-          <Logo size={30} withWordmark className="[&>span:last-child]:text-[26px] lg:[&>span:last-child]:text-[34px]" />
+        <NavLink to="/" aria-label="Root-Cause Engine home" className="min-w-0">
+          <Logo size={26} withWordmark className="[&>span:last-child]:text-[19px] sm:[&>span:last-child]:text-[26px] lg:[&>span:last-child]:text-[34px]" />
         </NavLink>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-[44px] w-[44px] items-center justify-center border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-raised)] lg:hidden"
+          className="flex h-[44px] w-[44px] shrink-0 items-center justify-center border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-raised)] lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >

@@ -117,10 +117,10 @@ export function ServicesPage() {
         rail="critical"
         className="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-center"
       >
-        <p className="text-[19.5px] font-medium text-[var(--color-text-primary)]">
+        <p className="text-[16px] font-medium text-[var(--color-text-primary)]">
           Failed to load services
         </p>
-        <p className="text-[19px] text-[var(--color-text-secondary)]">{error}</p>
+        <p className="text-[16px] text-[var(--color-text-secondary)]">{error}</p>
       </Panel>
     );
   }
@@ -128,7 +128,7 @@ export function ServicesPage() {
   if (loading) {
     return (
       <Panel className="flex min-h-[50vh] items-center justify-center">
-        <p className="font-mono text-[19px] text-[var(--color-text-muted)]">
+        <p className="font-mono text-[16px] text-[var(--color-text-muted)]">
           Loading services&hellip;
         </p>
       </Panel>
@@ -169,7 +169,7 @@ export function ServicesPage() {
               aria-checked={viewMode === mode}
               onClick={() => setViewMode(mode)}
               className={cn(
-                "rounded-xs px-3 py-1 text-[16.5px] font-medium capitalize transition-colors",
+                "rounded-xs px-3 py-1 text-[14.5px] font-medium capitalize transition-colors",
                 viewMode === mode
                   ? "bg-[var(--color-accent-muted)] text-[var(--color-accent-strong)]"
                   : "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]",
@@ -184,10 +184,10 @@ export function ServicesPage() {
       {showWelcome && (
         <Panel rail="info" className="flex flex-wrap items-center gap-3 px-4 py-3">
           <div className="min-w-0 flex-1">
-            <div className="text-[20px] font-medium text-[var(--color-text-primary)]">
+            <div className="text-[16.5px] font-medium text-[var(--color-text-primary)]">
               Welcome{user?.name ? `, ${user.name.split(" ")[0]}` : ""}. Let&rsquo;s connect your first website.
             </div>
-            <div className="text-[17px] text-[var(--color-text-secondary)]">
+            <div className="text-[15px] text-[var(--color-text-secondary)]">
               Under &ldquo;Add something to monitor&rdquo; below, choose <strong>I have a website</strong> or{" "}
               <strong>I have an app</strong>, fill in what you have, and click Connect everything.
             </div>
@@ -215,12 +215,12 @@ export function ServicesPage() {
       />
 
       {services.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 text-[16.5px] text-[var(--color-text-muted)]">
+        <div className="flex flex-wrap items-center gap-2 text-[14.5px] text-[var(--color-text-muted)]">
           <span>Show</span>
           <select
             value={connectFilter}
             onChange={(e) => setConnectFilter(e.target.value as "all" | "connected" | "not")}
-            className="rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 py-1 text-[17px] text-[var(--color-text-primary)]"
+            className="rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 py-1 text-[15px] text-[var(--color-text-primary)]"
             aria-label="Filter by connection"
           >
             <option value="all">all services</option>
@@ -231,7 +231,7 @@ export function ServicesPage() {
           <select
             value={projectFilter}
             onChange={(e) => setProjectFilter(e.target.value)}
-            className="rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 py-1 text-[17px] text-[var(--color-text-primary)]"
+            className="rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 py-1 text-[15px] text-[var(--color-text-primary)]"
             aria-label="Filter by project"
           >
             <option value="all">every project</option>
@@ -250,7 +250,7 @@ export function ServicesPage() {
 
       {services.length === 0 ? (
         <Panel className="flex min-h-[120px] items-center justify-center text-center">
-          <p className="px-4 text-[19px] text-[var(--color-text-muted)]">
+          <p className="px-4 text-[16px] text-[var(--color-text-muted)]">
             No services yet. Use &ldquo;Add something to monitor&rdquo; above to connect a website, a database
             or server, or your own app.
           </p>

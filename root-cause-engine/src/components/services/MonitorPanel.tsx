@@ -20,7 +20,7 @@ interface MonitorPanelProps {
 }
 
 const INPUT_CLASS =
-  "w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[19px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none";
+  "w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none";
 
 const HISTORY_SHOWN = 30;
 
@@ -129,7 +129,7 @@ export function MonitorPanel({ service, onChanged }: MonitorPanelProps) {
     <Panel className="flex flex-col">
       <PanelHeader>
         <PanelTitle>Monitoring</PanelTitle>
-        <span className="font-mono text-[16px] text-[var(--color-text-muted)]">
+        <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
           {isPull
             ? service.paused
               ? "paused"
@@ -142,20 +142,20 @@ export function MonitorPanel({ service, onChanged }: MonitorPanelProps) {
 
       <PanelBody className="flex flex-col gap-4">
         {pushOnly ? (
-          <p className="font-mono text-[16px] text-[var(--color-text-muted)]">
+          <p className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
             Last report: {service.lastCheckedAt ? formatDateTime(service.lastCheckedAt) : "none yet"}
           </p>
         ) : isPull ? (
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[17px] text-[var(--color-text-secondary)]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[15px] text-[var(--color-text-secondary)]">
             <span className="min-w-0 truncate">
               <span className="label-caps mr-2 text-[var(--color-text-muted)]">{service.checkType ?? "HTTP"}</span>
               {service.healthCheckUrl}
             </span>
-            <span className="font-mono text-[16px] text-[var(--color-text-muted)]">
+            <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
               Last check: {service.lastCheckedAt ? formatDateTime(service.lastCheckedAt) : "never"}
             </span>
             {(service.expectedStatus || service.keyword) && (
-              <span className="font-mono text-[15.5px] text-[var(--color-text-muted)]">
+              <span className="font-mono text-[14px] text-[var(--color-text-muted)]">
                 Up means:
                 {service.expectedStatus ? ` status ${service.expectedStatus}` : ""}
                 {service.expectedStatus && service.keyword ? " and" : ""}
@@ -164,7 +164,7 @@ export function MonitorPanel({ service, onChanged }: MonitorPanelProps) {
             )}
           </div>
         ) : (
-          <p className="text-[17px] text-[var(--color-text-secondary)]">
+          <p className="text-[15px] text-[var(--color-text-secondary)]">
             {service.name} isn&rsquo;t connected to anything yet. Give it a website address or a host:port and the
             backend starts measuring it for real. Or connect your own app in the next section.
           </p>
@@ -278,7 +278,7 @@ export function MonitorPanel({ service, onChanged }: MonitorPanelProps) {
               </div>
             )}
             {!pushOnly && (
-              <p className="text-[15px] text-[var(--color-text-muted)]">
+              <p className="text-[14px] text-[var(--color-text-muted)]">
                 Changing the address or check type starts a fresh history for this service.
                 {service.builtin && " Clear the address to disconnect it."}
               </p>
@@ -295,18 +295,18 @@ export function MonitorPanel({ service, onChanged }: MonitorPanelProps) {
         )}
 
         {error && (
-          <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[17px] text-[var(--color-critical-strong)]">
+          <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[15px] text-[var(--color-critical-strong)]">
             {error}
           </p>
         )}
 
         {service.monitored && (
           <div className="flex flex-col gap-1">
-            <h3 className="font-medium text-[16px] text-[var(--color-text-muted)]">
+            <h3 className="font-medium text-[14.5px] text-[var(--color-text-muted)]">
               Check history
             </h3>
             {visible.length === 0 ? (
-              <p className="text-[17px] text-[var(--color-text-muted)]">No checks recorded yet.</p>
+              <p className="text-[15px] text-[var(--color-text-muted)]">No checks recorded yet.</p>
             ) : (
               <ul className="flex flex-col">
                 {visible.map((check, i) => {
@@ -319,10 +319,10 @@ export function MonitorPanel({ service, onChanged }: MonitorPanelProps) {
                       className="flex flex-wrap items-center gap-3 border-t border-[var(--color-border)] py-1.5 first:border-t-0"
                     >
                       <StatusDot status={check.up ? "healthy" : "critical"} />
-                      <span className="font-mono text-[16.5px] text-[var(--color-text-muted)]">
+                      <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
                         {formatDateTime(check.checkedAt)}
                       </span>
-                      <span className="text-[17px] text-[var(--color-text-secondary)]">
+                      <span className="text-[15px] text-[var(--color-text-secondary)]">
                         {check.up ? "Up" : "Down"} · {formatLatency(check.latencyMs)}
                       </span>
                       {change && (

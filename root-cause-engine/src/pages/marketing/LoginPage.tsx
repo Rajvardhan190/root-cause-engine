@@ -172,7 +172,7 @@ export function LoginPage() {
           />
         </FormField>
 
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
           <label
             className="flex items-center gap-2 text-[19px] text-[var(--color-text-secondary)]"
             title="Untick on a shared computer: you are signed out when the browser closes."

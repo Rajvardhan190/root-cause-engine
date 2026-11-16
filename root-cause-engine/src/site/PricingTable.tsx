@@ -118,7 +118,7 @@ export function PricingTable() {
                 type="button"
                 onClick={() => navigate(cta.to)}
                 className={cn(
-                  "h-[48px] w-full px-4 text-[16px] font-medium",
+                  "h-[48px] w-full whitespace-nowrap px-3 text-[15px] font-medium",
                   plan.featured
                     ? "bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-strong)]"
                     : "border border-[var(--color-text-secondary)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-raised)]",

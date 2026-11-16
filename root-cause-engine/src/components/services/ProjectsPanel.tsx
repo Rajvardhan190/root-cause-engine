@@ -26,7 +26,7 @@ interface ProjectsPanelProps {
 }
 
 const INPUT_CLASS =
-  "w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[18px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none";
+  "w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[15.5px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none";
 
 type AddRole = "frontend" | "backend" | "server" | "database";
 
@@ -81,7 +81,7 @@ function AddPartForm({
   if (available.length === 0) {
     return (
       <div className="flex items-center justify-between gap-3 rounded-sm border border-[var(--color-border)] px-3 py-2">
-        <p className="text-[16.5px] text-[var(--color-text-muted)]">This project already has every part.</p>
+        <p className="text-[14.5px] text-[var(--color-text-muted)]">This project already has every part.</p>
         <Button size="sm" variant="secondary" onClick={onCancel}>
           Close
         </Button>
@@ -174,7 +174,7 @@ function AddPartForm({
       </div>
 
       {error && (
-        <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[16.5px] text-[var(--color-critical-strong)]">
+        <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[14.5px] text-[var(--color-critical-strong)]">
           {error}
         </p>
       )}
@@ -247,13 +247,13 @@ export function ProjectsPanel({ services, links, selectedId, onSelect, onChanged
                 <PanelTitle>{name}</PanelTitle>
                 <StatusBadge status={status} label={OVERALL_LABEL[status] ?? status} pulse={status === "critical"} />
               </div>
-              <span className="font-mono text-[15.5px] text-[var(--color-text-muted)]">
+              <span className="font-mono text-[14px] text-[var(--color-text-muted)]">
                 {parts.map((p) => (p.role ? SERVICE_ROLE_LABEL[p.role] : p.name)).join(" · ")}
               </span>
             </PanelHeader>
             <PanelBody className="flex flex-col gap-3">
               {causes.get(name) && (
-                <p className="rounded-sm border border-[var(--color-critical)]/50 bg-[var(--color-critical-muted)] px-3 py-2 text-[18px] text-[var(--color-critical-strong)]">
+                <p className="rounded-sm border border-[var(--color-critical)]/50 bg-[var(--color-critical-muted)] px-3 py-2 text-[15.5px] text-[var(--color-critical-strong)]">
                   {causes.get(name)!.headline}
                   {causes.get(name)!.confidence ? ` · ${causes.get(name)!.confidence} confidence` : ""}. Open the
                   incident for the evidence and suggested fixes.
@@ -303,12 +303,12 @@ export function ProjectsPanel({ services, links, selectedId, onSelect, onChanged
                 const url = statusPageUrl(page.slug);
                 return (
                   <div className="flex flex-col gap-2 rounded-sm border border-[var(--color-border)] p-3">
-                    <p className="text-[16.5px] text-[var(--color-text-secondary)]">
+                    <p className="text-[14.5px] text-[var(--color-text-secondary)]">
                       Public status page is <strong className="text-[var(--color-healthy-strong)]">on</strong>. Anyone with
                       this link can see whether {name} is up. It shows no addresses or private details.
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
-                      <code className="min-w-0 flex-1 break-all rounded-xs bg-[var(--color-bg-raised)] px-2 py-1.5 font-mono text-[15.5px] text-[var(--color-text-primary)]">
+                      <code className="min-w-0 flex-1 break-all rounded-xs bg-[var(--color-bg-raised)] px-2 py-1.5 font-mono text-[14px] text-[var(--color-text-primary)]">
                         {url}
                       </code>
                       <Button size="sm" variant="secondary" onClick={() => void copyLink(name, url)}>
@@ -319,7 +319,7 @@ export function ProjectsPanel({ services, links, selectedId, onSelect, onChanged
                         href={url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-[var(--color-border-strong)] px-3 text-[17px] text-[var(--color-text-primary)] hover:border-[var(--color-accent)]"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-[var(--color-border-strong)] px-3 text-[15px] text-[var(--color-text-primary)] hover:border-[var(--color-accent)]"
                       >
                         <ExternalLink size={16} strokeWidth={1.75} />
                         Open
@@ -338,7 +338,7 @@ export function ProjectsPanel({ services, links, selectedId, onSelect, onChanged
               })()}
 
               {pageError && (
-                <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[16.5px] text-[var(--color-critical-strong)]">
+                <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[14.5px] text-[var(--color-critical-strong)]">
                   {pageError}
                 </p>
               )}

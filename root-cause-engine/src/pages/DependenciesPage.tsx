@@ -54,10 +54,10 @@ export function DependenciesPage() {
         rail="critical"
         className="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-center"
       >
-        <p className="text-[19.5px] font-medium text-[var(--color-text-primary)]">
+        <p className="text-[16px] font-medium text-[var(--color-text-primary)]">
           Failed to load dependencies
         </p>
-        <p className="text-[19px] text-[var(--color-text-secondary)]">{error}</p>
+        <p className="text-[16px] text-[var(--color-text-secondary)]">{error}</p>
       </Panel>
     );
   }
@@ -81,7 +81,7 @@ export function DependenciesPage() {
         <div className="flex flex-col gap-4">
           {loading || !selected ? (
             <Panel className="flex h-full min-h-[240px] items-center justify-center">
-              <p className="data-mono text-[19px] text-[var(--color-text-muted)]">
+              <p className="data-mono text-[16px] text-[var(--color-text-muted)]">
                 Loading dependencies&hellip;
               </p>
             </Panel>

@@ -74,7 +74,7 @@ export function HomePage() {
   return (
     <div className="flex flex-col">
       {/* ---- Hero: a corridor, the head large, the before and after under it ---- */}
-      <section className="flex min-h-[calc(100svh-130px)] items-center py-16">
+      <section className="flex min-h-[calc(100svh-170px)] items-center py-12">
         <div className="mx-auto flex w-full max-w-[52rem] flex-col items-center gap-7 px-5 text-center">
           <h1 className="max-w-none text-[44px] font-medium leading-[1.1] text-[var(--color-text-primary)] sm:text-[64px]">
             Find the root cause.

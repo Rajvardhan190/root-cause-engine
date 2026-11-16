@@ -33,7 +33,7 @@ export function AuthCard({ title, description, children, footer }: AuthCardProps
           </div>
           <div className="px-6 pb-7 pt-6">{children}</div>
         </div>
-        {footer && <div className="text-center text-[16px] text-[var(--color-text-secondary)]">{footer}</div>}
+        {footer && <div className="flex flex-wrap items-center justify-center gap-x-2 text-center text-[16px] text-[var(--color-text-secondary)]">{footer}</div>}
       </div>
     </div>
   );

@@ -45,7 +45,7 @@ function SignupChart({ days }: { days: AdminInsights["signupsByDay"] }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-[15.5px] text-[var(--color-text-muted)]" aria-live="polite">
+      <p className="text-[14px] text-[var(--color-text-muted)]" aria-live="polite">
         <span className="font-mono text-[var(--color-text-primary)]">{days[shown]?.count ?? 0}</span> sign-up
         {days[shown]?.count === 1 ? "" : "s"} on {days[shown] ? shortDay(days[shown].day) : "—"}
         {hover === null && " (today)"}
@@ -99,7 +99,7 @@ function MeterRow({ label, value, total, note }: { label: string; value: number;
   const pct = total > 0 ? Math.round((value / total) * 100) : 0;
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex items-baseline justify-between gap-2 text-[16px]">
+      <div className="flex items-baseline justify-between gap-2 text-[14.5px]">
         <span className="text-[var(--color-text-secondary)]">{label}</span>
         <span className="font-mono text-[var(--color-text-primary)]">
           {value.toLocaleString()} <span className="text-[var(--color-text-muted)]">{note ?? `· ${pct}%`}</span>
@@ -114,7 +114,7 @@ function MeterRow({ label, value, total, note }: { label: string; value: number;
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] py-2 text-[16.5px] last:border-b-0">
+    <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] py-2 text-[14.5px] last:border-b-0">
       <span className="text-[var(--color-text-muted)]">{label}</span>
       <span className="text-right font-mono text-[var(--color-text-primary)]">{children}</span>
     </div>
@@ -162,7 +162,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
 
   if (error && !insights) {
     return (
-      <Panel rail="critical" className="px-4 py-6 text-center text-[19px] text-[var(--color-text-secondary)]">
+      <Panel rail="critical" className="px-4 py-6 text-center text-[16px] text-[var(--color-text-secondary)]">
         {error}
       </Panel>
     );
@@ -183,7 +183,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[15px] text-[var(--color-text-muted)]">
+        <p className="text-[14px] text-[var(--color-text-muted)]">
           {updatedAt ? `Updated ${updatedAt.toLocaleTimeString()} · refreshes every 30 seconds` : ""}
         </p>
         <Button size="sm" variant="secondary" onClick={load}>
@@ -228,7 +228,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
             <button
               type="button"
               onClick={() => onOpen("users")}
-              className="flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap text-[15px] text-[var(--color-accent)] hover:underline"
+              className="flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap text-[14px] text-[var(--color-accent)] hover:underline"
             >
               All users <ArrowRight size={15} />
             </button>
@@ -244,7 +244,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
             <button
               type="button"
               onClick={() => onOpen("payments")}
-              className="flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap text-[15px] text-[var(--color-accent)] hover:underline"
+              className="flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap text-[14px] text-[var(--color-accent)] hover:underline"
             >
               Payments <ArrowRight size={15} />
             </button>
@@ -267,18 +267,18 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
             <PanelTitle>System health</PanelTitle>
           </PanelHeader>
           <PanelBody className="flex flex-col">
-            <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] py-2 text-[16.5px]">
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] py-2 text-[14.5px]">
               <span className="text-[var(--color-text-muted)]">Backend</span>
               <StatusBadge status="healthy" label="Running" />
             </div>
-            <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] py-2 text-[16.5px]">
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] py-2 text-[14.5px]">
               <span className="text-[var(--color-text-muted)]">Database</span>
               <StatusBadge
                 status={stats.databaseOk ? "healthy" : "critical"}
                 label={stats.databaseOk ? "Connected" : "Not reachable"}
               />
             </div>
-            <div className="flex flex-col gap-1 border-b border-[var(--color-border)] py-2 text-[16.5px]">
+            <div className="flex flex-col gap-1 border-b border-[var(--color-border)] py-2 text-[14.5px]">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[var(--color-text-muted)]">Memory in use</span>
                 <span className="font-mono text-[var(--color-text-primary)]">
@@ -324,7 +324,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
       <Panel>
         <PanelHeader>
           <PanelTitle>Open incidents</PanelTitle>
-          <span className="font-mono text-[15px] text-[var(--color-text-muted)]">
+          <span className="font-mono text-[14px] text-[var(--color-text-muted)]">
             {insights.openIncidents > insights.openIncidentList.length
               ? `newest ${insights.openIncidentList.length} of ${insights.openIncidents}`
               : `${insights.openIncidents} open`}
@@ -332,7 +332,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
         </PanelHeader>
         {insights.openIncidentList.length === 0 ? (
           <PanelBody>
-            <p className="text-[16.5px] text-[var(--color-text-muted)]">No open incidents. Every customer service is up.</p>
+            <p className="text-[14.5px] text-[var(--color-text-muted)]">No open incidents. Every customer service is up.</p>
           </PanelBody>
         ) : (
           <div className="overflow-x-auto">
@@ -350,7 +350,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
                   <tr key={i.id}>
                     <td className={`${TD} text-[var(--color-text-primary)]`}>{i.title}</td>
                     <td className={TD}>{i.serviceName}</td>
-                    <td className={`${TD} font-mono text-[15px]`}>{i.owner ?? "—"}</td>
+                    <td className={`${TD} font-mono text-[14px]`}>{i.owner ?? "—"}</td>
                     <td className={TD} title={new Date(i.startedAt).toLocaleString()}>
                       {timeAgo(i.startedAt)}
                     </td>
@@ -365,7 +365,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
       <Panel>
         <PanelHeader>
           <PanelTitle>Maintenance</PanelTitle>
-          <span className="text-[15px] text-[var(--color-text-muted)]">Written to the audit log</span>
+          <span className="text-[14px] text-[var(--color-text-muted)]">Written to the audit log</span>
         </PanelHeader>
         <PanelBody className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">

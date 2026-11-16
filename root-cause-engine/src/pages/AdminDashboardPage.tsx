@@ -68,8 +68,8 @@ export function AdminDashboardPage() {
               <ShieldCheck size={24} strokeWidth={1.75} />
             </span>
             <div>
-              <h1 className="text-[21px] font-semibold text-[var(--color-text-primary)]">Admin Console</h1>
-              <p className="text-[16px] text-[var(--color-text-muted)]">
+              <h1 className="text-[17px] font-semibold text-[var(--color-text-primary)]">Admin Console</h1>
+              <p className="text-[14.5px] text-[var(--color-text-muted)]">
                 Run the platform: accounts, projects, payments and system health in one place.
               </p>
             </div>
@@ -77,7 +77,7 @@ export function AdminDashboardPage() {
           <span
             role="status"
             className={cn(
-              "inline-flex items-center gap-2 rounded-sm border px-2.5 py-1 text-[15.5px]",
+              "inline-flex items-center gap-2 rounded-sm border px-2.5 py-1 text-[14px]",
               systemOk === false
                 ? "border-[var(--color-critical)] text-[var(--color-critical-strong)]"
                 : "border-[var(--color-border-strong)] text-[var(--color-text-secondary)]",
@@ -114,7 +114,7 @@ export function AdminDashboardPage() {
                 aria-selected={active}
                 onClick={() => open(t.key)}
                 className={cn(
-                  "-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-[16.5px] font-medium transition-colors",
+                  "-mb-px flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-[14.5px] font-medium transition-colors",
                   active
                     ? "border-[var(--color-accent)] text-[var(--color-accent-strong)]"
                     : "border-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]",

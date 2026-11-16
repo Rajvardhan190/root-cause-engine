@@ -24,12 +24,12 @@ export function PageHeading({ question, simple, technical, description }: PageHe
   return (
     <div className="flex flex-col gap-1.5 px-1">
       <div className="flex flex-wrap items-baseline gap-x-3">
-        <h1 className="text-[32px] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--color-text-primary)]">
+        <h1 className="text-[28px] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--color-text-primary)]">
           {simple}
         </h1>
-        <span className="text-[19px] text-[var(--color-text-muted)]">/ {technical}</span>
+        <span className="text-[16px] text-[var(--color-text-muted)]">/ {technical}</span>
       </div>
-      <p className="max-w-[80ch] text-[18px] leading-relaxed text-[var(--color-text-muted)]">
+      <p className="max-w-[80ch] text-[15.5px] leading-relaxed text-[var(--color-text-muted)]">
         <span className="font-medium text-[var(--color-text-secondary)]">{question}</span> {description}
       </p>
     </div>

@@ -82,13 +82,13 @@ export function ReliabilityPanel({ service, onChanged }: ReliabilityPanelProps) 
       </PanelHeader>
       <PanelBody className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <section className="flex flex-col gap-2" aria-label="Uptime goal">
-          <h3 className="flex items-center gap-2 text-[18px] font-medium text-[var(--color-text-primary)]">
+          <h3 className="flex items-center gap-2 text-[15.5px] font-medium text-[var(--color-text-primary)]">
             <Target size={19} strokeWidth={1.75} /> Uptime goal
           </h3>
-          <label className="flex items-center gap-2 text-[16.5px] text-[var(--color-text-secondary)]">
+          <label className="flex items-center gap-2 text-[14.5px] text-[var(--color-text-secondary)]">
             Aim for
             <select
-              className="rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 py-1 text-[16.5px] text-[var(--color-text-primary)]"
+              className="rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 py-1 text-[14.5px] text-[var(--color-text-primary)]"
               value={goal ?? 0}
               disabled={saving}
               onChange={(e) => void setGoal(Number(e.target.value))}
@@ -103,7 +103,7 @@ export function ReliabilityPanel({ service, onChanged }: ReliabilityPanelProps) 
           </label>
           {budget && goal != null ? (
             <>
-              <p className="text-[16.5px] text-[var(--color-text-secondary)]">
+              <p className="text-[14.5px] text-[var(--color-text-secondary)]">
                 Now <strong className="text-[var(--color-text-primary)]">{service.uptimePct30d.toFixed(2)}%</strong>
                 {budget.met ? ": on target." : ": below the goal."} Allowed downtime:{" "}
                 {formatMinutes(budget.allowed)}; used {formatMinutes(budget.used)}.
@@ -125,45 +125,45 @@ export function ReliabilityPanel({ service, onChanged }: ReliabilityPanelProps) 
                   }}
                 />
               </div>
-              <p className="font-mono text-[15px] text-[var(--color-text-muted)]">
+              <p className="font-mono text-[14px] text-[var(--color-text-muted)]">
                 {budget.leftPct > 0
                   ? `${Math.round(budget.leftPct)}% of the downtime budget left (${formatMinutes(budget.left)})`
                   : "Downtime budget used up for this 30-day window."}
               </p>
             </>
           ) : (
-            <p className="text-[16px] text-[var(--color-text-muted)]">
+            <p className="text-[14.5px] text-[var(--color-text-muted)]">
               Pick a goal to see how much downtime you can still afford this month.
             </p>
           )}
         </section>
 
         <section className="flex flex-col gap-2" aria-label="Security certificate">
-          <h3 className="flex items-center gap-2 text-[18px] font-medium text-[var(--color-text-primary)]">
+          <h3 className="flex items-center gap-2 text-[15.5px] font-medium text-[var(--color-text-primary)]">
             <ShieldCheck size={19} strokeWidth={1.75} /> Security certificate
           </h3>
           {cert && service.certExpiresAt ? (
             <>
-              <p className="text-[16.5px]" style={{ color: TONE[cert.tone] }}>
+              <p className="text-[14.5px]" style={{ color: TONE[cert.tone] }}>
                 {cert.text}
               </p>
-              <p className="text-[16px] text-[var(--color-text-secondary)]">
+              <p className="text-[14.5px] text-[var(--color-text-secondary)]">
                 Expires {new Date(service.certExpiresAt).toLocaleDateString()}
                 {service.certIssuer ? ` · issued by ${service.certIssuer}` : ""}
               </p>
-              <p className="text-[15px] text-[var(--color-text-muted)]">
+              <p className="text-[14px] text-[var(--color-text-muted)]">
                 You get an alert 14 days and 3 days before it runs out.
               </p>
             </>
           ) : (
-            <p className="text-[16px] text-[var(--color-text-muted)]">
+            <p className="text-[14.5px] text-[var(--color-text-muted)]">
               {isHttps
                 ? "Read on the next successful check."
                 : "Only https:// websites have a certificate to watch."}
             </p>
           )}
         </section>
-        {error && <p className="text-[16px] text-[var(--color-critical-strong)] md:col-span-2">{error}</p>}
+        {error && <p className="text-[14.5px] text-[var(--color-critical-strong)] md:col-span-2">{error}</p>}
       </PanelBody>
     </Panel>
   );

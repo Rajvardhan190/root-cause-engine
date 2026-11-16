@@ -79,10 +79,10 @@ export function IncidentsPage() {
         rail="critical"
         className="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-center"
       >
-        <p className="text-[19.5px] font-medium text-[var(--color-text-primary)]">
+        <p className="text-[16px] font-medium text-[var(--color-text-primary)]">
           Failed to load incidents
         </p>
-        <p className="text-[19px] text-[var(--color-text-secondary)]">{error}</p>
+        <p className="text-[16px] text-[var(--color-text-secondary)]">{error}</p>
       </Panel>
     );
   }
@@ -90,7 +90,7 @@ export function IncidentsPage() {
   if (loading) {
     return (
       <Panel className="flex min-h-[50vh] items-center justify-center">
-        <p className="text-[19px] text-[var(--color-text-muted)]">
+        <p className="text-[16px] text-[var(--color-text-muted)]">
           Loading incidents&hellip;
         </p>
       </Panel>
@@ -103,16 +103,16 @@ export function IncidentsPage() {
     <div className="flex flex-col gap-5">
       {/* Page header: the heading and its one-line summary. */}
       <motion.div className="flex flex-col gap-1.5 px-1 py-1">
-        <h1 className="text-[32px] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--color-text-primary)]">
+        <h1 className="text-[28px] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--color-text-primary)]">
           Incident History
         </h1>
-        <p className="max-w-[80ch] text-[18px] leading-relaxed text-[var(--color-text-muted)]">
+        <p className="max-w-[80ch] text-[15.5px] leading-relaxed text-[var(--color-text-muted)]">
           Historical ledger of system failures, degradation events, and root-cause analyses.
           {" "}
           {incidents.length} total, {openCount} still open.
         </p>
         {sampleCount > 0 && (
-          <label className="flex w-fit cursor-pointer items-center gap-2 text-[17px] text-[var(--color-text-muted)]">
+          <label className="flex w-fit cursor-pointer items-center gap-2 text-[15px] text-[var(--color-text-muted)]">
             <input
               type="checkbox"
               checked={showSample}

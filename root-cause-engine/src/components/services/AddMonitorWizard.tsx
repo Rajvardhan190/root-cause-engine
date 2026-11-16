@@ -63,8 +63,8 @@ export function AddMonitorWizard({ onChanged, onCreated }: AddMonitorWizardProps
             className="flex flex-col items-start gap-1.5 rounded-sm border border-[var(--color-accent)] bg-[var(--color-accent-muted)] p-3 text-left transition-colors hover:brightness-110"
           >
             <Icon size={22} strokeWidth={1.75} className="text-[var(--color-accent-strong)]" />
-            <span className="text-[19.5px] font-medium text-[var(--color-text-primary)]">{title}</span>
-            <span className="text-[15.5px] text-[var(--color-text-secondary)]">{text}</span>
+            <span className="text-[16px] font-medium text-[var(--color-text-primary)]">{title}</span>
+            <span className="text-[14px] text-[var(--color-text-secondary)]">{text}</span>
           </button>
         ))}
       </div>

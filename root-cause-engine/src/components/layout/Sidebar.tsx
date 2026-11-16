@@ -25,7 +25,7 @@ function useVisibleGroups() {
 /** The shared look of a sidebar row: the current page gets the amber edge. */
 function rowClass(isActive: boolean, accent = false) {
   return cn(
-    "flex min-h-[44px] items-center gap-3 rounded-md border-l-2 px-3 py-1.5 text-[18px] transition-colors",
+    "flex min-h-[44px] items-center gap-3 rounded-md border-l-2 px-3 py-1.5 text-[15.5px] transition-colors",
     isActive
       ? "border-l-[var(--color-accent)] bg-[var(--color-bg-raised)] text-[var(--color-text-primary)]"
       : accent
@@ -124,8 +124,8 @@ function SidebarNav({ groups, role, user, onLogout }: SidebarNavProps) {
             <li key={group.label}>
               {/* The group's own name and the question it answers. */}
               <div className="px-3 pb-1.5">
-                <p className="text-[15px] font-medium text-[var(--color-text-secondary)]">{group.label}</p>
-                {group.question && <p className="text-[15px] text-[var(--color-text-muted)]">{group.question}</p>}
+                <p className="text-[14px] font-medium text-[var(--color-text-secondary)]">{group.label}</p>
+                {group.question && <p className="text-[14px] text-[var(--color-text-muted)]">{group.question}</p>}
               </div>
               <ul className="flex flex-col gap-0.5">
                 {group.items.map((item) => (
@@ -179,7 +179,7 @@ function SidebarNav({ groups, role, user, onLogout }: SidebarNavProps) {
           AuthContext.tsx's ADMIN_EMAIL), so this just tells the user which
           account they're on. */}
       <div className="border-t border-[var(--color-border)] px-3 py-3">
-        <span className="block whitespace-nowrap px-1 pb-1.5 text-[15px] font-medium text-[var(--color-text-muted)]">
+        <span className="block whitespace-nowrap px-1 pb-1.5 text-[14px] font-medium text-[var(--color-text-muted)]">
           Signed in as
         </span>
         <div
@@ -191,7 +191,7 @@ function SidebarNav({ groups, role, user, onLogout }: SidebarNavProps) {
           )}
         >
           <StatusDot status={role === "admin" ? "info" : "unknown"} />
-          <span className="text-[16.5px] font-medium">{role === "admin" ? "Administrator" : "Team Member"}</span>
+          <span className="text-[14.5px] font-medium">{role === "admin" ? "Administrator" : "Team Member"}</span>
         </div>
       </div>
 
@@ -205,7 +205,7 @@ function SidebarNav({ groups, role, user, onLogout }: SidebarNavProps) {
           <LogOut size={22} strokeWidth={1.75} className="shrink-0" />
           <span className="flex min-w-0 flex-1 flex-col leading-tight">
             <span>Log out</span>
-            {user && <span className="break-all text-[14px] text-[var(--color-text-muted)]">({user.email})</span>}
+            {user && <span className="break-all text-[13.5px] text-[var(--color-text-muted)]">({user.email})</span>}
           </span>
         </button>
       </div>

@@ -39,20 +39,20 @@ function EdgeRow({
       <StatusDot status={other?.status ?? "unknown"} className="mt-1.5" />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="text-[19.5px] font-medium text-[var(--color-text-primary)]">
+          <span className="text-[16px] font-medium text-[var(--color-text-primary)]">
             {other?.name ?? otherServiceId}
           </span>
-          <span className="rounded-xs border border-[var(--color-border-strong)] px-1.5 py-0.5 font-medium text-[15px] text-[var(--color-text-muted)]">
+          <span className="rounded-xs border border-[var(--color-border-strong)] px-1.5 py-0.5 font-medium text-[14px] text-[var(--color-text-muted)]">
             {KIND_LABEL[edge.kind]}
           </span>
           {edge.critical && (
-            <span className="rounded-xs bg-[var(--color-critical-muted)] px-1.5 py-0.5 font-medium text-[15px] text-[var(--color-critical-strong)]">
+            <span className="rounded-xs bg-[var(--color-critical-muted)] px-1.5 py-0.5 font-medium text-[14px] text-[var(--color-critical-strong)]">
               Critical path
             </span>
           )}
         </div>
         {edge.description && (
-          <p className="mt-0.5 text-[18px] text-[var(--color-text-secondary)]">{edge.description}</p>
+          <p className="mt-0.5 text-[15.5px] text-[var(--color-text-secondary)]">{edge.description}</p>
         )}
       </div>
     </button>
@@ -76,7 +76,7 @@ export function DependencyDetailPanel({
   if (!service) {
     return (
       <Panel className="flex h-full min-h-[240px] items-center justify-center">
-        <p className="text-[19px] text-[var(--color-text-muted)]">
+        <p className="text-[16px] text-[var(--color-text-muted)]">
           Select a service to see its dependencies.
         </p>
       </Panel>
@@ -98,10 +98,10 @@ export function DependencyDetailPanel({
             className="mt-0.5 shrink-0 text-[var(--color-critical-strong)]"
           />
           <div>
-            <p className="text-[19px] font-medium text-[var(--color-text-primary)]">
+            <p className="text-[16px] font-medium text-[var(--color-text-primary)]">
               Critical-path risk detected
             </p>
-            <p className="mt-0.5 text-[18px] text-[var(--color-text-secondary)]">
+            <p className="mt-0.5 text-[15.5px] text-[var(--color-text-secondary)]">
               {service.name} critically depends on{" "}
               {atRiskUpstream.map((e) => serviceById.get(e.to)?.name ?? e.to).join(", ")}, which{" "}
               {atRiskUpstream.length === 1 ? "is" : "are"} currently not healthy.
@@ -119,7 +119,7 @@ export function DependencyDetailPanel({
         </PanelHeader>
         <PanelBody className="p-0">
           {upstream.length === 0 ? (
-            <p className="px-4 py-4 text-[19px] text-[var(--color-text-muted)]">
+            <p className="px-4 py-4 text-[16px] text-[var(--color-text-muted)]">
               No outgoing dependencies recorded.
             </p>
           ) : (
@@ -145,7 +145,7 @@ export function DependencyDetailPanel({
         </PanelHeader>
         <PanelBody className="p-0">
           {downstream.length === 0 ? (
-            <p className="px-4 py-4 text-[19px] text-[var(--color-text-muted)]">
+            <p className="px-4 py-4 text-[16px] text-[var(--color-text-muted)]">
               No other service depends on this one.
             </p>
           ) : (

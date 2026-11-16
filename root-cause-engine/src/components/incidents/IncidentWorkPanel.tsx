@@ -101,7 +101,7 @@ export function IncidentWorkPanel({ incident }: IncidentWorkPanelProps) {
       <PanelBody className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2">
           {ack ? (
-            <span className="flex items-center gap-1.5 text-[17px] text-[var(--color-healthy-strong)]">
+            <span className="flex items-center gap-1.5 text-[15px] text-[var(--color-healthy-strong)]">
               <CheckCircle2 size={19} strokeWidth={1.75} />
               Acknowledged by {ack.by || "someone"} {since(incident.startedAtIso, ack.at)} after it started
             </span>
@@ -118,23 +118,23 @@ export function IncidentWorkPanel({ incident }: IncidentWorkPanelProps) {
             Download incident report
           </Button>
         </div>
-        <p className="text-[15.5px] text-[var(--color-text-muted)]">
+        <p className="text-[14px] text-[var(--color-text-muted)]">
           The report is a first draft in Markdown: summary, likely cause, timeline with your notes, and spaces for
           what you will change. Check it before you share it.
         </p>
 
         <div className="flex flex-col gap-2">
-          <h3 className="text-[18px] font-medium text-[var(--color-text-primary)]">Notes</h3>
+          <h3 className="text-[15.5px] font-medium text-[var(--color-text-primary)]">Notes</h3>
           {notes.length === 0 ? (
-            <p className="text-[16px] text-[var(--color-text-muted)]">
+            <p className="text-[14.5px] text-[var(--color-text-muted)]">
               No notes yet. Write down what you checked or tried; it goes into the report&rsquo;s timeline.
             </p>
           ) : (
             <ul className="flex flex-col gap-2">
               {notes.map((n) => (
                 <li key={n.id} className="rounded-sm border border-[var(--color-border)] px-3 py-2">
-                  <p className="whitespace-pre-wrap text-[17px] text-[var(--color-text-primary)]">{n.text}</p>
-                  <p className="mt-0.5 font-mono text-[14.5px] text-[var(--color-text-muted)]">
+                  <p className="whitespace-pre-wrap text-[15px] text-[var(--color-text-primary)]">{n.text}</p>
+                  <p className="mt-0.5 font-mono text-[13.5px] text-[var(--color-text-muted)]">
                     {n.author} · {new Date(n.createdAt).toLocaleString()}
                   </p>
                 </li>
@@ -149,7 +149,7 @@ export function IncidentWorkPanel({ incident }: IncidentWorkPanelProps) {
               rows={2}
               placeholder="e.g. Restarted the database at 14:05, error rate dropping"
               aria-label="New note"
-              className="min-h-[44px] flex-1 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[17px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none"
+              className="min-h-[44px] flex-1 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[15px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none"
             />
             <Button type="submit" size="sm" variant="secondary" disabled={busy || !text.trim()} className="self-start">
               <MessageSquarePlus size={19} strokeWidth={1.75} />
@@ -157,7 +157,7 @@ export function IncidentWorkPanel({ incident }: IncidentWorkPanelProps) {
             </Button>
           </form>
         </div>
-        {error && <p className="text-[16px] text-[var(--color-critical-strong)]">{error}</p>}
+        {error && <p className="text-[14.5px] text-[var(--color-critical-strong)]">{error}</p>}
       </PanelBody>
     </Panel>
   );

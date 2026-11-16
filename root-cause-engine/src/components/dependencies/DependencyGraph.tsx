@@ -108,12 +108,12 @@ export function DependencyGraph({ services, edges, selectedId, onSelectService }
   return (
     <div className="glass-panel overflow-x-auto rounded-md border border-[var(--color-border)] p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
-        <p className="data-mono text-[17px] text-[var(--color-text-secondary)]">
+        <p className="data-mono text-[15px] text-[var(--color-text-secondary)]">
           {selectedService?.name ?? selectedId}
           <span className="text-[var(--color-text-muted)]"> (chain of {Math.max(chainSize, 0)} services)</span>
         </p>
         {isFailing && (
-          <p className="data-mono flex items-center gap-1.5 text-[16.5px] text-[var(--color-critical-strong)]">
+          <p className="data-mono flex items-center gap-1.5 text-[14.5px] text-[var(--color-critical-strong)]">
             <span
               className="inline-block h-1.5 w-1.5 rounded-full"
               style={{ background: "var(--color-critical)", boxShadow: "0 0 6px var(--color-critical)" }}

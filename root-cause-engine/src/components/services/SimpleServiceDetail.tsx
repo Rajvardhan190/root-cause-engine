@@ -24,7 +24,7 @@ export function SimpleServiceDetail({ service, onShowDetailed }: SimpleServiceDe
   if (!service) {
     return (
       <Panel className="flex h-full min-h-[240px] items-center justify-center">
-        <p className="text-[19px] text-[var(--color-text-muted)]">
+        <p className="text-[16px] text-[var(--color-text-muted)]">
           Select a service above to see how it's doing.
         </p>
       </Panel>
@@ -36,8 +36,8 @@ export function SimpleServiceDetail({ service, onShowDetailed }: SimpleServiceDe
       <PanelBody className="flex flex-col gap-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="text-[21px] font-medium text-[var(--color-text-primary)]">{service.name}</h2>
-            <p className="mt-0.5 text-[19px] text-[var(--color-text-secondary)]">{service.description}</p>
+            <h2 className="text-[17px] font-medium text-[var(--color-text-primary)]">{service.name}</h2>
+            <p className="mt-0.5 text-[16px] text-[var(--color-text-secondary)]">{service.description}</p>
           </div>
           <StatusBadge
             status={service.monitored ? service.status : "unknown"}
@@ -46,14 +46,14 @@ export function SimpleServiceDetail({ service, onShowDetailed }: SimpleServiceDe
           />
         </div>
 
-        <p className="text-[19px] text-[var(--color-text-primary)]">
+        <p className="text-[16px] text-[var(--color-text-primary)]">
           {service.monitored
             ? SERVICE_STATUS_PLAIN[service.status]
             : "Nothing is connected to this service yet. Use the Monitoring and Connect your app sections below to connect a website, a server or your own app."}
         </p>
 
         {service.monitored && (
-          <p className="text-[17px] text-[var(--color-text-muted)]">
+          <p className="text-[15px] text-[var(--color-text-muted)]">
             Last problem: <span className="text-[var(--color-text-secondary)]">{formatRelativeIncident(service.lastIncidentAt)}</span>
           </p>
         )}

@@ -294,9 +294,9 @@ setInterval(async () => {
 
         <Section id="reference" title="Report reference">
           <p>
-            <code className="rounded-xs bg-[var(--color-bg-raised)] px-1.5 py-0.5 font-mono text-[17px]">POST {INGEST_URL}</code>
+            <code className="break-all rounded-xs bg-[var(--color-bg-raised)] px-1.5 py-0.5 font-mono text-[17px]">POST {INGEST_URL}</code>
             <br />
-            Header: <code className="rounded-xs bg-[var(--color-bg-raised)] px-1.5 py-0.5 font-mono text-[17px]">X-Api-Key: your key</code>. Body: JSON.
+            Header: <code className="break-all rounded-xs bg-[var(--color-bg-raised)] px-1.5 py-0.5 font-mono text-[17px]">X-Api-Key: your key</code>. Body: JSON.
             Every field is optional, and an empty body is a plain &ldquo;I&rsquo;m alive&rdquo; heartbeat. When
             the backend is hosted online, use its public address instead of localhost.
           </p>

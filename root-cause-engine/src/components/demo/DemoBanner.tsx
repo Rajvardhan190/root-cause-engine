@@ -23,7 +23,7 @@ export function DemoBanner() {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-l-2 border-[var(--color-border)] border-l-[var(--color-accent)] bg-[var(--color-bg-surface)] px-4 py-2">
       <PlayCircle size={18} strokeWidth={1.75} className="shrink-0 text-[var(--color-accent)]" />
-      <p className="min-w-0 flex-1 text-[15.5px] text-[var(--color-text-secondary)]">
+      <p className="min-w-0 flex-1 text-[14px] text-[var(--color-text-secondary)]">
         <strong className="text-[var(--color-text-primary)]">Live demo:</strong> you&rsquo;re looking at Acme Shop, a
         made-up online store. Its data updates every 30 seconds and its database has a short outage every 30 minutes,
         so there&rsquo;s always something to investigate. Changes are switched off.

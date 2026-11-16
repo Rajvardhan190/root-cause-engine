@@ -75,11 +75,11 @@ export function Topbar({ onOpenNav }: TopbarProps) {
         </button>
         <Logo size={30} withWordmark className="hidden sm:flex" />
         <div className="hidden h-6 w-px bg-[var(--color-border-strong)] sm:block" />
-        <h1 className="truncate text-[19px] font-medium text-[var(--color-text-primary)]">{title}</h1>
+        <h1 className="truncate text-[16px] font-medium text-[var(--color-text-primary)]">{title}</h1>
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">
-        <span className="mr-1 hidden items-center gap-1.5 rounded-sm border border-[var(--color-border)] bg-[var(--color-healthy-muted)] px-2 py-0.5 text-[15px] font-medium text-[var(--color-healthy-strong)] sm:inline-flex">
+        <span className="mr-1 hidden items-center gap-1.5 rounded-sm border border-[var(--color-border)] bg-[var(--color-healthy-muted)] px-2 py-0.5 text-[14px] font-medium text-[var(--color-healthy-strong)] sm:inline-flex">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-healthy)]" />
           production
         </span>
@@ -112,7 +112,7 @@ export function Topbar({ onOpenNav }: TopbarProps) {
         >
           <Settings size={24} strokeWidth={1.75} />
         </Link>
-        <div className="ml-1 flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[15px] font-medium text-[var(--color-text-secondary)]">
+        <div className="ml-1 flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[14px] font-medium text-[var(--color-text-secondary)]">
           RC
         </div>
       </div>

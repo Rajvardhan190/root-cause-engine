@@ -5,7 +5,7 @@ import { addMonitoredService, createIngestKey } from "../../services/servicesApi
 import { fileSafe, nodeAgent, saveFile, serverAddress, windowsAgent } from "../../lib/agentDownloads";
 
 const INPUT =
-  "w-full max-w-xs rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[18px] text-[var(--color-text-primary)] focus:border-[var(--color-accent)] focus:outline-none";
+  "w-full max-w-xs rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[15.5px] text-[var(--color-text-primary)] focus:border-[var(--color-accent)] focus:outline-none";
 
 type Kind = "windows" | "other" | "here";
 
@@ -82,7 +82,7 @@ export function TrackThisComputer({ onCreated }: { onCreated?: () => void }) {
           <Laptop size={19} strokeWidth={1.75} />
           Track a computer
         </Button>
-        {error && <p className="text-[16px] text-[var(--color-critical-strong)]">{error}</p>}
+        {error && <p className="text-[14.5px] text-[var(--color-critical-strong)]">{error}</p>}
       </div>
     );
   }
@@ -95,7 +95,7 @@ export function TrackThisComputer({ onCreated }: { onCreated?: () => void }) {
 
   return (
     <div className="flex flex-col gap-3 rounded-sm border border-[var(--color-accent)] p-3">
-      <p className="text-[16.5px] text-[var(--color-text-secondary)]">
+      <p className="text-[14.5px] text-[var(--color-text-secondary)]">
         &ldquo;{name}&rdquo; is ready. Choose the system of the computer you want to track, and run the agent on it.
       </p>
       <div className="flex flex-wrap gap-1" role="tablist">
@@ -108,8 +108,8 @@ export function TrackThisComputer({ onCreated }: { onCreated?: () => void }) {
             onClick={() => setKind(t.id)}
             className={
               kind === t.id
-                ? "rounded-xs border border-[var(--color-accent)] bg-[var(--color-accent-muted)] px-3 py-1 text-[15.5px] text-[var(--color-accent-strong)]"
-                : "rounded-xs border border-[var(--color-border-strong)] px-3 py-1 text-[15.5px] text-[var(--color-text-muted)]"
+                ? "rounded-xs border border-[var(--color-accent)] bg-[var(--color-accent-muted)] px-3 py-1 text-[14px] text-[var(--color-accent-strong)]"
+                : "rounded-xs border border-[var(--color-border-strong)] px-3 py-1 text-[14px] text-[var(--color-text-muted)]"
             }
           >
             {t.label}
@@ -118,7 +118,7 @@ export function TrackThisComputer({ onCreated }: { onCreated?: () => void }) {
       </div>
 
       {kind === "windows" && (
-        <ol className="flex list-decimal flex-col gap-2 pl-5 text-[16.5px] text-[var(--color-text-secondary)]">
+        <ol className="flex list-decimal flex-col gap-2 pl-5 text-[14.5px] text-[var(--color-text-secondary)]">
           <li>
             <Button type="button" size="sm" variant="primary" onClick={() => void download()}>
               <Download size={17} strokeWidth={1.75} /> Download {fileBase}.bat
@@ -139,7 +139,7 @@ export function TrackThisComputer({ onCreated }: { onCreated?: () => void }) {
       )}
 
       {kind === "other" && (
-        <ol className="flex list-decimal flex-col gap-2 pl-5 text-[16.5px] text-[var(--color-text-secondary)]">
+        <ol className="flex list-decimal flex-col gap-2 pl-5 text-[14.5px] text-[var(--color-text-secondary)]">
           <li>
             <Button type="button" size="sm" variant="primary" onClick={() => void download()}>
               <Download size={17} strokeWidth={1.75} /> Download {fileBase}.js
@@ -160,10 +160,10 @@ export function TrackThisComputer({ onCreated }: { onCreated?: () => void }) {
       )}
 
       {kind === "here" && (
-        <ol className="flex list-decimal flex-col gap-2 pl-5 text-[16.5px] text-[var(--color-text-secondary)]">
+        <ol className="flex list-decimal flex-col gap-2 pl-5 text-[14.5px] text-[var(--color-text-secondary)]">
           <li>
             Copy the key:{" "}
-            <code className="break-all rounded-xs bg-[var(--color-bg-raised)] px-2 py-1 font-mono text-[14.5px] text-[var(--color-text-primary)]">
+            <code className="break-all rounded-xs bg-[var(--color-bg-raised)] px-2 py-1 font-mono text-[13.5px] text-[var(--color-text-primary)]">
               {key}
             </code>{" "}
             <Button type="button" size="sm" variant="secondary" onClick={() => void copy()}>
@@ -177,8 +177,8 @@ export function TrackThisComputer({ onCreated }: { onCreated?: () => void }) {
         </ol>
       )}
 
-      {error && <p className="text-[16px] text-[var(--color-critical-strong)]">{error}</p>}
-      <p className="text-[15px] text-[var(--color-text-muted)]">
+      {error && <p className="text-[14.5px] text-[var(--color-critical-strong)]">{error}</p>}
+      <p className="text-[14px] text-[var(--color-text-muted)]">
         The download contains this machine&rsquo;s secret key, so treat it like a password. It reports to {url}.
         Readings appear here within about a minute. If a tracked machine stops reporting for 90 seconds (turned off,
         asleep), it counts as down and an incident opens; pause or delete it on the Services page if that&rsquo;s

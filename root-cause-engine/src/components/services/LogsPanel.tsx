@@ -64,8 +64,8 @@ export function LogsPanel({ service }: { service: Service }) {
               onClick={() => setFilter(f.value)}
               className={
                 filter === f.value
-                  ? "rounded-xs border border-[var(--color-accent)] bg-[var(--color-accent-muted)] px-2 py-0.5 text-[15px] text-[var(--color-accent-strong)]"
-                  : "rounded-xs border border-[var(--color-border-strong)] px-2 py-0.5 text-[15px] text-[var(--color-text-muted)]"
+                  ? "rounded-xs border border-[var(--color-accent)] bg-[var(--color-accent-muted)] px-2 py-0.5 text-[14px] text-[var(--color-accent-strong)]"
+                  : "rounded-xs border border-[var(--color-border-strong)] px-2 py-0.5 text-[14px] text-[var(--color-text-muted)]"
               }
             >
               {f.label}
@@ -74,15 +74,15 @@ export function LogsPanel({ service }: { service: Service }) {
         </div>
       </PanelHeader>
       <PanelBody>
-        {error && <p className="text-[17px] text-[var(--color-critical-strong)]">{error}</p>}
+        {error && <p className="text-[15px] text-[var(--color-critical-strong)]">{error}</p>}
         {lines && lines.length === 0 && !error && (
-          <p className="text-[17px] text-[var(--color-text-muted)]">
+          <p className="text-[15px] text-[var(--color-text-muted)]">
             No log lines yet. Add a <code className="font-mono">logs</code> list to your app&rsquo;s report; see the
             docs.
           </p>
         )}
         {lines && lines.length > 0 && (
-          <ul className="flex max-h-96 flex-col overflow-y-auto font-mono text-[15px]">
+          <ul className="flex max-h-96 flex-col overflow-y-auto font-mono text-[14px]">
             {lines.map((l) => (
               <li key={l.id} className="flex gap-3 border-b border-[var(--color-border)] py-1">
                 <span className="shrink-0 text-[var(--color-text-muted)]">{new Date(l.time).toLocaleTimeString()}</span>

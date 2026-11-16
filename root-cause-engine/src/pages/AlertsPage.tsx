@@ -19,7 +19,7 @@ import {
 import { cn } from "../utils/cn";
 
 const INPUT_CLASS =
-  "w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[18px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none";
+  "w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[15.5px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none";
 
 const KIND_LABEL: Record<ChannelKind, string> = {
   discord: "Discord",
@@ -165,15 +165,15 @@ export function AlertsPage() {
       <Panel className="flex items-center gap-3 px-4 py-2.5">
         <Bell size={24} strokeWidth={1.75} className="shrink-0 text-[var(--color-accent-strong)]" />
         <div>
-          <h1 className="text-[19.5px] font-medium text-[var(--color-text-primary)]">Alerts</h1>
-          <p className="text-[17px] text-[var(--color-text-muted)]">
+          <h1 className="text-[16px] font-medium text-[var(--color-text-primary)]">Alerts</h1>
+          <p className="text-[15px] text-[var(--color-text-muted)]">
             Get a message the moment something breaks, with the likely cause in it, and another when it recovers.
           </p>
         </div>
       </Panel>
 
       {error && (
-        <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[17px] text-[var(--color-critical-strong)]">
+        <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[15px] text-[var(--color-critical-strong)]">
           {error}
         </p>
       )}
@@ -182,13 +182,13 @@ export function AlertsPage() {
       <Panel>
         <PanelHeader>
           <PanelTitle>Where alerts go</PanelTitle>
-          <span className="font-mono text-[15.5px] text-[var(--color-text-muted)]">{channels.length} channels</span>
+          <span className="font-mono text-[14px] text-[var(--color-text-muted)]">{channels.length} channels</span>
         </PanelHeader>
         <PanelBody className="flex flex-col gap-3">
           {loading ? (
-            <p className="font-mono text-[18px] text-[var(--color-text-muted)]">Loading&hellip;</p>
+            <p className="font-mono text-[15.5px] text-[var(--color-text-muted)]">Loading&hellip;</p>
           ) : channels.length === 0 ? (
-            <p className="text-[17.5px] text-[var(--color-text-muted)]">
+            <p className="text-[15px] text-[var(--color-text-muted)]">
               No alert channels yet. Add one below and press <strong>Send test</strong> to check it works.
             </p>
           ) : (
@@ -200,7 +200,7 @@ export function AlertsPage() {
                   <li key={c.id} className="flex flex-col gap-2 py-3">
                     <div className="flex flex-wrap items-center gap-3">
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2 text-[19px] font-medium text-[var(--color-text-primary)]">
+                        <div className="flex flex-wrap items-center gap-2 text-[16px] font-medium text-[var(--color-text-primary)]">
                           {c.name}
                           <span className="rounded-xs border border-[var(--color-border-strong)] px-1.5 py-0.5 label-caps text-[var(--color-text-muted)]">
                             {KIND_LABEL[c.kind]}
@@ -211,7 +211,7 @@ export function AlertsPage() {
                             </span>
                           )}
                         </div>
-                        <div className="text-[15px] text-[var(--color-text-muted)]">
+                        <div className="text-[14px] text-[var(--color-text-muted)]">
                           {c.hint} · added by {c.createdBy}
                         </div>
                       </div>
@@ -257,7 +257,7 @@ export function AlertsPage() {
                     {result && (
                       <p
                         className={cn(
-                          "text-[16.5px]",
+                          "text-[14.5px]",
                           result.ok ? "text-[var(--color-healthy-strong)]" : "text-[var(--color-critical-strong)]",
                         )}
                       >
@@ -265,7 +265,7 @@ export function AlertsPage() {
                       </p>
                     )}
                     {!result && c.lastStatus === "failed" && c.lastDetail && (
-                      <p className="text-[16.5px] text-[var(--color-critical-strong)]">
+                      <p className="text-[14.5px] text-[var(--color-critical-strong)]">
                         Last attempt failed: {c.lastDetail}
                       </p>
                     )}
@@ -316,10 +316,10 @@ export function AlertsPage() {
             </div>
 
             <details className="rounded-sm border border-[var(--color-border)] px-3 py-2" open>
-              <summary className="cursor-pointer text-[17px] text-[var(--color-text-secondary)]">
+              <summary className="cursor-pointer text-[15px] text-[var(--color-text-secondary)]">
                 How to get this ({KIND_LABEL[kind]})
               </summary>
-              <ol className="mt-2 flex list-decimal flex-col gap-1.5 pl-5 text-[16.5px] leading-relaxed text-[var(--color-text-secondary)]">
+              <ol className="mt-2 flex list-decimal flex-col gap-1.5 pl-5 text-[14.5px] leading-relaxed text-[var(--color-text-secondary)]">
                 {STEPS[kind].map((step) => (
                   <li key={step}>{step}</li>
                 ))}
@@ -383,18 +383,18 @@ export function AlertsPage() {
             )}
 
             {emailBlocked && (
-              <p className="rounded-sm border border-[var(--color-warning)]/50 px-3 py-2 text-[16.5px] text-[var(--color-warning-strong)]">
+              <p className="rounded-sm border border-[var(--color-warning)]/50 px-3 py-2 text-[14.5px] text-[var(--color-warning-strong)]">
                 Email isn&rsquo;t set up on this server, so it can&rsquo;t be used yet. The person running the server needs
                 to give it an SMTP mail account first (see the docs). Discord, Slack and Telegram work without it.
               </p>
             )}
 
-            <p className="text-[15px] text-[var(--color-text-muted)]">
+            <p className="text-[14px] text-[var(--color-text-muted)]">
               Links and tokens are encrypted when saved and are never shown again.
             </p>
 
             {formError && (
-              <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[16.5px] text-[var(--color-critical-strong)]">
+              <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[14.5px] text-[var(--color-critical-strong)]">
                 {formError}
               </p>
             )}
@@ -415,17 +415,17 @@ export function AlertsPage() {
         </PanelHeader>
         <PanelBody>
           {history.length === 0 ? (
-            <p className="text-[17.5px] text-[var(--color-text-muted)]">
+            <p className="text-[15px] text-[var(--color-text-muted)]">
               Nothing yet. When a monitored part goes down you will see what was sent here.
             </p>
           ) : (
             <ul className="flex flex-col divide-y divide-[var(--color-border)]">
               {history.map((row, i) => (
                 <li key={`${row.at}-${i}`} className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-baseline sm:gap-4">
-                  <span className="shrink-0 font-mono text-[15.5px] text-[var(--color-text-muted)] sm:w-44">
+                  <span className="shrink-0 font-mono text-[14px] text-[var(--color-text-muted)] sm:w-44">
                     {formatTime(row.at)}
                   </span>
-                  <span className="flex flex-wrap items-center gap-2 text-[17.5px] text-[var(--color-text-primary)]">
+                  <span className="flex flex-wrap items-center gap-2 text-[15px] text-[var(--color-text-primary)]">
                     <span className="font-medium">{EVENT_LABEL[row.event]}</span>
                     <span
                       className={cn(
@@ -440,14 +440,14 @@ export function AlertsPage() {
                       <button
                         type="button"
                         onClick={() => navigate(`/incidents/${row.incidentId}`)}
-                        className="font-mono text-[15.5px] text-[var(--color-accent-strong)] hover:underline"
+                        className="font-mono text-[14px] text-[var(--color-accent-strong)] hover:underline"
                       >
                         {row.incidentId}
                       </button>
                     )}
                   </span>
                   {row.status === "FAILED" && row.detail && (
-                    <span className="text-[15.5px] text-[var(--color-critical-strong)] sm:ml-auto">{row.detail}</span>
+                    <span className="text-[14px] text-[var(--color-critical-strong)] sm:ml-auto">{row.detail}</span>
                   )}
                 </li>
               ))}
@@ -461,7 +461,7 @@ export function AlertsPage() {
           <PanelTitle>How alerts work</PanelTitle>
         </PanelHeader>
         <PanelBody>
-          <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[17px] leading-relaxed text-[var(--color-text-secondary)]">
+          <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
             <li>When a part goes down, an incident opens by itself. About 20 seconds later one message is sent.</li>
             <li>
               The message names the likely cause, the other parts affected, and a first thing to try, marked as a

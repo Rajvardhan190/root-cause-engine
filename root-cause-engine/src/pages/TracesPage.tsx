@@ -36,10 +36,10 @@ export function TracesPage() {
         rail="critical"
         className="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-center"
       >
-        <p className="text-[19.5px] font-medium text-[var(--color-text-primary)]">
+        <p className="text-[16px] font-medium text-[var(--color-text-primary)]">
           Failed to load traces
         </p>
-        <p className="text-[19px] text-[var(--color-text-secondary)]">{error}</p>
+        <p className="text-[16px] text-[var(--color-text-secondary)]">{error}</p>
       </Panel>
     );
   }
@@ -47,7 +47,7 @@ export function TracesPage() {
   if (loading && traces.length === 0) {
     return (
       <Panel className="flex min-h-[50vh] items-center justify-center">
-        <p className="font-mono text-[19px] text-[var(--color-text-muted)]">
+        <p className="font-mono text-[16px] text-[var(--color-text-muted)]">
           Loading traces&hellip;
         </p>
       </Panel>
@@ -66,7 +66,7 @@ export function TracesPage() {
         <div>
           <PanelTitle>Trace Analysis</PanelTitle>
           {selected && (
-            <p className="mt-1 data-mono text-[17px] text-[var(--color-text-muted)]">
+            <p className="mt-1 data-mono text-[15px] text-[var(--color-text-muted)]">
               trace_id: {selected.id} · {selected.timestamp} UTC
             </p>
           )}
@@ -94,7 +94,7 @@ export function TracesPage() {
 
       {traces.length === 0 && (
         <Panel className="p-5">
-          <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
+          <p className="text-[16px] leading-relaxed text-[var(--color-text-secondary)]">
             No traces yet. Your app can send the path of a request in its report (a <code className="font-mono">traces</code>{" "}
             list with the steps and how long each took). See the docs for an example.
           </p>
@@ -103,7 +103,7 @@ export function TracesPage() {
 
       {serviceFilter && (
         <Panel className="px-4 py-2.5">
-          <p className="text-[19px] text-[var(--color-text-secondary)]">
+          <p className="text-[16px] text-[var(--color-text-secondary)]">
             Showing traces that pass through{" "}
             <span className="data-mono text-[var(--color-text-primary)]">
               {serviceById.get(serviceFilter)?.name ?? serviceFilter}

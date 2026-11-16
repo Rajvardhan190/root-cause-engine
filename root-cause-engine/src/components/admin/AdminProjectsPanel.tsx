@@ -75,7 +75,7 @@ export function AdminProjectsPanel() {
     <Panel className="flex flex-col">
       <PanelHeader className="flex-wrap gap-2">
         <PanelTitle>Projects</PanelTitle>
-        <span className="font-mono text-[15px] text-[var(--color-text-muted)]">
+        <span className="font-mono text-[14px] text-[var(--color-text-muted)]">
           {projects.length} projects{down > 0 ? ` · ${down} down` : ""}
         </span>
       </PanelHeader>
@@ -104,14 +104,14 @@ export function AdminProjectsPanel() {
       )}
 
       {loading ? (
-        <p className="px-4 py-6 font-mono text-[17px] text-[var(--color-text-muted)]">Loading&hellip;</p>
+        <p className="px-4 py-6 font-mono text-[15px] text-[var(--color-text-muted)]">Loading&hellip;</p>
       ) : projects.length === 0 ? (
-        <p className="px-4 py-6 text-[16.5px] text-[var(--color-text-muted)]">
+        <p className="px-4 py-6 text-[14.5px] text-[var(--color-text-muted)]">
           No projects yet. They appear here when someone connects &ldquo;I have a website&rdquo; or &ldquo;I have an
           app&rdquo; on the Services page.
         </p>
       ) : shown.length === 0 ? (
-        <p className="px-4 py-6 text-[16.5px] text-[var(--color-text-muted)]">No projects match these filters.</p>
+        <p className="px-4 py-6 text-[14.5px] text-[var(--color-text-muted)]">No projects match these filters.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className={`${TABLE} min-w-[760px]`}>
@@ -130,14 +130,14 @@ export function AdminProjectsPanel() {
                 return (
                   <tr key={key} className="transition-colors hover:bg-[var(--color-bg-raised)]/40">
                     <td className={`${TD} font-medium text-[var(--color-text-primary)]`}>{p.name}</td>
-                    <td className={`${TD} font-mono text-[14.5px]`}>{p.owner ?? "—"}</td>
+                    <td className={`${TD} font-mono text-[13.5px]`}>{p.owner ?? "—"}</td>
                     <td className={TD}>
                       <StatusBadge status={p.status} label={STATUS_LABEL[p.status] ?? p.status} />
                     </td>
                     <td className={TD}>
                       <ul className="flex flex-wrap gap-x-3 gap-y-1">
                         {p.parts.map((part) => (
-                          <li key={part.id} className="flex items-center gap-1.5 text-[15px]">
+                          <li key={part.id} className="flex items-center gap-1.5 text-[14px]">
                             <StatusDot status={part.connected ? part.status : "unknown"} />
                             {part.role ? (SERVICE_ROLE_LABEL[part.role as ServiceRole] ?? part.role) : part.name}
                           </li>

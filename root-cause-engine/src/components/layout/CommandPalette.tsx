@@ -141,16 +141,16 @@ export function CommandPalette({ open, onClose, services, incidents }: CommandPa
             onKeyDown={handleKeyDown}
             placeholder="Jump to a service or incident..."
             aria-label="Search services and incidents"
-            className="w-full bg-transparent text-[19.5px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
+            className="w-full bg-transparent text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
           />
-          <kbd className="shrink-0 rounded-sm border border-[var(--color-border-strong)] px-1.5 py-0.5 text-[15px] text-[var(--color-text-muted)]">
+          <kbd className="shrink-0 rounded-sm border border-[var(--color-border-strong)] px-1.5 py-0.5 text-[14px] text-[var(--color-text-muted)]">
             Esc
           </kbd>
         </div>
 
         <div className="flex-1 overflow-y-auto py-1">
           {results.length === 0 ? (
-            <p className="px-4 py-6 text-center text-[19px] text-[var(--color-text-muted)]">
+            <p className="px-4 py-6 text-center text-[16px] text-[var(--color-text-muted)]">
               No services or incidents match &ldquo;{query}&rdquo;
             </p>
           ) : (
@@ -171,10 +171,10 @@ export function CommandPalette({ open, onClose, services, incidents }: CommandPa
               >
                 <StatusDot status={result.status} />
                 <result.icon size={21} strokeWidth={1.75} className="shrink-0 text-[var(--color-text-muted)]" />
-                <span className="min-w-0 flex-1 truncate text-[19.5px] text-[var(--color-text-primary)]">
+                <span className="min-w-0 flex-1 truncate text-[16px] text-[var(--color-text-primary)]">
                   {result.label}
                 </span>
-                <span className="shrink-0 font-mono text-[16.5px] text-[var(--color-text-muted)]">
+                <span className="shrink-0 font-mono text-[14.5px] text-[var(--color-text-muted)]">
                   {result.sublabel}
                 </span>
               </button>

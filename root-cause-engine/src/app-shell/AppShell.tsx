@@ -130,7 +130,6 @@ function TopBar() {
   const groups = useGroups();
   const active = useActiveGroup(groups);
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const { plan } = usePlan();
   const locked = plan !== null && !plan.fullAccess;
 
@@ -190,10 +189,9 @@ function TopBar() {
           {groups.map((group) => {
             const isActive = active?.label === group.label;
             return (
-              <button
+              <Link
                 key={group.label}
-                type="button"
-                onClick={() => navigate(group.items[0].path)}
+                to={group.items[0].path}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
                   "flex items-center border-b-2 px-4 text-[15px]",
@@ -203,7 +201,7 @@ function TopBar() {
                 )}
               >
                 {group.label}
-              </button>
+              </Link>
             );
           })}
         </nav>

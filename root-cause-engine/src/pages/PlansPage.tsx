@@ -62,8 +62,8 @@ export function PlansPage() {
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-[21px] font-medium text-[var(--color-text-primary)]">{p.name}</h2>
-                  <p className="text-[16px] text-[var(--color-text-secondary)]">{p.tagline}</p>
+                  <h2 className="text-[17px] font-medium text-[var(--color-text-primary)]">{p.name}</h2>
+                  <p className="text-[14.5px] text-[var(--color-text-secondary)]">{p.tagline}</p>
                 </div>
                 {isCurrent && (
                   <span className="rounded-xs border border-[var(--color-healthy)] px-1.5 py-0.5 label-caps text-[12.5px] text-[var(--color-healthy-strong)]">
@@ -73,12 +73,12 @@ export function PlansPage() {
               </div>
               <div className="flex items-baseline gap-1">
                 <span className="text-[38px] font-semibold text-[var(--color-text-primary)]">{p.price}</span>
-                {p.period && <span className="text-[17px] text-[var(--color-text-muted)]">{p.period}</span>}
+                {p.period && <span className="text-[15px] text-[var(--color-text-muted)]">{p.period}</span>}
               </div>
               <PlanAction plan={p} isCurrent={isCurrent} onPro={onPro} />
               <ul className="flex flex-col gap-2 border-t border-[var(--color-border)] pt-3">
                 {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-[16px] text-[var(--color-text-secondary)]">
+                  <li key={f} className="flex items-start gap-2 text-[14.5px] text-[var(--color-text-secondary)]">
                     <Check size={17} className="mt-0.5 shrink-0 text-[var(--color-healthy-strong)]" />
                     {f}
                   </li>
@@ -97,12 +97,12 @@ export function PlansPage() {
         </PanelHeader>
         <PanelBody>
           {history === null ? (
-            <p className="font-mono text-[16px] text-[var(--color-text-muted)]">Loading&hellip;</p>
+            <p className="font-mono text-[14.5px] text-[var(--color-text-muted)]">Loading&hellip;</p>
           ) : history.length === 0 ? (
-            <p className="text-[16px] text-[var(--color-text-muted)]">No payments yet.</p>
+            <p className="text-[14.5px] text-[var(--color-text-muted)]">No payments yet.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[520px] border-collapse text-left text-[16px]">
+              <table className="w-full min-w-[520px] border-collapse text-left text-[14.5px]">
                 <thead>
                   <tr className="label-caps text-[13px] text-[var(--color-text-muted)]">
                     <th className="border-b border-[var(--color-border-strong)] px-3 py-2 font-medium">Date</th>
@@ -121,7 +121,7 @@ export function PlansPage() {
                       <td className="border-b border-[var(--color-border)] px-3 py-2.5 text-right font-mono text-[var(--color-text-primary)]">
                         {h.currency === "INR" ? rupees(h.amountPaise) : `${(h.amountPaise / 100).toFixed(2)} ${h.currency}`}
                       </td>
-                      <td className="border-b border-[var(--color-border)] px-3 py-2.5 font-mono text-[14.5px]">
+                      <td className="border-b border-[var(--color-border)] px-3 py-2.5 font-mono text-[13.5px]">
                         {h.paymentId ?? "—"}
                       </td>
                     </tr>
@@ -139,7 +139,7 @@ export function PlansPage() {
 /** The button under each plan, depending on what the account is on now. */
 function PlanAction({ plan: p, isCurrent, onPro }: { plan: Plan; isCurrent: boolean; onPro: boolean }) {
   const { plan } = usePlan();
-  const muted = "flex h-9 items-center justify-center rounded-sm border border-[var(--color-border-strong)] text-[16px] text-[var(--color-text-muted)]";
+  const muted = "flex h-9 items-center justify-center rounded-sm border border-[var(--color-border-strong)] text-[14.5px] text-[var(--color-text-muted)]";
 
   if (p.id === "free") {
     return <div className={muted}>{isCurrent ? "Your current plan" : onPro ? "Included in Pro" : "Free forever after the trial"}</div>;
@@ -187,12 +187,12 @@ function CurrentPlan() {
     <Panel>
       <PanelHeader>
         <PanelTitle>Your plan</PanelTitle>
-        <span className="font-mono text-[15px] text-[var(--color-accent-strong)]">{plan.planName}</span>
+        <span className="font-mono text-[14px] text-[var(--color-accent-strong)]">{plan.planName}</span>
       </PanelHeader>
       <PanelBody className="flex flex-col gap-3">
-        <p className="text-[17px] text-[var(--color-text-secondary)]">{status}</p>
+        <p className="text-[15px] text-[var(--color-text-secondary)]">{status}</p>
         <div className="flex max-w-md flex-col gap-1">
-          <div className="flex justify-between text-[16px]">
+          <div className="flex justify-between text-[14.5px]">
             <span className="text-[var(--color-text-muted)]">Services</span>
             <span className="font-mono text-[var(--color-text-primary)]">
               {plan.usedServices}
@@ -207,7 +207,7 @@ function CurrentPlan() {
               />
             </div>
           )}
-          <div className="flex justify-between text-[16px]">
+          <div className="flex justify-between text-[14.5px]">
             <span className="text-[var(--color-text-muted)]">Incident history</span>
             <span className="font-mono text-[var(--color-text-primary)]">
               {plan.incidentHistoryDays === null ? "all" : `${plan.incidentHistoryDays} days`}

@@ -36,10 +36,10 @@ function StatCell({ label, value, tone = "neutral", isFocused = false }: StatCel
       animate={isFocused ? { filter: ["brightness(1)", "brightness(1.7)", "brightness(1)"] } : { filter: "brightness(1)" }}
       transition={{ duration: 0.7, ease: "easeOut" }}
     >
-      <span className="font-medium text-[16px] text-[var(--color-text-muted)]">
+      <span className="font-medium text-[14.5px] text-[var(--color-text-muted)]">
         {label}
       </span>
-      <span className={`font-mono font-tabular text-[30px] font-semibold leading-none ${TONE_TEXT[tone]}`}>
+      <span className={`font-mono font-tabular text-[26px] font-semibold leading-none ${TONE_TEXT[tone]}`}>
         <AnimatedNumber value={value} />
       </span>
     </motion.div>
@@ -87,7 +87,7 @@ export function ServicesSummaryHeader({ summary, loading, onRefresh, focusedServ
             label={summary.overall === "unknown" ? "Nothing connected" : SERVICE_STATUS_LABEL[summary.overall]}
           />
           {focusedService && (
-            <span className="hidden items-center gap-1.5 rounded-full border border-[var(--color-border-strong)] px-2 py-0.5 font-mono text-[16px] text-[var(--color-text-muted)] sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-[var(--color-border-strong)] px-2 py-0.5 font-mono text-[14.5px] text-[var(--color-text-muted)] sm:inline-flex">
               <StatusDot status={focusedService.monitored ? focusedService.status : "unknown"} pulse={focusedService.status === "critical"} />
               Focused on <span className="text-[var(--color-text-secondary)]">{focusedService.name}</span>
             </span>
@@ -95,7 +95,7 @@ export function ServicesSummaryHeader({ summary, loading, onRefresh, focusedServ
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[16.5px] text-[var(--color-text-muted)]">
+          <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
             Last updated{" "}
             <span className="text-[var(--color-text-secondary)]">{formatClock(lastUpdated)}</span>
           </span>

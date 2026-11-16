@@ -36,7 +36,7 @@ function Capture({ step, label, children }: { step: string; label: string; child
 export function InvestigationCaptures() {
   const chain = [...failureOrder].reverse();
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex min-w-0 flex-col gap-8">
       <Capture step="01" label="Incident">
         <div className="flex flex-wrap items-center gap-3">
           <StatusBadge status={incident.severity} />

@@ -42,7 +42,7 @@ export function DemoButton({
         <PlayCircle size={18} strokeWidth={1.75} />
         {busy ? "Opening the demo…" : label}
       </Button>
-      {error && <span className="text-[15px] text-[var(--color-critical-strong)]">{error}</span>}
+      {error && <span className="text-[14px] text-[var(--color-critical-strong)]">{error}</span>}
     </span>
   );
 }

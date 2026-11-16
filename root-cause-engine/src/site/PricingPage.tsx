@@ -8,8 +8,7 @@ import { QuestionRows } from "./QuestionRows";
 export function PricingPage() {
   return (
     <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-[var(--section-gap-s)] px-5 py-16 sm:px-8">
-      <section className="flex flex-col gap-10">
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
+      <section className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
           <h1 className="max-w-none text-[44px] font-medium leading-[1.1] text-[var(--color-text-primary)] sm:text-[60px]">
             Pricing
           </h1>
@@ -20,7 +19,8 @@ export function PricingPage() {
               free forever.
             </p>
           </div>
-        </div>
+      </section>
+      <section className="-mt-[calc(var(--section-gap-s)-40px)] flex flex-col gap-5">
         <PricingTable />
         <p className="text-[15px] text-[var(--color-text-muted)]">
           # Prices in Indian rupees. Pay securely with Razorpay from your dashboard; card details never reach our

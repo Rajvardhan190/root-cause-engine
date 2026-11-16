@@ -36,12 +36,12 @@ export function SimpleServiceList({ services, selectedId, onSelect }: SimpleServ
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search services..."
-          className="w-full bg-transparent text-[19px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
+          className="w-full bg-transparent text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
         />
       </label>
 
       {filtered.length === 0 ? (
-        <p className="px-2 py-6 text-center text-[19px] text-[var(--color-text-muted)]">
+        <p className="px-2 py-6 text-center text-[16px] text-[var(--color-text-muted)]">
           No services match &ldquo;{query}&rdquo;
         </p>
       ) : (
@@ -61,7 +61,7 @@ export function SimpleServiceList({ services, selectedId, onSelect }: SimpleServ
                   style={{ ["--rail-color" as string]: `var(--color-${service.status})` }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="flex items-center gap-2 text-[19.5px] font-medium text-[var(--color-text-primary)]">
+                    <span className="flex items-center gap-2 text-[16px] font-medium text-[var(--color-text-primary)]">
                       {service.name}
                       {service.paused && (
                         <span className="rounded-xs border border-[var(--color-warning)] px-1.5 py-0.5 label-caps text-[var(--color-warning-strong)]">
@@ -75,7 +75,7 @@ export function SimpleServiceList({ services, selectedId, onSelect }: SimpleServ
                       pulse={service.monitored && service.status === "critical"}
                     />
                   </div>
-                  <span className="text-[17px] text-[var(--color-text-secondary)]">{service.description}</span>
+                  <span className="text-[15px] text-[var(--color-text-secondary)]">{service.description}</span>
                 </button>
               </li>
             );

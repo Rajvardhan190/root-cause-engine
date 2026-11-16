@@ -92,13 +92,13 @@ export function AdminPaymentsPanel() {
         )}
 
         {loading ? (
-          <p className="px-4 py-6 font-mono text-[17px] text-[var(--color-text-muted)]">Loading&hellip;</p>
+          <p className="px-4 py-6 font-mono text-[15px] text-[var(--color-text-muted)]">Loading&hellip;</p>
         ) : payments.length === 0 ? (
-          <p className="px-4 py-6 text-[16.5px] text-[var(--color-text-muted)]">
+          <p className="px-4 py-6 text-[14.5px] text-[var(--color-text-muted)]">
             No payments yet. They appear here once someone upgrades to Pro from Settings.
           </p>
         ) : shown.length === 0 ? (
-          <p className="px-4 py-6 text-[16.5px] text-[var(--color-text-muted)]">No payments match these filters.</p>
+          <p className="px-4 py-6 text-[14.5px] text-[var(--color-text-muted)]">No payments match these filters.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className={TABLE}>
@@ -117,7 +117,7 @@ export function AdminPaymentsPanel() {
                     <td className={TD} title={new Date(p.createdAt).toLocaleString()}>
                       {new Date(p.paidAt ?? p.createdAt).toLocaleDateString()}
                     </td>
-                    <td className={`${TD} font-mono text-[14.5px]`}>{p.email}</td>
+                    <td className={`${TD} font-mono text-[13.5px]`}>{p.email}</td>
                     <td className={TD}>
                       <Pill tone="accent">{p.plan}</Pill>
                     </td>

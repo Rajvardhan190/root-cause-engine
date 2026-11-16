@@ -114,7 +114,7 @@ export function ServiceCardGrid({ services, selectedId, onSelect }: ServiceCardG
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter services or category..."
-            className="w-full bg-transparent text-[19px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
+            className="w-full bg-transparent text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
           />
         </label>
 
@@ -126,7 +126,7 @@ export function ServiceCardGrid({ services, selectedId, onSelect }: ServiceCardG
               onClick={() => setStatusFilter(f.key)}
               aria-pressed={statusFilter === f.key}
               className={cn(
-                "rounded-xs border px-2 py-1 font-medium text-[16px] transition-colors",
+                "rounded-xs border px-2 py-1 font-medium text-[14.5px] transition-colors",
                 statusFilter === f.key
                   ? "border-[var(--color-accent)] bg-[var(--color-accent-muted)] text-[var(--color-accent-strong)]"
                   : "border-[var(--color-border-strong)] text-[var(--color-text-muted)] hover:border-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]",
@@ -139,7 +139,7 @@ export function ServiceCardGrid({ services, selectedId, onSelect }: ServiceCardG
       </div>
 
       {filtered.length === 0 ? (
-        <p className="px-2 py-6 text-center text-[19px] text-[var(--color-text-muted)]">
+        <p className="px-2 py-6 text-center text-[16px] text-[var(--color-text-muted)]">
           No services match &ldquo;{query}&rdquo;
         </p>
       ) : (
@@ -187,7 +187,7 @@ export function ServiceCardGrid({ services, selectedId, onSelect }: ServiceCardG
                   )}
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="truncate text-[21px] font-semibold text-[var(--color-text-primary)]">
+                      <div className="truncate text-[17px] font-semibold text-[var(--color-text-primary)]">
                         {service.name}
                       </div>
                       <div className="mt-0.5 flex flex-wrap items-center gap-1">
@@ -209,7 +209,7 @@ export function ServiceCardGrid({ services, selectedId, onSelect }: ServiceCardG
                   </div>
 
                   {notConnected ? (
-                    <p className="text-[16.5px] text-[var(--color-text-muted)]">
+                    <p className="text-[14.5px] text-[var(--color-text-muted)]">
                       Nothing connected yet. Open it to connect a website, server or app.
                     </p>
                   ) : (
@@ -234,7 +234,7 @@ export function ServiceCardGrid({ services, selectedId, onSelect }: ServiceCardG
                       <div className="flex items-end justify-between gap-2 border-t border-[var(--color-border)] pt-2.5">
                         <div>
                           <div className="label-caps text-[var(--color-text-muted)]">Throughput</div>
-                          <div className="data-mono text-[22.5px] text-[var(--color-text-primary)]">
+                          <div className="data-mono text-[18px] text-[var(--color-text-primary)]">
                             {throughputLabel(service)}
                           </div>
                         </div>
@@ -271,7 +271,7 @@ function MetricBar({
         <span className="label-caps text-[var(--color-text-muted)]">
           {help ? <InfoTooltip text={help}>{label}</InfoTooltip> : label}
         </span>
-        <span className="data-mono text-[16.5px] text-[var(--color-text-secondary)]">{value}</span>
+        <span className="data-mono text-[14.5px] text-[var(--color-text-secondary)]">{value}</span>
       </div>
       <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--color-bg-raised)]">
         <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />

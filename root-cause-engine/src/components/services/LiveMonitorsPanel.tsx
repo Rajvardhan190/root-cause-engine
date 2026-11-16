@@ -40,7 +40,7 @@ export function LiveMonitorsPanel({ services, onChanged, onCreated }: LiveMonito
     <Panel className="flex flex-col">
       <PanelHeader>
         <PanelTitle>Live monitors</PanelTitle>
-        <span className="font-mono text-[16px] text-[var(--color-text-muted)]">
+        <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
           real data, updates live
         </span>
       </PanelHeader>
@@ -48,7 +48,7 @@ export function LiveMonitorsPanel({ services, onChanged, onCreated }: LiveMonito
         <AddMonitorWizard onChanged={onChanged} onCreated={onCreated} />
 
         {monitors.length === 0 ? (
-          <p className="text-[17px] text-[var(--color-text-muted)]">
+          <p className="text-[15px] text-[var(--color-text-muted)]">
             Nothing added yet. Use the steps above to connect a website, a database or server, or your own
             app. It then shows real response times and whether it&rsquo;s up.
           </p>
@@ -62,7 +62,7 @@ export function LiveMonitorsPanel({ services, onChanged, onCreated }: LiveMonito
                   pulse={m.status === "critical"}
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 truncate text-[19px] font-medium text-[var(--color-text-primary)]">
+                  <div className="flex items-center gap-2 truncate text-[16px] font-medium text-[var(--color-text-primary)]">
                     {m.name}
                     {m.paused && (
                       <span className="rounded-xs border border-[var(--color-warning)] px-1.5 py-0.5 label-caps text-[var(--color-warning-strong)]">
@@ -70,11 +70,11 @@ export function LiveMonitorsPanel({ services, onChanged, onCreated }: LiveMonito
                       </span>
                     )}
                   </div>
-                  <div className="truncate text-[15px] text-[var(--color-text-muted)]">
+                  <div className="truncate text-[14px] text-[var(--color-text-muted)]">
                     {m.healthCheckUrl ?? "Reports via API key"}
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-4 data-mono text-[16.5px] text-[var(--color-text-secondary)]">
+                <div className="flex shrink-0 items-center gap-4 data-mono text-[14.5px] text-[var(--color-text-secondary)]">
                   <span title="Response time">{formatLatency(m.latencyMs)}</span>
                   <span title="Uptime observed">{formatUptime(m.uptimePct30d)}</span>
                 </div>

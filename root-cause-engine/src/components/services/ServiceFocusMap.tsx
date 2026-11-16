@@ -65,11 +65,11 @@ function DependencyChip({
       )}
     >
       <StatusDot status={other?.status ?? "unknown"} pulse={atRisk} />
-      <span className="min-w-0 flex-1 truncate text-[18px] text-[var(--color-text-secondary)]">
+      <span className="min-w-0 flex-1 truncate text-[15.5px] text-[var(--color-text-secondary)]">
         {other?.name ?? otherId}
       </span>
       {edge.critical && (
-        <span className="shrink-0 font-medium text-[13.5px] text-[var(--color-text-muted)]">
+        <span className="shrink-0 font-medium text-[13px] text-[var(--color-text-muted)]">
           critical
         </span>
       )}
@@ -126,11 +126,11 @@ export function ServiceFocusMap({ service, serviceById, onSelectService }: Servi
         <div className="flex items-center gap-2">
           <PanelTitle>Focus map</PanelTitle>
           <InfoTooltip text="Shows which services call this one, and which ones it depends on, so you can see how a problem might spread." />
-          <span className="font-mono text-[16px] text-[var(--color-text-muted)]">
+          <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
             live traffic through {service.name}
           </span>
         </div>
-        <span className="font-mono text-[16.5px] text-[var(--color-text-muted)]">
+        <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
           {downstream.length} in &middot; {upstream.length} out
         </span>
       </PanelHeader>
@@ -149,9 +149,9 @@ export function ServiceFocusMap({ service, serviceById, onSelectService }: Servi
             </InfoTooltip>
           </div>
           {loading ? (
-            <p className="font-mono text-[16.5px] text-[var(--color-text-muted)]">Loading&hellip;</p>
+            <p className="font-mono text-[14.5px] text-[var(--color-text-muted)]">Loading&hellip;</p>
           ) : downstream.length === 0 ? (
-            <p className="text-[17px] text-[var(--color-text-muted)]">No known callers.</p>
+            <p className="text-[15px] text-[var(--color-text-muted)]">No known callers.</p>
           ) : (
             downstream.map((edge) => (
               <DependencyChip
@@ -184,10 +184,10 @@ export function ServiceFocusMap({ service, serviceById, onSelectService }: Servi
             style={{ border: `2px solid ${color}`, filter: `drop-shadow(0 0 10px ${color})` }}
           />
           <span className="relative label-caps text-[var(--color-text-muted)]">Center</span>
-          <span className="relative truncate text-[20px] font-semibold text-[var(--color-text-primary)]">
+          <span className="relative truncate text-[16.5px] font-semibold text-[var(--color-text-primary)]">
             {service.name}
           </span>
-          <div className="relative flex flex-col gap-0.5 font-mono text-[16px] text-[var(--color-text-secondary)]">
+          <div className="relative flex flex-col gap-0.5 font-mono text-[14.5px] text-[var(--color-text-secondary)]">
             <span>{formatLatency(service.latencyMs)}</span>
             <span>{formatErrorRate(service.errorRatePct)}</span>
             <span>{formatThroughput(service.requestsPerSec)}</span>
@@ -204,9 +204,9 @@ export function ServiceFocusMap({ service, serviceById, onSelectService }: Servi
             </InfoTooltip>
           </div>
           {loading ? (
-            <p className="font-mono text-[16.5px] text-[var(--color-text-muted)]">Loading&hellip;</p>
+            <p className="font-mono text-[14.5px] text-[var(--color-text-muted)]">Loading&hellip;</p>
           ) : upstream.length === 0 ? (
-            <p className="text-[17px] text-[var(--color-text-muted)]">No outgoing dependencies.</p>
+            <p className="text-[15px] text-[var(--color-text-muted)]">No outgoing dependencies.</p>
           ) : (
             upstream.map((edge) => (
               <DependencyChip

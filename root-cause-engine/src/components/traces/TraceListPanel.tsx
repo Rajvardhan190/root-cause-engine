@@ -37,16 +37,16 @@ export function TraceListPanel({ traces, selectedId, onSelect }: TraceListPanelP
             <span className="flex min-w-0 flex-col gap-1">
               <span className="flex min-w-0 items-center gap-2">
                 <StatusBadge status={trace.status} />
-                <span className="truncate text-[18px] font-medium text-[var(--color-text-primary)]">{trace.operation}</span>
+                <span className="truncate text-[15.5px] font-medium text-[var(--color-text-primary)]">{trace.operation}</span>
               </span>
-              <span className="truncate data-mono text-[15.5px] text-[var(--color-text-muted)]">{trace.rootService}</span>
-              <span className="truncate data-mono text-[15.5px] text-[var(--color-secondary)]">{trace.id}</span>
+              <span className="truncate data-mono text-[14px] text-[var(--color-text-muted)]">{trace.rootService}</span>
+              <span className="truncate data-mono text-[14px] text-[var(--color-secondary)]">{trace.id}</span>
             </span>
             <span className="flex flex-col items-end gap-1">
-              <span className="whitespace-nowrap data-mono text-[17px] text-[var(--color-text-secondary)]">
+              <span className="whitespace-nowrap data-mono text-[15px] text-[var(--color-text-secondary)]">
                 {formatDuration(trace.totalDurationMs)}
               </span>
-              <span className="whitespace-nowrap data-mono text-[15.5px] text-[var(--color-text-muted)]">
+              <span className="whitespace-nowrap data-mono text-[14px] text-[var(--color-text-muted)]">
                 {trace.timestamp}
               </span>
             </span>

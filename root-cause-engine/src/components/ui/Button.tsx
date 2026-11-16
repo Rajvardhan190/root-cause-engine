@@ -32,8 +32,8 @@ const VARIANT_STYLES: Record<Variant, string> = {
 };
 
 const SIZE_STYLES: Record<Size, string> = {
-  sm: "h-7 px-2.5 text-[19px]",
-  md: "h-8 px-3 text-[19.5px]",
+  sm: "h-7 px-2.5 text-[16px]",
+  md: "h-8 px-3 text-[16px]",
 };
 
 /** The shared button. Still under the pointer: only its colour answers. */

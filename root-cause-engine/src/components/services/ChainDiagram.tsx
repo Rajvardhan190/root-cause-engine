@@ -128,18 +128,18 @@ export function ChainDiagram({ parts, links, selectedId, onSelect, causeIds = []
                 </span>
               )}
               <span className="label-caps text-[var(--color-text-muted)]">{SERVICE_ROLE_LABEL[p.role!]}</span>
-              <span className="flex items-center gap-1.5 text-[16.5px] font-medium text-[var(--color-text-primary)]">
+              <span className="flex items-center gap-1.5 text-[14.5px] font-medium text-[var(--color-text-primary)]">
                 <StatusDot status={p.monitored ? p.status : "unknown"} pulse={p.monitored && p.status === "critical"} />
                 {serviceStatusLabel(p)}
               </span>
               {p.monitored && p.healthCheckUrl && (
-                <span className="data-mono text-[13.5px] text-[var(--color-text-muted)]">{formatLatency(p.latencyMs)}</span>
+                <span className="data-mono text-[13px] text-[var(--color-text-muted)]">{formatLatency(p.latencyMs)}</span>
               )}
             </button>
           );
         })}
       </div>
-      <p className="mt-1 text-center text-[13.5px] text-[var(--color-text-muted)]">
+      <p className="mt-1 text-center text-[13px] text-[var(--color-text-muted)]">
         Lines run from a part to the thing it depends on (marked with a dot). A red line means that dependency is down.
       </p>
     </div>

@@ -35,8 +35,8 @@ export function UpgradeMessage() {
       role="status"
       className={
         upgradeMessage.kind === "success"
-          ? "text-[16px] text-[var(--color-healthy-strong)]"
-          : "text-[16px] text-[var(--color-critical-strong)]"
+          ? "text-[14.5px] text-[var(--color-healthy-strong)]"
+          : "text-[14.5px] text-[var(--color-critical-strong)]"
       }
     >
       {upgradeMessage.text}

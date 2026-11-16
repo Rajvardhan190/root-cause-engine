@@ -27,7 +27,7 @@ export function StatusBadge({ status, label, className, pulse = false }: StatusB
       className={cn(
         // A chip carries state only: the label face, sentence case, inside a
         // 1px rule at 4px radius on the soft tint of its meaning.
-        "inline-flex items-center gap-1.5 rounded-sm border border-[var(--color-border)] px-2 py-0.5 text-[16.5px] font-medium",
+        "inline-flex items-center gap-1.5 rounded-sm border border-[var(--color-border)] px-2 py-0.5 text-[14.5px] font-medium",
         BADGE_STYLES[status],
         className,
       )}

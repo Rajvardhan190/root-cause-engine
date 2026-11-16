@@ -99,7 +99,7 @@ export function AdminUsersPanel() {
     <Panel className="flex flex-col">
       <PanelHeader className="flex-wrap gap-2">
         <PanelTitle>Users</PanelTitle>
-        <span className="font-mono text-[15px] text-[var(--color-text-muted)]">
+        <span className="font-mono text-[14px] text-[var(--color-text-muted)]">
           {shown.length === rows.length ? `${rows.length} accounts` : `${shown.length} of ${rows.length} accounts`}
         </span>
       </PanelHeader>
@@ -136,13 +136,13 @@ export function AdminUsersPanel() {
           {notice && <Notice kind="info">{notice}</Notice>}
           {reset && (
             <div className="flex flex-col gap-2 rounded-sm border border-[var(--color-accent)] p-3">
-              <p className="text-[16px] text-[var(--color-text-secondary)]">
+              <p className="text-[14.5px] text-[var(--color-text-secondary)]">
                 Reset code for <strong className="text-[var(--color-text-primary)]">{reset.email}</strong>. Give it to
                 them; it works once and expires in {reset.validMinutes} minutes. They enter it on the &ldquo;Reset your
                 password&rdquo; page.
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                <code className="rounded-xs bg-[var(--color-bg-raised)] px-2 py-1.5 font-mono text-[17px] text-[var(--color-text-primary)]">
+                <code className="rounded-xs bg-[var(--color-bg-raised)] px-2 py-1.5 font-mono text-[15px] text-[var(--color-text-primary)]">
                   {reset.code}
                 </code>
                 <Button size="sm" variant="secondary" onClick={() => void copyCode(reset.code)}>
@@ -159,9 +159,9 @@ export function AdminUsersPanel() {
       )}
 
       {loading ? (
-        <p className="px-4 py-6 font-mono text-[17px] text-[var(--color-text-muted)]">Loading&hellip;</p>
+        <p className="px-4 py-6 font-mono text-[15px] text-[var(--color-text-muted)]">Loading&hellip;</p>
       ) : shown.length === 0 ? (
-        <p className="px-4 py-6 text-[16.5px] text-[var(--color-text-muted)]">No accounts match these filters.</p>
+        <p className="px-4 py-6 text-[14.5px] text-[var(--color-text-muted)]">No accounts match these filters.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className={`${TABLE} min-w-[920px]`}>
@@ -189,8 +189,8 @@ export function AdminUsersPanel() {
                         {u.you && <Pill>You</Pill>}
                         {u.mainAdmin && <Pill>Main admin</Pill>}
                       </div>
-                      <div className="font-mono text-[14.5px] text-[var(--color-text-muted)]">{u.email}</div>
-                      {u.company && <div className="text-[14.5px] text-[var(--color-text-muted)]">{u.company}</div>}
+                      <div className="font-mono text-[13.5px] text-[var(--color-text-muted)]">{u.email}</div>
+                      {u.company && <div className="text-[13.5px] text-[var(--color-text-muted)]">{u.company}</div>}
                     </td>
                     <td className={TD}>
                       <Pill tone={PLAN_TONE[u.plan]}>{u.plan}</Pill>

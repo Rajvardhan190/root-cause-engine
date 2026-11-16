@@ -97,7 +97,7 @@ export function GettingStartedPanel({ services, links, pages }: GettingStartedPa
     <Panel>
       <PanelHeader>
         <PanelTitle>Getting started</PanelTitle>
-        <span className="font-mono text-[15.5px] text-[var(--color-text-muted)]">
+        <span className="font-mono text-[14px] text-[var(--color-text-muted)]">
           {doneCount} of {steps.length} done
         </span>
       </PanelHeader>
@@ -114,13 +114,13 @@ export function GettingStartedPanel({ services, links, pages }: GettingStartedPa
                 <div
                   className={
                     s.done
-                      ? "text-[18px] text-[var(--color-text-muted)] line-through"
+                      ? "text-[15.5px] text-[var(--color-text-muted)] line-through"
                       : "text-[18.5px] text-[var(--color-text-primary)]"
                   }
                 >
                   {s.title}
                 </div>
-                {!s.done && <div className="text-[15.5px] text-[var(--color-text-muted)]">{s.hint}</div>}
+                {!s.done && <div className="text-[14px] text-[var(--color-text-muted)]">{s.hint}</div>}
               </div>
             </li>
           ))}

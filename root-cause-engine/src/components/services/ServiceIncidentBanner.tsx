@@ -55,13 +55,13 @@ export function ServiceIncidentBanner({ service }: { service: Service }) {
     <Panel rail="critical" className="flex flex-wrap items-center gap-3 px-4 py-3">
       <AlertTriangle size={22} strokeWidth={1.75} className="shrink-0 text-[var(--color-critical-strong)]" />
       <div className="min-w-0 flex-1">
-        <div className="text-[19px] font-medium text-[var(--color-text-primary)]">
+        <div className="text-[16px] font-medium text-[var(--color-text-primary)]">
           Open incident {incident.id}: {incident.title}
         </div>
-        <div className="text-[16.5px] text-[var(--color-text-secondary)]">
+        <div className="text-[14.5px] text-[var(--color-text-secondary)]">
           Since {incident.startedAt}. {incident.description}
         </div>
-        {cause && <div className="mt-0.5 text-[17px] font-medium text-[var(--color-critical-strong)]">{cause}</div>}
+        {cause && <div className="mt-0.5 text-[15px] font-medium text-[var(--color-critical-strong)]">{cause}</div>}
       </div>
       <Button size="sm" variant="primary" onClick={() => navigate(`/incidents/${incident.id}`)}>
         See why

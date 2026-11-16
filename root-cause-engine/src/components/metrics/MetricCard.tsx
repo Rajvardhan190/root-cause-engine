@@ -43,15 +43,15 @@ export function MetricCard({ metric, color, max, linkedMinutesAgo, onHoverPoint 
         <StatusBadge status={metric.status} pulse={isDramatic} />
       </div>
       <div className="flex items-baseline gap-2 px-4">
-        <span className="data-mono font-tabular text-[33px] font-semibold leading-none text-[var(--color-text-primary)]">
+        <span className="data-mono font-tabular text-[28px] font-semibold leading-none text-[var(--color-text-primary)]">
           <AnimatedNumber value={metric.current} decimals={decimalsFor(metric.unit)} suffix={metric.unit === "%" ? "%" : ""} />
           {metric.unit !== "%" && (
-            <span className="ml-1 text-[18px] font-normal text-[var(--color-text-muted)]">{metric.unit}</span>
+            <span className="ml-1 text-[15.5px] font-normal text-[var(--color-text-muted)]">{metric.unit}</span>
           )}
         </span>
         {Math.abs(deltaPct) >= 1 && (
           <span
-            className={`data-mono font-tabular flex items-center gap-0.5 text-[16.5px] font-medium ${
+            className={`data-mono font-tabular flex items-center gap-0.5 text-[14.5px] font-medium ${
               isDramatic ? "text-[var(--color-critical)]" : "text-[var(--color-text-muted)]"
             }`}
             title="Change over the last 30 minutes"

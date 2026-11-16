@@ -60,11 +60,11 @@ export function ServiceHistoryChart({ service }: { service: Service }) {
     <Panel>
       <PanelHeader>
         <PanelTitle>Response time</PanelTitle>
-        <span className="font-mono text-[15.5px] text-[var(--color-text-muted)]">last {n} checks</span>
+        <span className="font-mono text-[14px] text-[var(--color-text-muted)]">last {n} checks</span>
       </PanelHeader>
       <PanelBody className="flex flex-col gap-3">
         {n < 2 ? (
-          <p className="text-[17px] text-[var(--color-text-muted)]">
+          <p className="text-[15px] text-[var(--color-text-muted)]">
             Not enough history yet. The graph appears after a few checks.
           </p>
         ) : (
@@ -113,7 +113,7 @@ export function ServiceHistoryChart({ service }: { service: Service }) {
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-[15.5px] text-[var(--color-text-secondary)]">
+            <div className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-[14px] text-[var(--color-text-secondary)]">
               <span>Average {formatLatency(avg)}</span>
               <span>Fastest {formatLatency(min)}</span>
               <span>Slowest {formatLatency(maxLatency)}</span>

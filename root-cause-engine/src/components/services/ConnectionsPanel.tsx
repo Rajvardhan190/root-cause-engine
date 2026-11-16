@@ -17,7 +17,7 @@ interface ConnectionsPanelProps {
 }
 
 const SELECT_CLASS =
-  "rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[18px] text-[var(--color-text-primary)] focus:border-[var(--color-accent)] focus:outline-none";
+  "rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[15.5px] text-[var(--color-text-primary)] focus:border-[var(--color-accent)] focus:outline-none";
 
 /**
  * The real "depends on" chain for the selected service: what it depends on
@@ -71,10 +71,10 @@ export function ConnectionsPanel({ service, services, onSelect }: ConnectionsPan
     return (
       <li key={`${link.from}>${link.to}`} className="flex items-center gap-2 py-1.5">
         <StatusDot status={other?.monitored ? other.status : "unknown"} />
-        <span className="min-w-0 flex-1 truncate text-[18px] text-[var(--color-text-secondary)]">
+        <span className="min-w-0 flex-1 truncate text-[15.5px] text-[var(--color-text-secondary)]">
           {other?.name ?? otherId}
           {other?.role && (
-            <span className="ml-2 text-[14.5px] text-[var(--color-text-muted)]">{SERVICE_ROLE_LABEL[other.role]}</span>
+            <span className="ml-2 text-[13.5px] text-[var(--color-text-muted)]">{SERVICE_ROLE_LABEL[other.role]}</span>
           )}
         </span>
         <button
@@ -94,7 +94,7 @@ export function ConnectionsPanel({ service, services, onSelect }: ConnectionsPan
     <Panel className="flex flex-col">
       <PanelHeader>
         <PanelTitle>Connections</PanelTitle>
-        <span className="font-mono text-[16px] text-[var(--color-text-muted)]">
+        <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
           {service.project ? `part of ${service.project}` : "who depends on whom"}
         </span>
       </PanelHeader>
@@ -113,7 +113,7 @@ export function ConnectionsPanel({ service, services, onSelect }: ConnectionsPan
           <div>
             <h3 className="label-caps mb-1 text-[var(--color-text-muted)]">{service.name} depends on</h3>
             {dependsOn.length === 0 ? (
-              <p className="text-[16px] text-[var(--color-text-muted)]">Nothing yet.</p>
+              <p className="text-[14.5px] text-[var(--color-text-muted)]">Nothing yet.</p>
             ) : (
               <ul className="flex flex-col divide-y divide-[var(--color-border)]">
                 {dependsOn.map((l) => renderRow(l.to, l))}
@@ -123,7 +123,7 @@ export function ConnectionsPanel({ service, services, onSelect }: ConnectionsPan
           <div>
             <h3 className="label-caps mb-1 text-[var(--color-text-muted)]">Depends on {service.name}</h3>
             {usedBy.length === 0 ? (
-              <p className="text-[16px] text-[var(--color-text-muted)]">Nothing yet.</p>
+              <p className="text-[14.5px] text-[var(--color-text-muted)]">Nothing yet.</p>
             ) : (
               <ul className="flex flex-col divide-y divide-[var(--color-border)]">
                 {usedBy.map((l) => renderRow(l.from, l))}
@@ -139,7 +139,7 @@ export function ConnectionsPanel({ service, services, onSelect }: ConnectionsPan
           }}
           className="flex flex-wrap items-center gap-2"
         >
-          <span className="text-[16.5px] text-[var(--color-text-muted)]">{service.name} depends on</span>
+          <span className="text-[14.5px] text-[var(--color-text-muted)]">{service.name} depends on</span>
           <select className={SELECT_CLASS} value={addTo} onChange={(e) => setAddTo(e.target.value)}>
             <option value="">Choose a service…</option>
             {candidates.map((s) => (
@@ -154,7 +154,7 @@ export function ConnectionsPanel({ service, services, onSelect }: ConnectionsPan
         </form>
 
         {error && (
-          <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[17px] text-[var(--color-critical-strong)]">
+          <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[15px] text-[var(--color-critical-strong)]">
             {error}
           </p>
         )}

@@ -45,9 +45,9 @@ export function Disclosure({ title, description, icon, meta, defaultOpen = false
       >
         {icon && <span className="shrink-0 text-[var(--color-text-muted)]">{icon}</span>}
         <span className="min-w-0 flex-1">
-          <span className="block text-[19.5px] font-medium text-[var(--color-text-primary)]">{title}</span>
+          <span className="block text-[16px] font-medium text-[var(--color-text-primary)]">{title}</span>
           {description && !open && (
-            <span className="block truncate text-[18px] text-[var(--color-text-secondary)]">
+            <span className="block truncate text-[15.5px] text-[var(--color-text-secondary)]">
               {description}
             </span>
           )}

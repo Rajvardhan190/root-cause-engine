@@ -17,7 +17,7 @@ function LoadBar({ label, value }: { label: string; value?: number | null }) {
   const color =
     value >= 90 ? "var(--color-critical)" : value >= 75 ? "var(--color-warning, #f5a524)" : "var(--color-healthy)";
   return (
-    <div className="flex items-center gap-3 text-[16px]">
+    <div className="flex items-center gap-3 text-[14.5px]">
       <span className="w-16 text-[var(--color-text-secondary)]">{label}</span>
       <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--color-bg-raised)]">
         <div className="h-full rounded-full" style={{ width: `${value}%`, background: color }} />
@@ -88,13 +88,13 @@ export function ConnectAppPanel({ service, onChanged }: ConnectAppPanelProps) {
     <Panel className="flex flex-col">
       <PanelHeader>
         <PanelTitle>Connect your app</PanelTitle>
-        <span className="font-mono text-[16px] text-[var(--color-text-muted)]">
+        <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
           {connected ? "connected" : "not connected"}
         </span>
       </PanelHeader>
 
       <PanelBody className="flex flex-col gap-4">
-        <p className="text-[17px] text-[var(--color-text-secondary)]">
+        <p className="text-[15px] text-[var(--color-text-secondary)]">
           {connected
             ? `${service.name} is connected. Your app sends its own response times, request and error counts and events with an API key. If it goes quiet for 90 seconds, it shows as Down.`
             : `Let your own website or server report to ${service.name}. It gets a secret API key, and your app sends its real numbers (response time, requests, errors, events) to this dashboard. It's free and uses your own backend.`}
@@ -119,9 +119,9 @@ export function ConnectAppPanel({ service, onChanged }: ConnectAppPanelProps) {
           )}
         </div>
 
-        {info && <p className="text-[17px] text-[var(--color-healthy-strong)]">{info}</p>}
+        {info && <p className="text-[15px] text-[var(--color-healthy-strong)]">{info}</p>}
         {error && (
-          <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[17px] text-[var(--color-critical-strong)]">
+          <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[15px] text-[var(--color-critical-strong)]">
             {error}
           </p>
         )}
@@ -130,9 +130,9 @@ export function ConnectAppPanel({ service, onChanged }: ConnectAppPanelProps) {
 
         {connected && service.metricsAt ? (
           <div className="flex flex-col gap-2" aria-label="Machine load">
-            <p className="text-[17px] font-medium text-[var(--color-text-primary)]">
+            <p className="text-[15px] font-medium text-[var(--color-text-primary)]">
               Machine load
-              <span className="ml-2 font-mono text-[15px] font-normal text-[var(--color-text-muted)]">
+              <span className="ml-2 font-mono text-[14px] font-normal text-[var(--color-text-muted)]">
                 reported {new Date(service.metricsAt).toLocaleTimeString()}
               </span>
             </p>
@@ -142,7 +142,7 @@ export function ConnectAppPanel({ service, onChanged }: ConnectAppPanelProps) {
           </div>
         ) : (
           connected && (
-            <p className="text-[16px] text-[var(--color-text-muted)]">
+            <p className="text-[14.5px] text-[var(--color-text-muted)]">
               Want CPU, memory and disk of a computer or server? Use &ldquo;Track a computer&rdquo; on the Metrics
               page: it gives you a ready-made agent to download. It only sends three percentages.
             </p>

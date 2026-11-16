@@ -20,14 +20,14 @@ interface ProjectConnectFormProps {
 }
 
 const INPUT_CLASS =
-  "w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[19px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none";
+  "w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none";
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1">
       <span className="label-caps text-[var(--color-text-muted)]">{label}</span>
       {children}
-      {hint && <span className="text-[14.5px] text-[var(--color-text-muted)]">{hint}</span>}
+      {hint && <span className="text-[13.5px] text-[var(--color-text-muted)]">{hint}</span>}
     </label>
   );
 }
@@ -142,14 +142,14 @@ export function ProjectConnectForm({ kind, onBack, onChanged, onDone }: ProjectC
               <Check size={18} className="shrink-0 text-[var(--color-healthy-strong)]" />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-[18.5px] font-medium text-[var(--color-text-primary)]">{s.name}</div>
-                <div className="truncate text-[14.5px] text-[var(--color-text-muted)]">
+                <div className="truncate text-[13.5px] text-[var(--color-text-muted)]">
                   {s.role ? SERVICE_ROLE_LABEL[s.role] : ""}
                   {s.healthCheckUrl ? ` · ${s.healthCheckUrl}` : " · reports with the API key below"}
                 </div>
               </div>
               {s.healthCheckUrl ? (
                 <>
-                  <span className="data-mono text-[16px] text-[var(--color-text-secondary)]">
+                  <span className="data-mono text-[14.5px] text-[var(--color-text-secondary)]">
                     {formatLatency(s.latencyMs)}
                   </span>
                   <StatusBadge
@@ -168,7 +168,7 @@ export function ProjectConnectForm({ kind, onBack, onChanged, onDone }: ProjectC
         {result.links.length > 0 && (
           <div className="flex flex-col gap-1">
             <span className="label-caps text-[var(--color-text-muted)]">How they are connected (A → B means A depends on B)</span>
-            <ul className="flex flex-col gap-0.5 text-[17px] text-[var(--color-text-secondary)]">
+            <ul className="flex flex-col gap-0.5 text-[15px] text-[var(--color-text-secondary)]">
               {result.links.map((l) => (
                 <li key={`${l.from}>${l.to}`} className="data-mono">
                   {nameOf(l.from)} → {nameOf(l.to)}
@@ -181,7 +181,7 @@ export function ProjectConnectForm({ kind, onBack, onChanged, onDone }: ProjectC
         {result.appKey && (
           <>
             <ApiKeyBox apiKey={result.appKey} />
-            <p className="flex items-center gap-2 text-[17px] text-[var(--color-text-secondary)]">
+            <p className="flex items-center gap-2 text-[15px] text-[var(--color-text-secondary)]">
               {heard ? (
                 <>
                   <Check size={18} className="text-[var(--color-healthy-strong)]" />
@@ -198,7 +198,7 @@ export function ProjectConnectForm({ kind, onBack, onChanged, onDone }: ProjectC
         )}
 
         {error && (
-          <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[17px] text-[var(--color-critical-strong)]">
+          <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[15px] text-[var(--color-critical-strong)]">
             {error}
           </p>
         )}
@@ -227,13 +227,13 @@ export function ProjectConnectForm({ kind, onBack, onChanged, onDone }: ProjectC
         <button
           type="button"
           onClick={onBack}
-          className="flex items-center gap-1 text-[16px] text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]"
+          className="flex items-center gap-1 text-[14.5px] text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]"
         >
           <ArrowLeft size={16} /> Back
         </button>
       </div>
 
-      <p className="text-[16px] text-[var(--color-text-muted)]">
+      <p className="text-[14.5px] text-[var(--color-text-muted)]">
         Fill in the parts you have and leave the rest empty. Each one is checked for real, and they are connected
         in the order {isWebsite ? "Website" : "App"} → Backend → Database (the Backend also uses the Server).
       </p>
@@ -258,7 +258,7 @@ export function ProjectConnectForm({ kind, onBack, onChanged, onDone }: ProjectC
           />
         </Field>
       ) : (
-        <p className="rounded-sm border border-dashed border-[var(--color-border-strong)] px-3 py-2 text-[16px] text-[var(--color-text-muted)]">
+        <p className="rounded-sm border border-dashed border-[var(--color-border-strong)] px-3 py-2 text-[14.5px] text-[var(--color-text-muted)]">
           Your app itself has no address to check. After you connect, you get a secret API key and ready-to-run
           code, and your app reports its own speed, errors and events.
         </p>
@@ -319,7 +319,7 @@ export function ProjectConnectForm({ kind, onBack, onChanged, onDone }: ProjectC
       </div>
 
       {error && (
-        <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[17px] text-[var(--color-critical-strong)]">
+        <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[15px] text-[var(--color-critical-strong)]">
           {error}
         </p>
       )}

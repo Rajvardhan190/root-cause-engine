@@ -33,7 +33,7 @@ export function IncidentListPanel({ incidents, emptyText }: IncidentListPanelPro
   if (incidents.length === 0) {
     return (
       <Panel className="flex min-h-[200px] items-center justify-center">
-        <p className="max-w-xl px-4 text-center text-[19px] text-[var(--color-text-muted)]">
+        <p className="max-w-xl px-4 text-center text-[16px] text-[var(--color-text-muted)]">
           {emptyText ?? "No incidents match the current filters."}
         </p>
       </Panel>
@@ -92,12 +92,12 @@ export function IncidentListPanel({ incidents, emptyText }: IncidentListPanelPro
                       <span
                         className={cn(
                           "block truncate font-medium text-[var(--color-text-primary)]",
-                          isCriticalActive ? "text-[21px]" : "text-[19.5px]",
+                          isCriticalActive ? "text-[17px]" : "text-[16px]",
                         )}
                       >
                         {incident.title}
                       </span>
-                      <span className="data-mono text-[16.5px] text-[var(--color-text-muted)]">
+                      <span className="data-mono text-[14.5px] text-[var(--color-text-muted)]">
                         {incident.id}
                         {incident.source === "sample" && (
                           <span className="ml-2 rounded-xs border border-dashed border-[var(--color-border-strong)] px-1 label-caps">
@@ -113,13 +113,13 @@ export function IncidentListPanel({ incidents, emptyText }: IncidentListPanelPro
                   </div>
 
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-[26px] sm:contents sm:pl-0">
-                    <span className="truncate data-mono text-[18px] text-[var(--color-text-secondary)]">
+                    <span className="truncate data-mono text-[15.5px] text-[var(--color-text-secondary)]">
                       {incident.serviceName}
                     </span>
-                    <span className="data-mono text-[17px] text-[var(--color-text-secondary)]">
+                    <span className="data-mono text-[15px] text-[var(--color-text-secondary)]">
                       {incident.workflowStatus}
                     </span>
-                    <span className="whitespace-nowrap data-mono text-[17px] text-[var(--color-text-muted)] sm:justify-self-end">
+                    <span className="whitespace-nowrap data-mono text-[15px] text-[var(--color-text-muted)] sm:justify-self-end">
                       {incident.startedAt}
                     </span>
                   </div>
@@ -152,7 +152,7 @@ export function IncidentListPanel({ incidents, emptyText }: IncidentListPanelPro
                     >
                       <div className="flex flex-col gap-3 border-t border-[var(--color-border)] bg-[var(--color-bg-raised)] px-4 py-3.5 sm:pl-[26px]">
                         <IncidentStageRail incident={incident} variant="full" />
-                        <p className="max-w-2xl text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
+                        <p className="max-w-2xl text-[16px] leading-relaxed text-[var(--color-text-secondary)]">
                           {incident.description}
                         </p>
                         <div className="flex flex-wrap gap-2">

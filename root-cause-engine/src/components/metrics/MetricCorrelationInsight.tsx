@@ -59,7 +59,7 @@ export function MetricCorrelationInsight({ system, serviceMetrics, serviceName }
   if (!chainDetected || !serviceMetrics) {
     return (
       <Panel rail="unknown" className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <p className="text-[19px] text-[var(--color-text-secondary)]">
+        <p className="text-[16px] text-[var(--color-text-secondary)]">
           No CPU &rarr; latency &rarr; error-rate correlation detected for{" "}
           <span className="text-[var(--color-text-primary)]">{serviceName}</span> in this window.
         </p>
@@ -76,8 +76,8 @@ export function MetricCorrelationInsight({ system, serviceMetrics, serviceName }
   return (
     <Panel rail="critical" className="flex flex-col">
       <PanelHeader>
-        <h2 className="text-[19.5px] font-medium text-[var(--color-text-primary)]">Correlation Detected</h2>
-        <span className="rounded-xs bg-[var(--color-critical-muted)] px-1.5 py-0.5 font-medium text-[16px] text-[var(--color-critical-strong)]">
+        <h2 className="text-[16px] font-medium text-[var(--color-text-primary)]">Correlation Detected</h2>
+        <span className="rounded-xs bg-[var(--color-critical-muted)] px-1.5 py-0.5 font-medium text-[14.5px] text-[var(--color-critical-strong)]">
           Live
         </span>
       </PanelHeader>
@@ -150,7 +150,7 @@ export function MetricCorrelationInsight({ system, serviceMetrics, serviceName }
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-3">
-          <p className="text-[17px] text-[var(--color-text-muted)]">
+          <p className="text-[15px] text-[var(--color-text-muted)]">
             CPU pressure rose first, {serviceName} latency followed, then its error rate climbed &mdash; same incident
             window across all three series.
           </p>
@@ -171,8 +171,8 @@ function ChainStep({ label, color, from, to, unit }: { label: string; color: str
       className="flex min-w-0 flex-col gap-0.5 rounded-xs border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5"
       style={{ borderLeft: `2px solid ${color}` }}
     >
-      <span className="label-caps text-[15px] text-[var(--color-text-muted)]">{label}</span>
-      <span className="data-mono font-tabular text-[18px] text-[var(--color-text-primary)]">
+      <span className="label-caps text-[14px] text-[var(--color-text-muted)]">{label}</span>
+      <span className="data-mono font-tabular text-[15.5px] text-[var(--color-text-primary)]">
         {format(from)} &rarr; {format(to)}{" "}
         <span className="text-[var(--color-critical-strong)]">({pctChange(from, to)})</span>
       </span>
@@ -182,7 +182,7 @@ function ChainStep({ label, color, from, to, unit }: { label: string; color: str
 
 function Legend({ color, label }: { color: string; label: string }) {
   return (
-    <span className="flex items-center gap-1.5 font-medium text-[15px] text-[var(--color-text-muted)]">
+    <span className="flex items-center gap-1.5 font-medium text-[14px] text-[var(--color-text-muted)]">
       <span className="h-[2px] w-3 rounded-full" style={{ backgroundColor: color }} />
       {label}
     </span>

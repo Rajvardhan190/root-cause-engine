@@ -41,7 +41,7 @@ export function IncidentDetailPage() {
   if (loading) {
     return (
       <Panel className="flex min-h-[50vh] items-center justify-center">
-        <p className="font-mono text-[19px] text-[var(--color-text-muted)]">
+        <p className="font-mono text-[16px] text-[var(--color-text-muted)]">
           Loading incident&hellip;
         </p>
       </Panel>
@@ -54,7 +54,7 @@ export function IncidentDetailPage() {
         rail="critical"
         className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center"
       >
-        <p className="text-[19.5px] font-medium text-[var(--color-text-primary)]">
+        <p className="text-[16px] font-medium text-[var(--color-text-primary)]">
           {error ?? "Incident not found"}
         </p>
         <Button size="sm" variant="secondary" onClick={() => navigate("/incidents")}>
@@ -72,7 +72,7 @@ export function IncidentDetailPage() {
       <button
         type="button"
         onClick={() => navigate("/incidents")}
-        className="flex w-fit items-center gap-1.5 text-[18px] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
+        className="flex w-fit items-center gap-1.5 text-[15.5px] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
       >
         <ArrowLeft size={20} strokeWidth={1.75} />
         Back to Incidents
@@ -95,14 +95,14 @@ export function IncidentDetailPage() {
           <PanelHeader className="flex-col items-start gap-2 sm:flex-row sm:items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-[22.5px] font-medium text-[var(--color-text-primary)]">
+                <h2 className="text-[18px] font-medium text-[var(--color-text-primary)]">
                   {incident.title}
                 </h2>
-                <span className="font-mono text-[16.5px] text-[var(--color-text-muted)]">
+                <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
                   {incident.id}
                 </span>
               </div>
-              <p className="mt-1 max-w-2xl text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
+              <p className="mt-1 max-w-2xl text-[16px] leading-relaxed text-[var(--color-text-secondary)]">
                 {incident.description}
               </p>
             </div>
@@ -167,7 +167,7 @@ export function IncidentDetailPage() {
             meta={<StatusBadge status={service.status} />}
           >
             {service.recentActivity.length === 0 ? (
-              <p className="text-[19px] text-[var(--color-text-muted)]">
+              <p className="text-[16px] text-[var(--color-text-muted)]">
                 No recent signals from this service.
               </p>
             ) : (
@@ -180,14 +180,14 @@ export function IncidentDetailPage() {
                     <StatusDot status={signal.severity} className="mt-1.5" />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="font-mono text-[16.5px] text-[var(--color-text-muted)]">
+                        <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
                           {signal.timestamp}
                         </span>
-                        <span className="font-medium text-[16px] text-[var(--color-text-muted)]">
+                        <span className="font-medium text-[14.5px] text-[var(--color-text-muted)]">
                           {signal.type}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[19px] text-[var(--color-text-secondary)]">
+                      <p className="mt-0.5 text-[16px] text-[var(--color-text-secondary)]">
                         {signal.description}
                       </p>
                     </div>
@@ -205,10 +205,10 @@ export function IncidentDetailPage() {
 function DetailStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-0.5 px-4 py-3">
-      <span className="font-medium text-[16px] text-[var(--color-text-muted)]">
+      <span className="font-medium text-[14.5px] text-[var(--color-text-muted)]">
         {label}
       </span>
-      <span className="font-mono text-[19.5px] font-medium text-[var(--color-text-primary)]">
+      <span className="font-mono text-[16px] font-medium text-[var(--color-text-primary)]">
         {value}
       </span>
     </div>

@@ -70,11 +70,11 @@ export function ApiKeyBox({ apiKey }: { apiKey: string }) {
 
   return (
     <div className="flex flex-col gap-3 rounded-sm border border-[var(--color-accent)] p-3">
-      <p className="text-[17px] text-[var(--color-warning-strong)]">
+      <p className="text-[15px] text-[var(--color-warning-strong)]">
         Copy your API key now. For security it is shown only this once.
       </p>
       <div className="flex flex-wrap items-center gap-2">
-        <code className="min-w-0 flex-1 break-all rounded-xs bg-[var(--color-bg-raised)] px-2 py-1.5 font-mono text-[16.5px] text-[var(--color-text-primary)]">
+        <code className="min-w-0 flex-1 break-all rounded-xs bg-[var(--color-bg-raised)] px-2 py-1.5 font-mono text-[14.5px] text-[var(--color-text-primary)]">
           {apiKey}
         </code>
         <Button size="sm" variant="secondary" onClick={() => void copy(apiKey, "key")}>
@@ -93,8 +93,8 @@ export function ApiKeyBox({ apiKey }: { apiKey: string }) {
               aria-pressed={tab === t}
               className={
                 tab === t
-                  ? "rounded-xs border border-[var(--color-accent)] bg-[var(--color-accent-muted)] px-2 py-1 font-mono text-[16px] text-[var(--color-accent-strong)]"
-                  : "rounded-xs border border-[var(--color-border-strong)] px-2 py-1 font-mono text-[16px] text-[var(--color-text-muted)]"
+                  ? "rounded-xs border border-[var(--color-accent)] bg-[var(--color-accent-muted)] px-2 py-1 font-mono text-[14.5px] text-[var(--color-accent-strong)]"
+                  : "rounded-xs border border-[var(--color-border-strong)] px-2 py-1 font-mono text-[14.5px] text-[var(--color-text-muted)]"
               }
             >
               {TAB_LABEL[t]}
@@ -110,10 +110,10 @@ export function ApiKeyBox({ apiKey }: { apiKey: string }) {
             {copied === "snippet" ? "Copied" : "Copy code"}
           </Button>
         </div>
-        <pre className="overflow-x-auto rounded-xs bg-[var(--color-bg-raised)] p-3 font-mono text-[15.5px] text-[var(--color-text-secondary)]">
+        <pre className="overflow-x-auto rounded-xs bg-[var(--color-bg-raised)] p-3 font-mono text-[14px] text-[var(--color-text-secondary)]">
           {buildSnippet(tab, apiKey)}
         </pre>
-        <p className="text-[15px] text-[var(--color-text-muted)]">
+        <p className="text-[14px] text-[var(--color-text-muted)]">
           Run it from the machine your app is on. {INGEST_URL} works for apps on this computer; after you deploy
           this backend, use its public address instead. Every field is optional, and an empty report is a simple
           &ldquo;I&rsquo;m alive&rdquo; heartbeat.

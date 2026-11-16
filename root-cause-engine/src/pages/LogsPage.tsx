@@ -77,10 +77,10 @@ export function LogsPage() {
         rail="critical"
         className="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-center"
       >
-        <p className="text-[19.5px] font-medium text-[var(--color-text-primary)]">
+        <p className="text-[16px] font-medium text-[var(--color-text-primary)]">
           Failed to load logs
         </p>
-        <p className="text-[19px] text-[var(--color-text-secondary)]">{error}</p>
+        <p className="text-[16px] text-[var(--color-text-secondary)]">{error}</p>
       </Panel>
     );
   }
@@ -88,7 +88,7 @@ export function LogsPage() {
   if (loading && logs.length === 0) {
     return (
       <Panel className="flex min-h-[50vh] items-center justify-center">
-        <p className="font-mono text-[19px] text-[var(--color-text-muted)]">
+        <p className="font-mono text-[16px] text-[var(--color-text-muted)]">
           Loading logs&hellip;
         </p>
       </Panel>

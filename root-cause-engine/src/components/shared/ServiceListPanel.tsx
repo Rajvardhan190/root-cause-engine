@@ -36,7 +36,7 @@ export function ServiceListPanel({ services, selectedId, onSelect }: ServiceList
     <Panel className="flex h-full flex-col">
       <PanelHeader>
         <PanelTitle>Services</PanelTitle>
-        <span className="data-mono text-[16.5px] text-[var(--color-text-muted)]">
+        <span className="data-mono text-[14.5px] text-[var(--color-text-muted)]">
           {services.length} total
         </span>
       </PanelHeader>
@@ -49,14 +49,14 @@ export function ServiceListPanel({ services, selectedId, onSelect }: ServiceList
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter services..."
-            className="w-full bg-transparent text-[19px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
+            className="w-full bg-transparent text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
           />
         </label>
       </div>
 
       <PanelBody className="p-0">
         {filtered.length === 0 ? (
-          <p className="px-4 py-6 text-center text-[19px] text-[var(--color-text-muted)]">
+          <p className="px-4 py-6 text-center text-[16px] text-[var(--color-text-muted)]">
             No services match &ldquo;{query}&rdquo;
           </p>
         ) : (
@@ -76,12 +76,12 @@ export function ServiceListPanel({ services, selectedId, onSelect }: ServiceList
                     style={{ ["--rail-color" as string]: `var(--color-${service.status})` }}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-[19.5px] font-medium text-[var(--color-text-primary)]">
+                      <span className="truncate text-[16px] font-medium text-[var(--color-text-primary)]">
                         {service.name}
                       </span>
                       <StatusBadge status={service.status} label={SERVICE_STATUS_LABEL[service.status]} />
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-3 data-mono text-[16.5px] text-[var(--color-text-muted)]">
+                    <div className="flex flex-wrap items-center gap-x-3 data-mono text-[14.5px] text-[var(--color-text-muted)]">
                       <span>{SERVICE_CATEGORY_LABEL[service.category]}</span>
                       <span>{formatLatency(service.latencyMs)}</span>
                     </div>

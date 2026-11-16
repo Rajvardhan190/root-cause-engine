@@ -51,10 +51,10 @@ interface StatProps {
 function Stat({ label, value, help }: StatProps) {
   return (
     <div className="flex flex-col gap-0.5 px-4 py-3">
-      <span className="font-medium text-[16px] text-[var(--color-text-muted)]">
+      <span className="font-medium text-[14.5px] text-[var(--color-text-muted)]">
         {help ? <InfoTooltip text={help}>{label}</InfoTooltip> : label}
       </span>
-      <span className="font-mono text-[24px] font-semibold text-[var(--color-text-primary)]">
+      <span className="font-mono text-[20px] font-semibold text-[var(--color-text-primary)]">
         {value}
       </span>
     </div>
@@ -72,7 +72,7 @@ export function ServiceDetailPanel({ service, serviceById, onSelectService }: Se
   if (!service) {
     return (
       <Panel className="flex h-full min-h-[240px] items-center justify-center">
-        <p className="text-[19px] text-[var(--color-text-muted)]">
+        <p className="text-[16px] text-[var(--color-text-muted)]">
           Select a service to inspect its details.
         </p>
       </Panel>
@@ -89,14 +89,14 @@ export function ServiceDetailPanel({ service, serviceById, onSelectService }: Se
         <PanelHeader className="flex-col items-start gap-2 sm:flex-row sm:items-center">
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-[21px] font-medium text-[var(--color-text-primary)]">
+              <h2 className="text-[17px] font-medium text-[var(--color-text-primary)]">
                 {service.name}
               </h2>
-              <span className="rounded-xs border border-[var(--color-border-strong)] px-1.5 py-0.5 font-medium text-[16px] text-[var(--color-text-muted)]">
+              <span className="rounded-xs border border-[var(--color-border-strong)] px-1.5 py-0.5 font-medium text-[14.5px] text-[var(--color-text-muted)]">
                 {SERVICE_CATEGORY_LABEL[service.category]}
               </span>
             </div>
-            <p className="mt-0.5 text-[19px] text-[var(--color-text-secondary)]">
+            <p className="mt-0.5 text-[16px] text-[var(--color-text-secondary)]">
               {service.description}
             </p>
           </div>
@@ -107,7 +107,7 @@ export function ServiceDetailPanel({ service, serviceById, onSelectService }: Se
         </PanelHeader>
 
         {!service.monitored && (
-          <p className="border-b border-[var(--color-border)] px-4 py-3 text-[18px] text-[var(--color-text-muted)]">
+          <p className="border-b border-[var(--color-border)] px-4 py-3 text-[15.5px] text-[var(--color-text-muted)]">
             Nothing is connected to this service yet, so there are no numbers to show. Use the Monitoring and
             Connect your app sections below.
           </p>
@@ -182,18 +182,18 @@ export function ServiceDetailPanel({ service, serviceById, onSelectService }: Se
 
         <PanelBody className="flex flex-1 flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-medium text-[16px] text-[var(--color-text-muted)]">
+            <h3 className="font-medium text-[14.5px] text-[var(--color-text-muted)]">
               Recent activity
             </h3>
             {service.monitored && (
-              <span className="font-mono text-[16.5px] text-[var(--color-text-muted)]">
+              <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
                 Last incident: {formatRelativeIncident(service.lastIncidentAt)}
               </span>
             )}
           </div>
 
           {service.recentActivity.length === 0 ? (
-            <p className="text-[19px] text-[var(--color-text-muted)]">No recent signals.</p>
+            <p className="text-[16px] text-[var(--color-text-muted)]">No recent signals.</p>
           ) : (
             <motion.ul
               key={service.id}
@@ -211,14 +211,14 @@ export function ServiceDetailPanel({ service, serviceById, onSelectService }: Se
                   <StatusDot status={event.severity} className="mt-1.5" pulse={event.severity === "critical"} />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="font-mono text-[16.5px] text-[var(--color-text-muted)]">
+                      <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
                         {event.timestamp}
                       </span>
-                      <span className="font-medium text-[16px] text-[var(--color-text-muted)]">
+                      <span className="font-medium text-[14.5px] text-[var(--color-text-muted)]">
                         {event.type}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[19px] text-[var(--color-text-secondary)]">
+                    <p className="mt-0.5 text-[16px] text-[var(--color-text-secondary)]">
                       {event.description}
                     </p>
                   </div>

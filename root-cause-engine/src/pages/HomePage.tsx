@@ -69,23 +69,23 @@ export function HomePage() {
              without the trend line. Click through to Metrics for that. --- */}
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
           <Panel className="flex flex-col gap-1 px-3.5 py-3">
-            <span className="label-caps flex items-center gap-1.5 text-[15px] text-[var(--color-text-muted)]">
+            <span className="label-caps flex items-center gap-1.5 text-[14px] text-[var(--color-text-muted)]">
               <AlertTriangle size={16} strokeWidth={1.75} />
               Active Problems
             </span>
             <span
-              className="data-mono text-[28.5px] font-semibold leading-none"
+              className="data-mono text-[24px] font-semibold leading-none"
               style={{ color: activeProblems > 0 ? "var(--color-critical)" : "var(--color-text-primary)" }}
             >
               {activeProblems}
             </span>
           </Panel>
           <Panel className="flex flex-col gap-1 px-3.5 py-3">
-            <span className="label-caps flex items-center gap-1.5 text-[15px] text-[var(--color-text-muted)]">
+            <span className="label-caps flex items-center gap-1.5 text-[14px] text-[var(--color-text-muted)]">
               <Gauge size={16} strokeWidth={1.75} />
               Services
             </span>
-            <span className="data-mono text-[28.5px] font-semibold leading-none text-[var(--color-text-primary)]">
+            <span className="data-mono text-[24px] font-semibold leading-none text-[var(--color-text-primary)]">
               {services.length}
             </span>
           </Panel>
@@ -95,12 +95,12 @@ export function HomePage() {
               const Icon = VITAL_ICON[key];
               return (
                 <Panel key={key} className="flex flex-col gap-1 px-3.5 py-3">
-                  <span className="label-caps flex items-center gap-1.5 text-[15px] text-[var(--color-text-muted)]">
+                  <span className="label-caps flex items-center gap-1.5 text-[14px] text-[var(--color-text-muted)]">
                     <Icon size={16} strokeWidth={1.75} />
                     {metric.label}
                   </span>
                   <span
-                    className="data-mono text-[28.5px] font-semibold leading-none"
+                    className="data-mono text-[24px] font-semibold leading-none"
                     style={{ color: VITAL_COLOR[metric.status] }}
                   >
                     {Math.round(metric.current * 10) / 10}
@@ -129,10 +129,10 @@ export function HomePage() {
               <div key={signal.id} className="flex items-start gap-3 px-4 py-3">
                 <StatusDot status={signal.severity} pulse={signal.severity === "critical"} className="mt-1.5" />
                 <div className="min-w-0">
-                  <div className="data-mono text-[16.5px] text-[var(--color-text-muted)]">
+                  <div className="data-mono text-[14.5px] text-[var(--color-text-muted)]">
                     {signal.timestamp} · {signal.source}
                   </div>
-                  <div className="mt-0.5 truncate text-[19px] text-[var(--color-text-primary)]">
+                  <div className="mt-0.5 truncate text-[16px] text-[var(--color-text-primary)]">
                     {signal.description}
                   </div>
                 </div>

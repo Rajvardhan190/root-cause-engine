@@ -39,7 +39,7 @@ const SORT_OPTIONS: Array<{ value: IncidentSort; label: string }> = [
 ];
 
 const SELECT_CLASS =
-  "h-8 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 text-[19px] text-[var(--color-text-primary)] focus:outline-none focus-visible:outline-1 focus-visible:outline-[var(--color-accent)]";
+  "h-8 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 text-[16px] text-[var(--color-text-primary)] focus:outline-none focus-visible:outline-1 focus-visible:outline-[var(--color-accent)]";
 
 /** Search + severity/status filters + sort, all lifted to the parent page. */
 export function IncidentFilterBar({ filters, onChange, resultCount }: IncidentFilterBarProps) {
@@ -52,7 +52,7 @@ export function IncidentFilterBar({ filters, onChange, resultCount }: IncidentFi
           value={filters.query}
           onChange={(e) => onChange({ ...filters, query: e.target.value })}
           placeholder="Search incidents..."
-          className="w-full bg-transparent text-[19px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
+          className="w-full bg-transparent text-[16px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:outline-none"
         />
       </label>
 
@@ -97,7 +97,7 @@ export function IncidentFilterBar({ filters, onChange, resultCount }: IncidentFi
         ))}
       </select>
 
-      <span className="ml-auto font-mono text-[16.5px] text-[var(--color-text-muted)]">
+      <span className="ml-auto font-mono text-[14.5px] text-[var(--color-text-muted)]">
         {resultCount} {resultCount === 1 ? "result" : "results"}
       </span>
     </div>

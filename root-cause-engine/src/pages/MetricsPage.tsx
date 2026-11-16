@@ -52,10 +52,10 @@ export function MetricsPage() {
         rail="critical"
         className="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-center"
       >
-        <p className="text-[19.5px] font-medium text-[var(--color-text-primary)]">
+        <p className="text-[16px] font-medium text-[var(--color-text-primary)]">
           Failed to load metrics
         </p>
-        <p className="text-[19px] text-[var(--color-text-secondary)]">{error}</p>
+        <p className="text-[16px] text-[var(--color-text-secondary)]">{error}</p>
       </Panel>
     );
   }
@@ -63,7 +63,7 @@ export function MetricsPage() {
   if (loading && !system) {
     return (
       <Panel className="flex min-h-[50vh] items-center justify-center">
-        <p className="font-mono text-[19px] text-[var(--color-text-muted)]">
+        <p className="font-mono text-[16px] text-[var(--color-text-muted)]">
           Loading metrics&hellip;
         </p>
       </Panel>
@@ -87,7 +87,7 @@ export function MetricsPage() {
       {!system && (
         <Panel className="flex flex-col gap-3 p-5">
           <PanelTitle>Machine load</PanelTitle>
-          <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
+          <p className="text-[16px] leading-relaxed text-[var(--color-text-secondary)]">
             No computer is reporting yet. Track this laptop (or any server) to see its CPU, memory and disk here,
             live.
           </p>
@@ -126,7 +126,7 @@ export function MetricsPage() {
         <select
           value={selectedId ?? ""}
           onChange={(e) => handleServiceChange(e.target.value)}
-          className="h-8 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 text-[19px] text-[var(--color-text-primary)] focus:outline-none focus-visible:outline-1 focus-visible:outline-[var(--color-accent)]"
+          className="h-8 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 text-[16px] text-[var(--color-text-primary)] focus:outline-none focus-visible:outline-1 focus-visible:outline-[var(--color-accent)]"
           aria-label="Select service"
         >
           {services.map((service) => (
@@ -139,7 +139,7 @@ export function MetricsPage() {
 
       {!serviceMetrics && (
         <Panel className="p-5">
-          <p className="text-[19px] text-[var(--color-text-secondary)]">
+          <p className="text-[16px] text-[var(--color-text-secondary)]">
             No checks in the last 30 minutes for this service, so there is nothing to chart. Connect it, or check that
             it isn&rsquo;t paused.
           </p>

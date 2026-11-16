@@ -46,14 +46,14 @@ export function RootCausePage() {
 
       {loading && (
         <Panel className="p-5">
-          <p className="font-mono text-[19px] text-[var(--color-text-muted)]">Loading&hellip;</p>
+          <p className="font-mono text-[16px] text-[var(--color-text-muted)]">Loading&hellip;</p>
         </Panel>
       )}
 
       {!loading && real.length === 0 && (
         <Panel className="flex flex-col gap-2 p-5">
           <PanelTitle>No incidents yet</PanelTitle>
-          <p className="text-[19px] leading-relaxed text-[var(--color-text-secondary)]">
+          <p className="text-[16px] leading-relaxed text-[var(--color-text-secondary)]">
             Good news: nothing has failed. When a connected part goes down, an incident opens by itself and its
             analysis shows up here.
           </p>
@@ -77,8 +77,8 @@ export function RootCausePage() {
                         : "w-full rounded-sm border border-[var(--color-border)] px-3 py-2 text-left hover:border-[var(--color-border-strong)]"
                     }
                   >
-                    <span className="block text-[18px] text-[var(--color-text-primary)]">{i.title}</span>
-                    <span className="block font-mono text-[15px] text-[var(--color-text-muted)]">
+                    <span className="block text-[15.5px] text-[var(--color-text-primary)]">{i.title}</span>
+                    <span className="block font-mono text-[14px] text-[var(--color-text-muted)]">
                       {i.id} &middot; {i.resolvedAt ? "resolved" : "open"} &middot; {i.startedAt}
                     </span>
                   </button>

@@ -68,7 +68,7 @@ function StatTile({
       <p className="label-caps text-[var(--color-text-muted)]">{label}</p>
       <p
         className={cn(
-          "mt-0.5 font-tabular data-mono text-[24px]",
+          "mt-0.5 font-tabular data-mono text-[20px]",
           tone ? TEXT_STRONG[tone] : "text-[var(--color-text-primary)]",
         )}
       >
@@ -124,18 +124,18 @@ function SpanRow({ span, totalDurationMs, serviceName, highlight, isSelected, on
       <span className="flex min-w-0 flex-col gap-0.5" style={{ paddingLeft: span.depth * 14 }}>
         <span className="flex min-w-0 items-center gap-1.5">
           {span.depth > 0 && (
-            <span className="shrink-0 font-mono text-[15px] text-[var(--color-text-muted)]">&#8627;</span>
+            <span className="shrink-0 font-mono text-[14px] text-[var(--color-text-muted)]">&#8627;</span>
           )}
           <StatusDot status={span.status} pulse={highlight === "problem"} className="shrink-0" />
-          <span className="min-w-0 flex-1 truncate data-mono text-[17px] text-[var(--color-text-primary)]">{serviceName}</span>
-          <span className={cn("ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[15px]", labelColor)}>
+          <span className="min-w-0 flex-1 truncate data-mono text-[15px] text-[var(--color-text-primary)]">{serviceName}</span>
+          <span className={cn("ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[14px]", labelColor)}>
             {highlight === "problem" && <AlertTriangle size={15} strokeWidth={2} />}
             {highlight === "dominant" && <Flame size={15} strokeWidth={2} />}
             {formatDuration(span.durationMs)}
             {highlight && ` · ${Math.round(pct)}%`}
           </span>
         </span>
-        <span className="truncate font-mono text-[16px] text-[var(--color-text-muted)]">{span.operation}</span>
+        <span className="truncate font-mono text-[14.5px] text-[var(--color-text-muted)]">{span.operation}</span>
       </span>
 
       <span className="relative h-4 min-w-[220px]">
@@ -199,8 +199,8 @@ function SpanDetailPanel({
     <div className="flex h-full flex-col gap-3 overflow-y-auto border-[var(--color-border)] p-4 xl:w-72 xl:shrink-0 xl:border-l">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="truncate text-[21px] font-medium text-[var(--color-text-primary)]">{serviceName}</h3>
-          <p className="mt-0.5 truncate font-mono text-[17px] text-[var(--color-text-secondary)]">{span.operation}</p>
+          <h3 className="truncate text-[17px] font-medium text-[var(--color-text-primary)]">{serviceName}</h3>
+          <p className="mt-0.5 truncate font-mono text-[15px] text-[var(--color-text-secondary)]">{span.operation}</p>
         </div>
         <button
           type="button"
@@ -217,27 +217,27 @@ function SpanDetailPanel({
       <div className="grid grid-cols-2 gap-2">
         <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-raised)] px-2.5 py-2">
           <p className="label-caps text-[var(--color-text-muted)]">Duration</p>
-          <p className={cn("mt-0.5 data-mono text-[21px]", highlight ? TEXT_STRONG[span.status] : "text-[var(--color-text-primary)]")}>
+          <p className={cn("mt-0.5 data-mono text-[17px]", highlight ? TEXT_STRONG[span.status] : "text-[var(--color-text-primary)]")}>
             {formatDuration(span.durationMs)}
           </p>
         </div>
         <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-raised)] px-2.5 py-2">
           <p className="label-caps text-[var(--color-text-muted)]">% of trace</p>
-          <p className="mt-0.5 data-mono text-[21px] text-[var(--color-text-primary)]">{pct}%</p>
+          <p className="mt-0.5 data-mono text-[17px] text-[var(--color-text-primary)]">{pct}%</p>
         </div>
         <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-raised)] px-2.5 py-2">
           <p className="label-caps text-[var(--color-text-muted)]">Start offset</p>
-          <p className="mt-0.5 data-mono text-[21px] text-[var(--color-text-primary)]">+{formatDuration(span.startMs)}</p>
+          <p className="mt-0.5 data-mono text-[17px] text-[var(--color-text-primary)]">+{formatDuration(span.startMs)}</p>
         </div>
         <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-raised)] px-2.5 py-2">
           <p className="label-caps text-[var(--color-text-muted)]">Depth</p>
-          <p className="mt-0.5 data-mono text-[21px] text-[var(--color-text-primary)]">{depth}</p>
+          <p className="mt-0.5 data-mono text-[17px] text-[var(--color-text-primary)]">{depth}</p>
         </div>
       </div>
 
       <div
         className={cn(
-          "rounded-sm border px-3 py-2 text-[18px] leading-relaxed",
+          "rounded-sm border px-3 py-2 text-[15.5px] leading-relaxed",
           noteTone === "critical" && "border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] text-[var(--color-critical-strong)]",
           noteTone === "warning" && "border-[var(--color-warning)]/40 bg-[var(--color-warning-muted)] text-[var(--color-warning-strong)]",
           noteTone === "info" && "border-[var(--color-accent)]/40 bg-[var(--color-accent-muted)] text-[var(--color-accent-strong)]",
@@ -251,7 +251,7 @@ function SpanDetailPanel({
         <button
           type="button"
           onClick={() => navigate(`/root-cause?service=${service.id}`)}
-          className="flex items-center justify-center gap-1.5 rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[19px] font-medium text-[var(--color-critical-strong)] transition-colors hover:border-[var(--color-critical)]"
+          className="flex items-center justify-center gap-1.5 rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[16px] font-medium text-[var(--color-critical-strong)] transition-colors hover:border-[var(--color-critical)]"
         >
           <Search size={20} strokeWidth={1.75} />
           Investigate in Root Cause
@@ -261,7 +261,7 @@ function SpanDetailPanel({
         <button
           type="button"
           onClick={() => navigate(`/services?service=${service.id}`)}
-          className="flex items-center justify-center gap-1.5 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-3 py-2 text-[19px] font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-text-muted)]"
+          className="flex items-center justify-center gap-1.5 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-3 py-2 text-[16px] font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-text-muted)]"
         >
           <ArrowUpRight size={20} strokeWidth={1.75} />
           View {service.name} in Services
@@ -319,7 +319,7 @@ export function TraceWaterfallPanel({ trace, serviceById }: TraceWaterfallPanelP
   if (!trace) {
     return (
       <Panel className="flex h-full min-h-[240px] items-center justify-center">
-        <p className="text-[19px] text-[var(--color-text-muted)]">
+        <p className="text-[16px] text-[var(--color-text-muted)]">
           Select a trace to see its span waterfall.
         </p>
       </Panel>
@@ -331,12 +331,12 @@ export function TraceWaterfallPanel({ trace, serviceById }: TraceWaterfallPanelP
       <PanelHeader className="flex-col items-start gap-2 sm:flex-row sm:items-center">
         <div>
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2 className="text-[21px] font-medium leading-snug text-[var(--color-text-primary)]">
+            <h2 className="text-[17px] font-medium leading-snug text-[var(--color-text-primary)]">
               {trace.operation}
             </h2>
-            <span className="data-mono block text-[16.5px] leading-snug text-[var(--color-secondary)]">{trace.id}</span>
+            <span className="data-mono block text-[14.5px] leading-snug text-[var(--color-secondary)]">{trace.id}</span>
           </div>
-          <p className="mt-2 data-mono text-[17px] leading-snug text-[var(--color-text-secondary)]">
+          <p className="mt-2 data-mono text-[15px] leading-snug text-[var(--color-text-secondary)]">
             {trace.rootService} · {formatDuration(trace.totalDurationMs)} total · {trace.timestamp}
           </p>
         </div>
@@ -363,7 +363,7 @@ export function TraceWaterfallPanel({ trace, serviceById }: TraceWaterfallPanelP
                 {TICKS.map((t) => (
                   <span
                     key={t}
-                    className="absolute whitespace-nowrap font-mono text-[15px] text-[var(--color-text-muted)]"
+                    className="absolute whitespace-nowrap font-mono text-[14px] text-[var(--color-text-muted)]"
                     style={{
                       left: `${t * 100}%`,
                       transform: t === 0 ? "none" : t === 1 ? "translateX(-100%)" : "translateX(-50%)",

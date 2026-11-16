@@ -53,14 +53,14 @@ function CopyableCommand({ command }: { command: string }) {
 
   return (
     <div className="flex items-start gap-2">
-      <code className="min-w-0 flex-1 break-words rounded-xs bg-[var(--color-bg-raised)] px-2 py-1 font-mono text-[15.5px] text-[var(--color-text-secondary)]">
+      <code className="min-w-0 flex-1 break-words rounded-xs bg-[var(--color-bg-raised)] px-2 py-1 font-mono text-[14px] text-[var(--color-text-secondary)]">
         {command}
       </code>
       <button
         type="button"
         onClick={() => void copy()}
         aria-label="Copy command"
-        className="shrink-0 rounded-xs border border-[var(--color-border-strong)] px-2 py-1 text-[14px] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
+        className="shrink-0 rounded-xs border border-[var(--color-border-strong)] px-2 py-1 text-[13.5px] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
       >
         <Copy size={14} strokeWidth={1.75} className="inline" /> {copied ? "Copied" : "Copy"}
       </button>
@@ -72,17 +72,17 @@ function SuggestionBlock({ suggestion, note }: { suggestion: DiagnosisSuggestion
   const isFix = suggestion.type !== "check";
   return (
     <details className="rounded-sm border border-[var(--color-border)]" open={suggestion.type === "quick"}>
-      <summary className="flex cursor-pointer flex-wrap items-center gap-2 px-3 py-2 text-[18px] text-[var(--color-text-primary)]">
+      <summary className="flex cursor-pointer flex-wrap items-center gap-2 px-3 py-2 text-[15.5px] text-[var(--color-text-primary)]">
         <span className="label-caps text-[var(--color-text-muted)]">{TYPE_TITLE[suggestion.type]}</span>
         <span className="font-medium">{suggestion.title}</span>
       </summary>
       <div className="flex flex-col gap-2 border-t border-[var(--color-border)] px-3 py-3">
         {isFix && (
-          <p className="rounded-xs border border-dashed border-[var(--color-border-strong)] px-2 py-1 text-[14.5px] text-[var(--color-text-muted)]">
+          <p className="rounded-xs border border-dashed border-[var(--color-border-strong)] px-2 py-1 text-[13.5px] text-[var(--color-text-muted)]">
             {note}
           </p>
         )}
-        <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">
+        <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
           {suggestion.steps.map((step) => (
             <li key={step}>{step}</li>
           ))}
@@ -95,7 +95,7 @@ function SuggestionBlock({ suggestion, note }: { suggestion: DiagnosisSuggestion
             ))}
           </div>
         )}
-        {suggestion.note && <p className="text-[16px] italic text-[var(--color-text-muted)]">{suggestion.note}</p>}
+        {suggestion.note && <p className="text-[14.5px] italic text-[var(--color-text-muted)]">{suggestion.note}</p>}
       </div>
     </details>
   );
@@ -106,10 +106,10 @@ function CauseBlock({ cause, note, primary }: { cause: DiagnosisCause; note: str
   return (
     <div className={cn("flex flex-col gap-3 rounded-sm border p-4", primary ? "border-[var(--color-accent)]" : "border-[var(--color-border)]")}>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[21px] font-medium text-[var(--color-text-primary)]">{cause.serviceName}</span>
+        <span className="text-[17px] font-medium text-[var(--color-text-primary)]">{cause.serviceName}</span>
         <span
           className={cn(
-            "rounded-xs border px-1.5 py-0.5 font-medium text-[13.5px]",
+            "rounded-xs border px-1.5 py-0.5 font-medium text-[13px]",
             CONFIDENCE_STYLE[cause.confidence],
           )}
         >
@@ -119,7 +119,7 @@ function CauseBlock({ cause, note, primary }: { cause: DiagnosisCause; note: str
 
       <div>
         <h3 className="label-caps mb-1.5 text-[var(--color-text-muted)]">What we saw</h3>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[17.5px] leading-relaxed text-[var(--color-text-secondary)]">
+        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
           {cause.reasoning.map((line) => (
             <li key={line}>{line}</li>
           ))}
@@ -171,24 +171,24 @@ export function DiagnosisPanel({ incidentId, live = false }: DiagnosisPanelProps
           <Search size={20} strokeWidth={1.75} className="text-[var(--color-accent-strong)]" />
           <PanelTitle>Root cause analysis</PanelTitle>
         </div>
-        <span className="rounded-xs border border-dashed border-[var(--color-border-strong)] px-1.5 py-0.5 font-medium text-[13.5px] text-[var(--color-text-muted)]">
+        <span className="rounded-xs border border-dashed border-[var(--color-border-strong)] px-1.5 py-0.5 font-medium text-[13px] text-[var(--color-text-muted)]">
           Automatic · best guess
         </span>
       </PanelHeader>
 
       <PanelBody className="flex flex-col gap-4">
         {loading && !diagnosis && (
-          <p className="font-mono text-[18px] text-[var(--color-text-muted)]">Analysing&hellip;</p>
+          <p className="font-mono text-[15.5px] text-[var(--color-text-muted)]">Analysing&hellip;</p>
         )}
-        {error && !diagnosis && <p className="text-[17.5px] text-[var(--color-critical-strong)]">{error}</p>}
+        {error && !diagnosis && <p className="text-[15px] text-[var(--color-critical-strong)]">{error}</p>}
 
         {diagnosis && (
           <>
             <div className="flex flex-col gap-1.5">
-              <h2 className="text-[26px] font-medium leading-tight text-[var(--color-text-primary)]">{diagnosis.headline}</h2>
+              <h2 className="text-[22px] font-medium leading-tight text-[var(--color-text-primary)]">{diagnosis.headline}</h2>
               <p className="max-w-3xl text-[18.5px] leading-relaxed text-[var(--color-text-secondary)]">{diagnosis.summary}</p>
               {diagnosis.state === "limited" && (
-                <p className="rounded-sm border border-[var(--color-warning)]/50 px-3 py-2 text-[16.5px] text-[var(--color-warning-strong)]">
+                <p className="rounded-sm border border-[var(--color-warning)]/50 px-3 py-2 text-[14.5px] text-[var(--color-warning-strong)]">
                   This answer is limited: the chain around this part is incomplete, or something it depends on isn&rsquo;t
                   connected. Connecting the missing parts makes the next analysis more certain.
                 </p>
@@ -204,11 +204,11 @@ export function DiagnosisPanel({ incidentId, live = false }: DiagnosisPanelProps
                 <h3 className="label-caps mb-1.5 text-[var(--color-text-muted)]">Also affected</h3>
                 <ul className="flex flex-col divide-y divide-[var(--color-border)] rounded-sm border border-[var(--color-border)]">
                   {diagnosis.affected.map((a) => (
-                    <li key={a.serviceId} className="flex flex-wrap items-center gap-x-3 gap-y-0.5 px-3 py-2 text-[17.5px]">
+                    <li key={a.serviceId} className="flex flex-wrap items-center gap-x-3 gap-y-0.5 px-3 py-2 text-[15px]">
                       <StatusDot status={a.recoveredAt ? "healthy" : "critical"} />
                       <span className="font-medium text-[var(--color-text-primary)]">{a.serviceName}</span>
                       <span className="text-[var(--color-text-secondary)]">{a.because}</span>
-                      <span className="ml-auto font-mono text-[15px] text-[var(--color-text-muted)]">
+                      <span className="ml-auto font-mono text-[14px] text-[var(--color-text-muted)]">
                         failed {formatTime(a.failedAt)}
                         {a.recoveredAt ? ` · recovered ${formatTime(a.recoveredAt)}` : ""}
                       </span>
@@ -223,8 +223,8 @@ export function DiagnosisPanel({ incidentId, live = false }: DiagnosisPanelProps
                 <h3 className="label-caps mb-1.5 text-[var(--color-text-muted)]">Timeline</h3>
                 <ul className="flex flex-col gap-1 border-l border-[var(--color-border-strong)] pl-4">
                   {diagnosis.timeline.map((t, i) => (
-                    <li key={`${t.at}-${i}`} className="text-[17.5px] text-[var(--color-text-secondary)]">
-                      <span className="mr-2 font-mono text-[15.5px] text-[var(--color-text-muted)]">{formatTime(t.at)}</span>
+                    <li key={`${t.at}-${i}`} className="text-[15px] text-[var(--color-text-secondary)]">
+                      <span className="mr-2 font-mono text-[14px] text-[var(--color-text-muted)]">{formatTime(t.at)}</span>
                       {t.text}
                     </li>
                   ))}
@@ -232,7 +232,7 @@ export function DiagnosisPanel({ incidentId, live = false }: DiagnosisPanelProps
               </div>
             )}
 
-            <p className="border-t border-[var(--color-border)] pt-3 text-[15px] text-[var(--color-text-muted)]">
+            <p className="border-t border-[var(--color-border)] pt-3 text-[14px] text-[var(--color-text-muted)]">
               {diagnosis.disclaimer}
             </p>
           </>

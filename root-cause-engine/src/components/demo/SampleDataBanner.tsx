@@ -43,7 +43,7 @@ export function SampleDataBanner() {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-l-2 border-[var(--color-border)] border-l-[var(--color-secondary)] bg-[var(--color-bg-surface)] px-4 py-2">
       <Sparkles size={17} strokeWidth={1.75} className="shrink-0 text-[var(--color-secondary)]" />
-      <p className="min-w-0 flex-1 text-[15.5px] text-[var(--color-text-secondary)]">
+      <p className="min-w-0 flex-1 text-[14px] text-[var(--color-text-secondary)]">
         <strong className="text-[var(--color-text-primary)]">Acme Shop is sample data</strong> so every section shows
         how it works, live. Your own websites and apps appear next to it.{" "}
         <Link to="/settings" className="text-[var(--color-accent)] underline decoration-[var(--color-border-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]">

@@ -26,15 +26,15 @@ import {
 } from "../services/accountApi";
 
 const INPUT =
-  "w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[18px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none";
+  "w-full rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2.5 py-1.5 text-[15.5px] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-accent)] focus:outline-none";
 
 function Message({ kind, text }: { kind: "ok" | "error"; text: string }) {
   return (
     <p
       className={
         kind === "ok"
-          ? "text-[16.5px] text-[var(--color-healthy-strong)]"
-          : "rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[16.5px] text-[var(--color-critical-strong)]"
+          ? "text-[14.5px] text-[var(--color-healthy-strong)]"
+          : "rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[14.5px] text-[var(--color-critical-strong)]"
       }
       role={kind === "error" ? "alert" : "status"}
     >
@@ -113,8 +113,8 @@ function ProfilePanel({ account }: { account: Account }) {
         <dl className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
           {rows.map(([label, value]) => (
             <div key={label} className="flex flex-col">
-              <dt className="label-caps text-[14px] text-[var(--color-text-muted)]">{label}</dt>
-              <dd className="break-words text-[18px] text-[var(--color-text-primary)]">{value}</dd>
+              <dt className="label-caps text-[13.5px] text-[var(--color-text-muted)]">{label}</dt>
+              <dd className="break-words text-[15.5px] text-[var(--color-text-primary)]">{value}</dd>
             </div>
           ))}
         </dl>
@@ -138,11 +138,11 @@ function PlanPanel() {
         <PanelTitle className="flex items-center gap-2">
           <Gem size={19} strokeWidth={1.75} /> Your plan
         </PanelTitle>
-        <span className="font-mono text-[15px] text-[var(--color-accent-strong)]">{plan.planName}</span>
+        <span className="font-mono text-[14px] text-[var(--color-accent-strong)]">{plan.planName}</span>
       </PanelHeader>
       <PanelBody className="flex flex-col gap-3">
         <div className="flex flex-col gap-1.5">
-          <p className="text-[17px] text-[var(--color-text-secondary)]">
+          <p className="text-[15px] text-[var(--color-text-secondary)]">
             Services:{" "}
             <strong className="text-[var(--color-text-primary)]">
               {plan.usedServices}
@@ -156,13 +156,13 @@ function PlanPanel() {
                 style={{ width: `${pct}%`, background: full ? "var(--color-critical)" : "var(--color-accent)" }} />
             </div>
           )}
-          <p className="text-[17px] text-[var(--color-text-secondary)]">
+          <p className="text-[15px] text-[var(--color-text-secondary)]">
             Incident history:{" "}
             <strong className="text-[var(--color-text-primary)]">
               {plan.incidentHistoryDays === null ? "all of it" : `last ${plan.incidentHistoryDays} days`}
             </strong>
           </p>
-          <p className="text-[17px] text-[var(--color-text-secondary)]">
+          <p className="text-[15px] text-[var(--color-text-secondary)]">
             Dashboard:{" "}
             <strong className="text-[var(--color-text-primary)]">
               {plan.fullAccess
@@ -171,31 +171,31 @@ function PlanPanel() {
             </strong>
           </p>
           {plan.trialEndsAt && (
-            <p className="text-[16px] text-[var(--color-text-muted)]">
+            <p className="text-[14.5px] text-[var(--color-text-muted)]">
               Pro trial: {daysLeft(plan.trialEndsAt)} day{daysLeft(plan.trialEndsAt) === 1 ? "" : "s"} left (ends{" "}
               {new Date(plan.trialEndsAt).toLocaleDateString()}). After that you keep website &amp; API checks for free;
               nothing you set up is deleted.
             </p>
           )}
           {plan.paidUntil && (
-            <p className="text-[16px] text-[var(--color-text-muted)]">
+            <p className="text-[14.5px] text-[var(--color-text-muted)]">
               Paid until {new Date(plan.paidUntil).toLocaleDateString()}. Paying again adds a month on top of the days
               left.
             </p>
           )}
           {plan.complimentary && (
-            <p className="text-[16px] text-[var(--color-text-muted)]">Complimentary: no payment needed.</p>
+            <p className="text-[14.5px] text-[var(--color-text-muted)]">Complimentary: no payment needed.</p>
           )}
         </div>
         {full && (
-          <p className="text-[16.5px] text-[var(--color-warning-strong)]">
+          <p className="text-[14.5px] text-[var(--color-warning-strong)]">
             You&rsquo;ve used all {plan.maxServices} checks on the Free plan. Upgrade to add more.
           </p>
         )}
         {canPay && (
           <div className="flex flex-wrap items-center gap-3">
             <UpgradeButton label={plan.planId === "pro" ? "Add a month · ₹499" : "Upgrade to Pro · ₹499/month"} />
-            <Link to="/plans" className="text-[16px] text-[var(--color-accent-strong)] hover:underline">
+            <Link to="/plans" className="text-[14.5px] text-[var(--color-accent-strong)] hover:underline">
               Compare plans
             </Link>
           </div>
@@ -249,10 +249,10 @@ function SampleDataPanel() {
         <PanelTitle className="flex items-center gap-2">
           <Sparkles size={19} strokeWidth={1.75} /> Sample data
         </PanelTitle>
-        <span className="font-mono text-[15px] text-[var(--color-text-muted)]">{status.on ? "on" : "off"}</span>
+        <span className="font-mono text-[14px] text-[var(--color-text-muted)]">{status.on ? "on" : "off"}</span>
       </PanelHeader>
       <PanelBody className="flex flex-col gap-3">
-        <p className="text-[17px] text-[var(--color-text-secondary)]">
+        <p className="text-[15px] text-[var(--color-text-secondary)]">
           <strong className="text-[var(--color-text-primary)]">Acme Shop</strong> is a made-up online store with a
           website, an API, a database and a server. It fills every section (incidents, logs, metrics, traces,
           dependencies, root cause, alerts) with live data, so you can see how everything works before connecting your
@@ -321,7 +321,7 @@ function PasswordPanel() {
             <input type="password" className={INPUT} value={confirm} onChange={(e) => setConfirm(e.target.value)}
               autoComplete="new-password" minLength={8} maxLength={64} required />
           </label>
-          <p className="text-[15.5px] text-[var(--color-text-muted)]">
+          <p className="text-[14px] text-[var(--color-text-muted)]">
             8 to 64 characters. Common passwords and passwords found in known data leaks are refused (checked
             privately: the password itself is never sent anywhere).
           </p>
@@ -349,11 +349,11 @@ function RecoveryCodes({ codes }: { codes: string[] }) {
   }
   return (
     <div className="flex flex-col gap-2 rounded-sm border border-[var(--color-warning)] p-3">
-      <p className="text-[16.5px] text-[var(--color-text-primary)]">
+      <p className="text-[14.5px] text-[var(--color-text-primary)]">
         Save these recovery codes now. They are shown only once. If you lose your phone, each one lets you sign in
         one time.
       </p>
-      <ul className="grid grid-cols-2 gap-1 font-mono text-[16.5px] text-[var(--color-text-primary)] sm:grid-cols-5">
+      <ul className="grid grid-cols-2 gap-1 font-mono text-[14.5px] text-[var(--color-text-primary)] sm:grid-cols-5">
         {codes.map((c) => (
           <li key={c}>{c}</li>
         ))}
@@ -432,13 +432,13 @@ function TwoStepPanel({ account, onChanged }: { account: Account; onChanged: () 
           <ShieldCheck size={19} strokeWidth={1.75} /> Two-step login
         </PanelTitle>
         <span
-          className={`font-mono text-[15px] ${account.twoStepEnabled ? "text-[var(--color-healthy-strong)]" : "text-[var(--color-text-muted)]"}`}
+          className={`font-mono text-[14px] ${account.twoStepEnabled ? "text-[var(--color-healthy-strong)]" : "text-[var(--color-text-muted)]"}`}
         >
           {account.twoStepEnabled ? "on" : "off"}
         </span>
       </PanelHeader>
       <PanelBody className="flex flex-col gap-3">
-        <p className="text-[17px] text-[var(--color-text-secondary)]">
+        <p className="text-[15px] text-[var(--color-text-secondary)]">
           After your password, you also type a 6-digit code from an authenticator app on your phone (Google
           Authenticator, Microsoft Authenticator, Authy or similar, all free). A stolen password alone is then not
           enough to get in.
@@ -455,7 +455,7 @@ function TwoStepPanel({ account, onChanged }: { account: Account; onChanged: () 
             <img src={setup.qr} alt="QR code to scan with your authenticator app" width={200} height={200}
               className="rounded-sm bg-white p-1" />
             <div className="flex flex-1 flex-col gap-2">
-              <ol className="list-decimal pl-5 text-[16.5px] text-[var(--color-text-secondary)]">
+              <ol className="list-decimal pl-5 text-[14.5px] text-[var(--color-text-secondary)]">
                 <li>In your authenticator app, add an account and scan this QR code.</li>
                 <li>
                   Can&rsquo;t scan? Type this key instead:{" "}
@@ -480,7 +480,7 @@ function TwoStepPanel({ account, onChanged }: { account: Account; onChanged: () 
 
         {account.twoStepEnabled && !codes && (
           <>
-            <p className="text-[16px] text-[var(--color-text-muted)]">
+            <p className="text-[14.5px] text-[var(--color-text-muted)]">
               {account.recoveryCodesLeft} recovery {account.recoveryCodesLeft === 1 ? "code" : "codes"} left.
             </p>
             <form onSubmit={turnOff} className="flex max-w-md flex-col gap-2">
@@ -535,7 +535,7 @@ function SessionsPanel() {
         </PanelTitle>
       </PanelHeader>
       <PanelBody className="flex flex-col gap-3">
-        <p className="text-[17px] text-[var(--color-text-secondary)]">
+        <p className="text-[15px] text-[var(--color-text-secondary)]">
           Signed in on a computer you don&rsquo;t control any more, or think someone else has your login? Sign out
           everywhere else. Changing your password does this too.
         </p>
@@ -589,7 +589,7 @@ function DataPanel({ account }: { account: Account }) {
       </PanelHeader>
       <PanelBody className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <p className="text-[17px] text-[var(--color-text-secondary)]">
+          <p className="text-[15px] text-[var(--color-text-secondary)]">
             Download everything stored about your account (services, connections, incidents and notes, alert channels,
             status pages) as a JSON file. Secrets such as API keys and webhook links are never included.
           </p>
@@ -600,7 +600,7 @@ function DataPanel({ account }: { account: Account }) {
 
         {account.role !== "admin" && (
           <form onSubmit={remove} className="flex max-w-md flex-col gap-2 border-t border-[var(--color-border)] pt-4">
-            <p className="text-[17px] text-[var(--color-critical-strong)]">
+            <p className="text-[15px] text-[var(--color-critical-strong)]">
               Delete my account: removes the account and everything in it, for good. This can&rsquo;t be undone.
             </p>
             <input className={INPUT} value={confirmText} onChange={(e) => setConfirmText(e.target.value)}

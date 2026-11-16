@@ -87,7 +87,7 @@ export function AdminAuditPanel() {
             ...actions.map((a) => ({ value: a, label: ACTION_LABEL[a] ?? a })),
           ]}
         />
-        <span className="ml-auto font-mono text-[14.5px] text-[var(--color-text-muted)]">
+        <span className="ml-auto font-mono text-[13.5px] text-[var(--color-text-muted)]">
           {shown.length} of {entries.length} · newest 200
         </span>
       </div>
@@ -99,13 +99,13 @@ export function AdminAuditPanel() {
       )}
 
       {loading ? (
-        <p className="px-4 py-6 font-mono text-[17px] text-[var(--color-text-muted)]">Loading&hellip;</p>
+        <p className="px-4 py-6 font-mono text-[15px] text-[var(--color-text-muted)]">Loading&hellip;</p>
       ) : entries.length === 0 ? (
-        <p className="px-4 py-6 text-[16.5px] text-[var(--color-text-muted)]">
+        <p className="px-4 py-6 text-[14.5px] text-[var(--color-text-muted)]">
           Nothing yet. Every change an admin makes shows up here.
         </p>
       ) : shown.length === 0 ? (
-        <p className="px-4 py-6 text-[16.5px] text-[var(--color-text-muted)]">No entries match these filters.</p>
+        <p className="px-4 py-6 text-[14.5px] text-[var(--color-text-muted)]">No entries match these filters.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className={`${TABLE} min-w-[820px]`}>
@@ -127,9 +127,9 @@ export function AdminAuditPanel() {
                   <td className={TD}>
                     <Pill tone={SENSITIVE.has(e.action) ? "warn" : "neutral"}>{ACTION_LABEL[e.action] ?? e.action}</Pill>
                   </td>
-                  <td className={`${TD} font-mono text-[14.5px] text-[var(--color-text-primary)]`}>{e.target ?? "—"}</td>
+                  <td className={`${TD} font-mono text-[13.5px] text-[var(--color-text-primary)]`}>{e.target ?? "—"}</td>
                   <td className={TD}>{e.detail ?? "—"}</td>
-                  <td className={`${TD} font-mono text-[14.5px]`}>{e.actor}</td>
+                  <td className={`${TD} font-mono text-[13.5px]`}>{e.actor}</td>
                 </tr>
               ))}
             </tbody>
