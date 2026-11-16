@@ -1,3 +1,4 @@
+import { RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ConnectAppPanel } from "../components/services/ConnectAppPanel";
@@ -14,12 +15,10 @@ import { ServiceHistoryChart } from "../components/services/ServiceHistoryChart"
 import { ServiceIncidentBanner } from "../components/services/ServiceIncidentBanner";
 import { ServiceCardGrid } from "../components/services/ServiceCardGrid";
 import { ServiceDetailPanel } from "../components/services/ServiceDetailPanel";
-import { ServicesSummaryHeader } from "../components/services/ServicesSummaryHeader";
+import { Block, Readings, RegionState, ScreenHeader } from "../app-shell/screen";
 import { SimpleServiceDetail } from "../components/services/SimpleServiceDetail";
 import { SimpleServiceList } from "../components/services/SimpleServiceList";
-import { PageHeading } from "../components/shared/PageHeading";
 import { Button } from "../components/ui/Button";
-import { Panel } from "../components/ui/Panel";
 import { useAuth } from "../context/AuthContext";
 import { usePlan } from "../context/PlanContext";
 import { ProNote } from "../components/plan/ProGate";
@@ -113,25 +112,20 @@ export function ServicesPage() {
 
   if (error) {
     return (
-      <Panel
-        rail="critical"
-        className="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-center"
-      >
-        <p className="text-[16px] font-medium text-[var(--color-text-primary)]">
-          Failed to load services
-        </p>
-        <p className="text-[16px] text-[var(--color-text-secondary)]">{error}</p>
-      </Panel>
+      <Block title="Services">
+        <RegionState kind="error">
+          <p className="font-medium">Failed to load services</p>
+          <p>{error}</p>
+        </RegionState>
+      </Block>
     );
   }
 
   if (loading) {
     return (
-      <Panel className="flex min-h-[50vh] items-center justify-center">
-        <p className="font-mono text-[16px] text-[var(--color-text-muted)]">
-          Loading services&hellip;
-        </p>
-      </Panel>
+      <Block title="Loading services…">
+        <RegionState kind="loading" />
+      </Block>
     );
   }
 
@@ -146,48 +140,75 @@ export function ServicesPage() {
   });
   const selected = services.find((service) => service.id === selectedId) ?? visible[0] ?? services[0] ?? null;
 
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <PageHeading
-          question="Which component is affected?"
-          simple="Service Health"
-          technical="Services"
-          description="Every instrumented part of the system, and whether each one is currently healthy."
-        />
+  const tab =
+    (searchParams.get("tab") as "service" | "add" | "projects" | null) ??
+    (showWelcome || services.length === 0 ? "add" : "service");
+  function setTab(next: "service" | "add" | "projects") {
+    setSearchParams(
+      (prev) => {
+        const p = new URLSearchParams(prev);
+        if (next === "service") p.delete("tab");
+        else p.set("tab", next);
+        return p;
+      },
+      { replace: true },
+    );
+  }
 
-        <div
-          role="radiogroup"
-          aria-label="View"
-          className="flex items-center gap-1 self-start rounded-sm border border-[var(--color-border-strong)] p-0.5"
-        >
-          {(["simple", "detailed"] as const).map((mode) => (
+  const TABS: { id: "service" | "add" | "projects"; label: string }[] = [
+    { id: "service", label: "Services" },
+    { id: "add", label: "Add something to monitor" },
+    { id: "projects", label: "Projects" },
+  ];
+
+  return (
+    <div className="flex flex-col gap-6">
+      <ScreenHeader
+        title="Service Health"
+        technical="Services"
+        line="Which component is affected? Every instrumented part of the system, and whether each one is currently healthy."
+        actions={
+          <>
+            {selected && <span className="text-[13px] text-[var(--color-text-muted)]">Focused on {selected.name}</span>}
             <button
-              key={mode}
               type="button"
-              role="radio"
-              aria-checked={viewMode === mode}
-              onClick={() => setViewMode(mode)}
-              className={cn(
-                "rounded-xs px-3 py-1 text-[14.5px] font-medium capitalize transition-colors",
-                viewMode === mode
-                  ? "bg-[var(--color-accent-muted)] text-[var(--color-accent-strong)]"
-                  : "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]",
-              )}
+              onClick={refresh}
+              disabled={refreshing}
+              className="flex h-[40px] items-center gap-2 border border-[var(--color-text-secondary)] px-3 text-[14px] hover:bg-[var(--color-bg-raised)] disabled:opacity-50"
             >
-              {mode}
+              <RefreshCw size={16} strokeWidth={1.75} />
+              Refresh
             </button>
-          ))}
-        </div>
-      </div>
+            <div role="radiogroup" aria-label="View" className="flex h-[40px] items-stretch border border-[var(--color-border-strong)]">
+              {(["simple", "detailed"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  role="radio"
+                  aria-checked={viewMode === mode}
+                  onClick={() => setViewMode(mode)}
+                  className={cn(
+                    "px-3 text-[14px] capitalize",
+                    viewMode === mode
+                      ? "bg-[var(--color-accent-muted)] text-[var(--color-accent)]"
+                      : "text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)]",
+                  )}
+                >
+                  {mode}
+                </button>
+              ))}
+            </div>
+          </>
+        }
+      />
 
       {showWelcome && (
-        <Panel rail="info" className="flex flex-wrap items-center gap-3 px-4 py-3">
+        <section className="flex flex-wrap items-center gap-3 border border-l-2 border-[var(--color-border)] border-l-[var(--color-accent)] bg-[var(--color-bg-surface)] px-4 py-3">
           <div className="min-w-0 flex-1">
-            <div className="text-[16.5px] font-medium text-[var(--color-text-primary)]">
+            <div className="text-[15px] font-medium text-[var(--color-text-primary)]">
               Welcome{user?.name ? `, ${user.name.split(" ")[0]}` : ""}. Let&rsquo;s connect your first website.
             </div>
-            <div className="text-[15px] text-[var(--color-text-secondary)]">
+            <div className="text-[14px] text-[var(--color-text-secondary)]">
               Under &ldquo;Add something to monitor&rdquo; below, choose <strong>I have a website</strong> or{" "}
               <strong>I have an app</strong>, fill in what you have, and click Connect everything.
             </div>
@@ -195,98 +216,149 @@ export function ServicesPage() {
           <Button size="sm" variant="secondary" onClick={dismissWelcome}>
             Got it
           </Button>
-        </Panel>
+        </section>
       )}
 
-      <ServicesSummaryHeader summary={summary} loading={refreshing} onRefresh={refresh} focusedService={selected} />
-
-      <LiveMonitorsPanel services={services} onChanged={refresh} onCreated={(created) => handleSelect(created.id)} />
-
-      <GettingStartedPanel services={services} links={links} pages={pages} />
-
-      <ProjectsPanel
-        services={services}
-        links={links}
-        selectedId={selected?.id ?? null}
-        onSelect={handleSelect}
-        onChanged={refresh}
-        pages={pages}
-        onPagesChanged={reloadPages}
+      <Readings
+        items={[
+          { label: "services", value: summary.total },
+          { label: "healthy", value: summary.healthy, color: "var(--color-healthy)" },
+          { label: "degraded", value: summary.warning, color: summary.warning > 0 ? "var(--color-warning)" : undefined },
+          { label: "down", value: summary.critical, color: summary.critical > 0 ? "var(--color-critical)" : undefined },
+          { label: "not connected", value: summary.notConnected },
+        ]}
       />
 
-      {services.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 text-[14.5px] text-[var(--color-text-muted)]">
-          <span>Show</span>
-          <select
-            value={connectFilter}
-            onChange={(e) => setConnectFilter(e.target.value as "all" | "connected" | "not")}
-            className="rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 py-1 text-[15px] text-[var(--color-text-primary)]"
-            aria-label="Filter by connection"
+      {/* ---- Tabs: the services, adding one, the projects (kept in the URL) ---- */}
+      <div role="tablist" aria-label="Services sections" className="flex flex-wrap border-b border-[var(--color-border-strong)]">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => setTab(t.id)}
+            className={cn(
+              "-mb-px flex h-[44px] items-center border-b-2 px-4 text-[14.5px]",
+              tab === t.id
+                ? "border-[var(--color-accent)] text-[var(--color-accent)]"
+                : "border-transparent text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+            )}
           >
-            <option value="all">all services</option>
-            <option value="connected">connected only</option>
-            <option value="not">not connected only</option>
-          </select>
-          <span>in</span>
-          <select
-            value={projectFilter}
-            onChange={(e) => setProjectFilter(e.target.value)}
-            className="rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] px-2 py-1 text-[15px] text-[var(--color-text-primary)]"
-            aria-label="Filter by project"
-          >
-            <option value="all">every project</option>
-            <option value="none">no project</option>
-            {projectNames.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-          <span className="font-mono">
-            {visible.length} of {services.length}
-          </span>
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "add" && (
+        <div className="flex flex-col gap-6">
+          <LiveMonitorsPanel
+            services={services}
+            onChanged={refresh}
+            onCreated={(created) => {
+              handleSelect(created.id);
+              setTab("service");
+            }}
+          />
+          <GettingStartedPanel services={services} links={links} pages={pages} />
         </div>
       )}
 
-      {services.length === 0 ? (
-        <Panel className="flex min-h-[120px] items-center justify-center text-center">
-          <p className="px-4 text-[16px] text-[var(--color-text-muted)]">
-            No services yet. Use &ldquo;Add something to monitor&rdquo; above to connect a website, a database
-            or server, or your own app.
-          </p>
-        </Panel>
-      ) : viewMode === "simple" ? (
-        <>
-          <SimpleServiceList services={visible} selectedId={selected?.id ?? null} onSelect={handleSelect} />
-          <SimpleServiceDetail service={selected} onShowDetailed={() => setViewMode("detailed")} />
-        </>
-      ) : (
-        <>
-          <ServiceCardGrid services={visible} selectedId={selected?.id ?? null} onSelect={handleSelect} />
-          {/* No dependency focus map here: dependencies are still sample data. */}
-          {selected && <ServiceDetailPanel service={selected} />}
-        </>
-      )}
-
-      {selected && <ServiceIncidentBanner key={`inc-${selected.id}`} service={selected} />}
-      {selected && <ServiceHistoryChart key={`hist-${selected.id}`} service={selected} />}
-      {selected && (
-        <ConnectionsPanel
-          key={`links-${selected.id}`}
-          service={selected}
+      {tab === "projects" && (
+        <ProjectsPanel
           services={services}
-          onSelect={handleSelect}
+          links={links}
+          selectedId={selected?.id ?? null}
+          onSelect={(id) => {
+            handleSelect(id);
+            setTab("service");
+          }}
+          onChanged={refresh}
+          pages={pages}
+          onPagesChanged={reloadPages}
         />
       )}
-      {selected && <ReliabilityPanel key={`rel-${selected.id}`} service={selected} onChanged={refresh} />}
-      {selected && <MonitorPanel key={selected.id} service={selected} onChanged={refresh} />}
-      {selected && fullAccess && (
-        <ConnectAppPanel key={`connect-${selected.id}`} service={selected} onChanged={refresh} />
-      )}
-      {selected && fullAccess && <LogsPanel key={`logs-${selected.id}`} service={selected} />}
-      {selected && !fullAccess && (
-        <ProNote text="Connecting your app or computer with an API key, and reading its logs, are part of Pro." />
-      )}
+
+      {tab === "service" &&
+        (services.length === 0 ? (
+          <Block title="Services">
+            <RegionState kind="empty">
+              <p>
+                No services yet. Use &ldquo;Add something to monitor&rdquo; above to connect a website, a database or
+                server, or your own app.
+              </p>
+              <button type="button" onClick={() => setTab("add")} className="link-dotted text-[14px]">
+                Add something to monitor
+              </button>
+            </RegionState>
+          </Block>
+        ) : (
+          <div className="grid gap-6 xl:grid-cols-[400px_minmax(0,1fr)]">
+            {/* ---- Master: the list, with its filters ---- */}
+            <div className="flex min-w-0 flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-2 text-[13.5px] text-[var(--color-text-muted)]">
+                <span>Show</span>
+                <select
+                  value={connectFilter}
+                  onChange={(e) => setConnectFilter(e.target.value as "all" | "connected" | "not")}
+                  className="h-[36px] border bg-[var(--color-bg-deep)] px-2 text-[14px] text-[var(--color-text-primary)]"
+                  aria-label="Filter by connection"
+                >
+                  <option value="all">all services</option>
+                  <option value="connected">connected only</option>
+                  <option value="not">not connected only</option>
+                </select>
+                <span>in</span>
+                <select
+                  value={projectFilter}
+                  onChange={(e) => setProjectFilter(e.target.value)}
+                  className="h-[36px] border bg-[var(--color-bg-deep)] px-2 text-[14px] text-[var(--color-text-primary)]"
+                  aria-label="Filter by project"
+                >
+                  <option value="all">every project</option>
+                  <option value="none">no project</option>
+                  {projectNames.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+                <span>
+                  {visible.length} of {services.length}
+                </span>
+              </div>
+              {viewMode === "simple" ? (
+                <SimpleServiceList services={visible} selectedId={selected?.id ?? null} onSelect={handleSelect} />
+              ) : (
+                <ServiceCardGrid services={visible} selectedId={selected?.id ?? null} onSelect={handleSelect} />
+              )}
+            </div>
+
+            {/* ---- Detail: everything about the chosen service ---- */}
+            <div className="flex min-w-0 flex-col gap-6">
+              {viewMode === "simple" ? (
+                <SimpleServiceDetail service={selected} onShowDetailed={() => setViewMode("detailed")} />
+              ) : (
+                /* No dependency focus map here: dependencies are still sample data. */
+                selected && <ServiceDetailPanel service={selected} />
+              )}
+              {selected && <ServiceIncidentBanner key={`inc-${selected.id}`} service={selected} />}
+              {selected && <ServiceHistoryChart key={`hist-${selected.id}`} service={selected} />}
+              {selected && (
+                <ConnectionsPanel key={`links-${selected.id}`} service={selected} services={services} onSelect={handleSelect} />
+              )}
+              {selected && <ReliabilityPanel key={`rel-${selected.id}`} service={selected} onChanged={refresh} />}
+              {selected && <MonitorPanel key={selected.id} service={selected} onChanged={refresh} />}
+              {selected && fullAccess && (
+                <ConnectAppPanel key={`connect-${selected.id}`} service={selected} onChanged={refresh} />
+              )}
+              {selected && fullAccess && <LogsPanel key={`logs-${selected.id}`} service={selected} />}
+              {selected && !fullAccess && (
+                <ProNote text="Connecting your app or computer with an API key, and reading its logs, are part of Pro." />
+              )}
+            </div>
+          </div>
+        ))}
     </div>
   );
 }

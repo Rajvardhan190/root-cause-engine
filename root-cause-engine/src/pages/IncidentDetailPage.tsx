@@ -1,14 +1,10 @@
 import { ArrowLeft, Gauge, Search } from "lucide-react";
-import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { Block, RegionState, ScreenHeader } from "../app-shell/screen";
 import { DiagnosisPanel } from "../components/diagnosis/DiagnosisPanel";
 import { IncidentStageRail } from "../components/incidents/IncidentStageRail";
 import { IncidentWorkPanel } from "../components/incidents/IncidentWorkPanel";
-import { SPRING_SOFT } from "../lib/motion";
-import { Button } from "../components/ui/Button";
-import { Disclosure } from "../components/ui/Disclosure";
-import { Panel, PanelBody, PanelHeader, PanelTitle } from "../components/ui/Panel";
 import { StatusBadge } from "../components/ui/StatusBadge";
 import { StatusDot } from "../components/ui/StatusDot";
 import { useIncident } from "../hooks/useIncident";
@@ -16,10 +12,9 @@ import { fetchServiceById } from "../services/servicesApi";
 import type { Service } from "../types/service";
 
 /**
- * Single incident detail: full description, affected service, and the
- * two investigation entry points this whole phase is building toward —
- * jump to the affected service's live health, or open the Root Cause
- * workspace pre-loaded with this incident.
+ * One incident, rebuilt as a case file: the title and its two ways in at the
+ * top, the facts as a strip, the progression, then the analysis and the
+ * work in the main column with the affected service's signals beside them.
  */
 export function IncidentDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -38,179 +33,129 @@ export function IncidentDetailPage() {
     };
   }, [incident]);
 
+  const back = (
+    <Link to="/incidents" className="link-dotted flex w-fit items-center gap-1.5 text-[14px]">
+      <ArrowLeft size={16} strokeWidth={1.75} />
+      Back to Incidents
+    </Link>
+  );
+
   if (loading) {
     return (
-      <Panel className="flex min-h-[50vh] items-center justify-center">
-        <p className="font-mono text-[16px] text-[var(--color-text-muted)]">
-          Loading incident&hellip;
-        </p>
-      </Panel>
+      <div className="flex flex-col gap-4">
+        {back}
+        <Block title="Loading incident…">
+          <RegionState kind="loading" />
+        </Block>
+      </div>
     );
   }
 
   if (error || notFound || !incident) {
     return (
-      <Panel
-        rail="critical"
-        className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center"
-      >
-        <p className="text-[16px] font-medium text-[var(--color-text-primary)]">
-          {error ?? "Incident not found"}
-        </p>
-        <Button size="sm" variant="secondary" onClick={() => navigate("/incidents")}>
-          <ArrowLeft size={20} strokeWidth={1.75} />
-          Back to Incidents
-        </Button>
-      </Panel>
+      <div className="flex flex-col gap-4">
+        {back}
+        <Block title="Incident">
+          <RegionState kind="error">
+            <p className="font-medium">{error ?? "Incident not found"}</p>
+          </RegionState>
+        </Block>
+      </div>
     );
   }
 
   const isCriticalActive = incident.severity === "critical" && incident.workflowStatus !== "Resolved";
+  const facts: [string, string][] = [
+    ["Service", incident.serviceName],
+    ["Workflow", incident.workflowStatus],
+    ["Impact", incident.impact],
+    ["Started", incident.startedAt],
+  ];
 
   return (
-    <div className="flex flex-col gap-4">
-      <button
-        type="button"
-        onClick={() => navigate("/incidents")}
-        className="flex w-fit items-center gap-1.5 text-[15.5px] text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
-      >
-        <ArrowLeft size={20} strokeWidth={1.75} />
-        Back to Incidents
-      </button>
-
-      {/* The spring entrance here (rather than a flat fade) is the page's
-          "transition into an investigation experience" beat — selecting an
-          incident should feel like dropping into its file, not swapping a
-          div. */}
-      <motion.div
-        initial={{ opacity: 0, y: 16, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={SPRING_SOFT}
-      >
-        <Panel
-          rail={incident.severity}
-          className={isCriticalActive ? "glow-active" : undefined}
-          style={isCriticalActive ? ({ "--glow-color": "var(--color-critical)" } as never) : undefined}
-        >
-          <PanelHeader className="flex-col items-start gap-2 sm:flex-row sm:items-center">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-[18px] font-medium text-[var(--color-text-primary)]">
-                  {incident.title}
-                </h2>
-                <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
-                  {incident.id}
-                </span>
-              </div>
-              <p className="mt-1 max-w-2xl text-[16px] leading-relaxed text-[var(--color-text-secondary)]">
-                {incident.description}
-              </p>
-            </div>
+    <div className="flex flex-col gap-6">
+      {back}
+      <ScreenHeader
+        title={incident.title}
+        technical={incident.id}
+        line={incident.description}
+        actions={
+          <>
             <StatusBadge status={incident.severity} pulse={isCriticalActive} />
-          </PanelHeader>
-
-          <div className="grid grid-cols-2 divide-x divide-y divide-[var(--color-border)] border-b border-[var(--color-border)] sm:grid-cols-4 sm:divide-y-0">
-            <DetailStat label="Service" value={incident.serviceName} />
-            <DetailStat label="Workflow" value={incident.workflowStatus} />
-            <DetailStat label="Impact" value={incident.impact} />
-            <DetailStat label="Started" value={incident.startedAt} />
-          </div>
-
-          {/* The brief's NORMAL -> ANOMALY -> DEGRADATION -> FAILURE -> IMPACT
-              spectrum, positioned from this incident's real severity/impact/
-              workflowStatus — see IncidentStageRail for the mapping. */}
-          <div className="border-b border-[var(--color-border)] px-4 py-3.5">
-            <PanelTitle className="mb-2.5">Incident Progression</PanelTitle>
-            <IncidentStageRail incident={incident} variant="full" />
-          </div>
-
-          <PanelBody className="flex flex-wrap gap-2">
-            <Button
-              size="sm"
-              variant="secondary"
+            <button
+              type="button"
               onClick={() => navigate(`/services?service=${incident.serviceId}`)}
+              className="flex h-[40px] items-center gap-2 border border-[var(--color-text-secondary)] px-3 text-[14px] hover:bg-[var(--color-bg-raised)]"
             >
-              <Gauge size={20} strokeWidth={1.75} />
+              <Gauge size={16} strokeWidth={1.75} />
               View {incident.serviceName}
-            </Button>
-            <Button
-              size="sm"
-              variant="primary"
+            </button>
+            <button
+              type="button"
               onClick={() => navigate(`/root-cause?incident=${incident.id}`)}
+              className="flex h-[40px] items-center gap-2 bg-[var(--color-accent)] px-3 text-[14px] font-medium text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-strong)]"
             >
-              <Search size={20} strokeWidth={1.75} />
+              <Search size={16} strokeWidth={1.75} />
               Investigate root cause
-            </Button>
-          </PanelBody>
-        </Panel>
-      </motion.div>
+            </button>
+          </>
+        }
+      />
 
-      {/* The automatic analysis: likely cause, evidence, what else was hit, suggested fixes. */}
-      <DiagnosisPanel incidentId={incident.id} live={incident.workflowStatus !== "Resolved"} />
+      {/* The facts, as one strip. */}
+      <dl className="grid grid-cols-2 border border-[var(--color-border)] sm:grid-cols-4">
+        {facts.map(([label, value], i) => (
+          <div key={label} className={i > 0 ? "border-l border-[var(--color-border)] px-5 py-3.5" : "px-5 py-3.5"}>
+            <dt className="text-[13px] text-[var(--color-text-muted)]"># {label}</dt>
+            <dd className="mt-1 text-[17px] text-[var(--color-text-primary)]">{value}</dd>
+          </div>
+        ))}
+      </dl>
 
-      {/* Who's on it, what was tried, and a drafted report. */}
-      <IncidentWorkPanel key={incident.id} incident={incident} />
+      {/* NORMAL -> ANOMALY -> DEGRADATION -> FAILURE -> IMPACT, from this
+          incident's real severity, impact and workflow status. */}
+      <Block
+        title="Incident Progression"
+        className={isCriticalActive ? "border-l-2 border-l-[var(--color-critical)]" : undefined}
+        bodyClassName="px-4 py-4"
+      >
+        <IncidentStageRail incident={incident} variant="full" />
+      </Block>
 
-      {service && (
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...SPRING_SOFT, delay: 0.08 }}
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]">
+        <div className="flex min-w-0 flex-col gap-6">
+          {/* The automatic analysis: likely cause, evidence, what else was hit, suggested fixes. */}
+          <DiagnosisPanel incidentId={incident.id} live={incident.workflowStatus !== "Resolved"} />
+          {/* Who's on it, what was tried, and a drafted report. */}
+          <IncidentWorkPanel key={incident.id} incident={incident} />
+        </div>
+
+        <Block
+          title={service ? `Related signals from ${service.name}` : "Related signals"}
+          meta={service ? <StatusBadge status={service.status} /> : undefined}
+          className="xl:self-start"
         >
-          {/* Technical evidence — collapsed by default (progressive
-              disclosure) rather than always rendered, so this page leads
-              with "what's wrong" above and only offers the raw signal feed
-              to whoever chooses to open it. */}
-          <Disclosure
-            title={`Related signals from ${service.name}`}
-            description="System Signals / recent telemetry from this service"
-            meta={<StatusBadge status={service.status} />}
-          >
-            {service.recentActivity.length === 0 ? (
-              <p className="text-[16px] text-[var(--color-text-muted)]">
-                No recent signals from this service.
-              </p>
-            ) : (
-              <div className="-mx-4 -my-4 flex flex-col gap-0">
-                {service.recentActivity.map((signal) => (
-                  <div
-                    key={signal.id}
-                    className="flex items-start gap-3 border-t border-[var(--color-border)] px-4 py-2.5 first:border-t-0"
-                  >
-                    <StatusDot status={signal.severity} className="mt-1.5" />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="font-mono text-[14.5px] text-[var(--color-text-muted)]">
-                          {signal.timestamp}
-                        </span>
-                        <span className="font-medium text-[14.5px] text-[var(--color-text-muted)]">
-                          {signal.type}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-[16px] text-[var(--color-text-secondary)]">
-                        {signal.description}
-                      </p>
+          {!service ? (
+            <RegionState kind="loading" />
+          ) : service.recentActivity.length === 0 ? (
+            <RegionState kind="empty">No recent signals from this service.</RegionState>
+          ) : (
+            <ul className="max-h-[640px] overflow-y-auto">
+              {service.recentActivity.map((signal) => (
+                <li key={signal.id} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 border-b border-[var(--color-border)] px-4 py-2.5 last:border-b-0">
+                  <StatusDot status={signal.severity} className="mt-1.5" />
+                  <div className="min-w-0">
+                    <div className="text-[13px] text-[var(--color-text-muted)]">
+                      <span className="text-[var(--color-accent)]">{signal.timestamp}</span> {signal.type}
                     </div>
+                    <p className="text-[14.5px] text-[var(--color-text-secondary)]">{signal.description}</p>
                   </div>
-                ))}
-              </div>
-            )}
-          </Disclosure>
-        </motion.div>
-      )}
-    </div>
-  );
-}
-
-function DetailStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-col gap-0.5 px-4 py-3">
-      <span className="font-medium text-[14.5px] text-[var(--color-text-muted)]">
-        {label}
-      </span>
-      <span className="font-mono text-[16px] font-medium text-[var(--color-text-primary)]">
-        {value}
-      </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Block>
+      </div>
     </div>
   );
 }

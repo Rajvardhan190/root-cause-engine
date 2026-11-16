@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { ScreenHeader } from "../app-shell/screen";
 import { Bell, Send, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../components/ui/Button";
@@ -161,16 +162,13 @@ export function AlertsPage() {
   const emailBlocked = kind === "email" && config !== null && !config.emailAvailable;
 
   return (
-    <div className="flex flex-col gap-4">
-      <Panel className="flex items-center gap-3 px-4 py-2.5">
-        <Bell size={24} strokeWidth={1.75} className="shrink-0 text-[var(--color-accent-strong)]" />
-        <div>
-          <h1 className="text-[16px] font-medium text-[var(--color-text-primary)]">Alerts</h1>
-          <p className="text-[15px] text-[var(--color-text-muted)]">
-            Get a message the moment something breaks, with the likely cause in it, and another when it recovers.
-          </p>
-        </div>
-      </Panel>
+    <div className="flex flex-col gap-6">
+      <ScreenHeader
+        title="Alerts"
+        technical="Notification channels"
+        line="Get a message the moment something breaks, with the likely cause in it, and another when it recovers."
+        actions={<Bell size={22} strokeWidth={1.75} className="text-[var(--color-accent)]" aria-hidden="true" />}
+      />
 
       {error && (
         <p className="rounded-sm border border-[var(--color-critical)]/40 bg-[var(--color-critical-muted)] px-3 py-2 text-[15px] text-[var(--color-critical-strong)]">
@@ -178,6 +176,8 @@ export function AlertsPage() {
         </p>
       )}
 
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="flex min-w-0 flex-col gap-6">
       {/* Channels */}
       <Panel>
         <PanelHeader>
@@ -277,6 +277,56 @@ export function AlertsPage() {
         </PanelBody>
       </Panel>
 
+      {/* History */}
+      <Panel>
+        <PanelHeader>
+          <PanelTitle>Recent alerts</PanelTitle>
+        </PanelHeader>
+        <PanelBody>
+          {history.length === 0 ? (
+            <p className="text-[15px] text-[var(--color-text-muted)]">
+              Nothing yet. When a monitored part goes down you will see what was sent here.
+            </p>
+          ) : (
+            <ul className="flex flex-col divide-y divide-[var(--color-border)]">
+              {history.map((row, i) => (
+                <li key={`${row.at}-${i}`} className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-baseline sm:gap-4">
+                  <span className="shrink-0 font-mono text-[14px] text-[var(--color-text-muted)] sm:w-44">
+                    {formatTime(row.at)}
+                  </span>
+                  <span className="flex flex-wrap items-center gap-2 text-[15px] text-[var(--color-text-primary)]">
+                    <span className="font-medium">{EVENT_LABEL[row.event]}</span>
+                    <span
+                      className={cn(
+                        "rounded-xs border px-1.5 py-0.5 font-medium text-[12.5px]",
+                        STATUS_STYLE[row.status],
+                      )}
+                    >
+                      {STATUS_LABEL[row.status]}
+                    </span>
+                    {row.channel && <span className="text-[var(--color-text-secondary)]">to {row.channel}</span>}
+                    {row.incidentId && (
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/incidents/${row.incidentId}`)}
+                        className="font-mono text-[14px] text-[var(--color-accent-strong)] hover:underline"
+                      >
+                        {row.incidentId}
+                      </button>
+                    )}
+                  </span>
+                  {row.status === "FAILED" && row.detail && (
+                    <span className="text-[14px] text-[var(--color-critical-strong)] sm:ml-auto">{row.detail}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </PanelBody>
+      </Panel>
+
+        </div>
+        <div className="flex min-w-0 flex-col gap-6 xl:sticky xl:top-0 xl:self-start">
       {/* Add a channel */}
       <Panel>
         <PanelHeader>
@@ -408,54 +458,6 @@ export function AlertsPage() {
         </PanelBody>
       </Panel>
 
-      {/* History */}
-      <Panel>
-        <PanelHeader>
-          <PanelTitle>Recent alerts</PanelTitle>
-        </PanelHeader>
-        <PanelBody>
-          {history.length === 0 ? (
-            <p className="text-[15px] text-[var(--color-text-muted)]">
-              Nothing yet. When a monitored part goes down you will see what was sent here.
-            </p>
-          ) : (
-            <ul className="flex flex-col divide-y divide-[var(--color-border)]">
-              {history.map((row, i) => (
-                <li key={`${row.at}-${i}`} className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-baseline sm:gap-4">
-                  <span className="shrink-0 font-mono text-[14px] text-[var(--color-text-muted)] sm:w-44">
-                    {formatTime(row.at)}
-                  </span>
-                  <span className="flex flex-wrap items-center gap-2 text-[15px] text-[var(--color-text-primary)]">
-                    <span className="font-medium">{EVENT_LABEL[row.event]}</span>
-                    <span
-                      className={cn(
-                        "rounded-xs border px-1.5 py-0.5 font-medium text-[12.5px]",
-                        STATUS_STYLE[row.status],
-                      )}
-                    >
-                      {STATUS_LABEL[row.status]}
-                    </span>
-                    {row.channel && <span className="text-[var(--color-text-secondary)]">to {row.channel}</span>}
-                    {row.incidentId && (
-                      <button
-                        type="button"
-                        onClick={() => navigate(`/incidents/${row.incidentId}`)}
-                        className="font-mono text-[14px] text-[var(--color-accent-strong)] hover:underline"
-                      >
-                        {row.incidentId}
-                      </button>
-                    )}
-                  </span>
-                  {row.status === "FAILED" && row.detail && (
-                    <span className="text-[14px] text-[var(--color-critical-strong)] sm:ml-auto">{row.detail}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </PanelBody>
-      </Panel>
-
       <Panel>
         <PanelHeader>
           <PanelTitle>How alerts work</PanelTitle>
@@ -475,6 +477,8 @@ export function AlertsPage() {
           </ul>
         </PanelBody>
       </Panel>
+        </div>
+      </div>
     </div>
   );
 }
