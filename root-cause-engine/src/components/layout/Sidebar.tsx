@@ -203,8 +203,9 @@ function SidebarNav({ groups, role, user, onLogout }: SidebarNavProps) {
 
         <button type="button" onClick={onLogout} className={cn(rowClass(false), "w-full text-left")}>
           <LogOut size={22} strokeWidth={1.75} className="shrink-0" />
-          <span className="min-w-0 flex-1 truncate whitespace-nowrap">
-            {user ? `Log out (${user.email})` : "Log out"}
+          <span className="flex min-w-0 flex-1 flex-col leading-tight">
+            <span>Log out</span>
+            {user && <span className="break-all text-[14px] text-[var(--color-text-muted)]">({user.email})</span>}
           </span>
         </button>
       </div>

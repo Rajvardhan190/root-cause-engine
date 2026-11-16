@@ -171,7 +171,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
     return (
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-busy="true">
         {Array.from({ length: 4 }, (_, i) => (
-          <Panel key={i} className="h-[92px] animate-pulse bg-[var(--color-bg-raised)]" />
+          <Panel key={i} className="h-[92px] bg-[var(--color-bg-raised)]" />
         ))}
       </div>
     );
@@ -228,7 +228,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
             <button
               type="button"
               onClick={() => onOpen("users")}
-              className="flex items-center gap-1 text-[15px] text-[var(--color-accent-strong)] hover:underline"
+              className="flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap text-[15px] text-[var(--color-accent)] hover:underline"
             >
               All users <ArrowRight size={15} />
             </button>
@@ -244,7 +244,7 @@ export function AdminOverviewPanel({ onOpen }: { onOpen: (tab: "users" | "paymen
             <button
               type="button"
               onClick={() => onOpen("payments")}
-              className="flex items-center gap-1 text-[15px] text-[var(--color-accent-strong)] hover:underline"
+              className="flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap text-[15px] text-[var(--color-accent)] hover:underline"
             >
               Payments <ArrowRight size={15} />
             </button>

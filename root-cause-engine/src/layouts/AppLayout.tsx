@@ -37,7 +37,11 @@ export function AppLayout() {
             <DemoBanner />
             <PlanBanner />
             <SampleDataBanner />
-            <PageTransition />
+            {/* Every screen gets the page gutter except the overview, whose
+                network view runs edge to edge (it pads its own content). */}
+            <div className={pathname === "/overview" ? undefined : "px-4 py-5 sm:px-6 lg:px-8 lg:py-6"}>
+              <PageTransition />
+            </div>
           </main>
         </div>
       </div>
