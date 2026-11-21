@@ -19,11 +19,11 @@ Entries for 15 and 16 November were added on 21 November from the commit history
 
 ## 2026-11-16
 
-**Frontend redesign experiment (local branch `redesign/hallmark`, not merged)**
+**Frontend redesign experiment (branch `redesign/hallmark`, original frontend kept)**
 - Tried a full visual redesign of the website and the app: a new design system, rebuilt public pages, a new app shell and new layouts for every app screen, all tested (type check, build, backend tests).
 - Restored the original colours at the end of the day.
-- Decision: keep the original frontend for now. The experiment stays on its own local branch and is not part of the live version.
-- 14 commits, `51bf906` to `410ba30`.
+- Decision: keep the original frontend for now. The experiment is kept in the history but is not part of the live version.
+- 11 commits, `51bf906` to `410ba30`; recorded in main's history on 21 Nov by a merge that keeps the original frontend.
 
 ## 2026-11-21
 
