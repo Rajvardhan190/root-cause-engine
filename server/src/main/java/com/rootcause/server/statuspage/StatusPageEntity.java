@@ -57,6 +57,7 @@ public class StatusPageEntity {
     public String getProject() { return project; }
     public String getOwner() { return owner; }
     public String getSlug() { return slug; }
+    public void setSlug(String slug) { this.slug = slug; }
     public boolean isEnabled() { return enabled; }
     public void setEnabled(boolean enabled) { this.enabled = enabled; }
     public Instant getCreatedAt() { return createdAt; }

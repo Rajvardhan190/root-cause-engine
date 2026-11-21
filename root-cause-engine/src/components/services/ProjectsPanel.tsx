@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Copy, ExternalLink, Globe, Plus } from "lucide-react";
+import { Copy, ExternalLink, Globe, Plus, RefreshCw } from "lucide-react";
 import { Button } from "../ui/Button";
 import { Panel, PanelBody, PanelHeader, PanelTitle } from "../ui/Panel";
 import { StatusBadge } from "../ui/StatusBadge";
 import type { Service, ServiceLink } from "../../types/service";
 import { SERVICE_ROLE_LABEL } from "../../types/service";
 import { addProjectPart, type ProjectPartInput } from "../../services/projectsApi";
-import { setStatusPageEnabled, statusPageUrl, type StatusPageSetting } from "../../services/statusPagesApi";
+import { newStatusPageLink, setStatusPageEnabled, statusPageUrl, type StatusPageSetting } from "../../services/statusPagesApi";
 import type { Status } from "../../types/status";
 import { useProjectCauses } from "../../hooks/useProjectCauses";
 import { ChainDiagram } from "./ChainDiagram";
@@ -216,6 +216,21 @@ export function ProjectsPanel({ services, links, selectedId, onSelect, onChanged
     }
   }
 
+  /** A fresh random link for the page; the old link stops working. */
+  async function renewLink(project: string) {
+    if (!window.confirm(`Give the ${project} status page a new link? Anyone using the old link will no longer be able to open it.`)) return;
+    setPageBusy(project);
+    setPageError(null);
+    try {
+      await newStatusPageLink(project);
+      onPagesChanged();
+    } catch (err) {
+      setPageError(err instanceof Error ? err.message : "Could not make a new link.");
+    } finally {
+      setPageBusy(null);
+    }
+  }
+
   async function copyLink(project: string, url: string) {
     try {
       await navigator.clipboard.writeText(url);
@@ -331,6 +346,16 @@ export function ProjectsPanel({ services, links, selectedId, onSelect, onChanged
                         onClick={() => void togglePage(name, false)}
                       >
                         Turn off
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        disabled={pageBusy === name}
+                        onClick={() => void renewLink(name)}
+                        title="Make a new link and stop the old one working"
+                      >
+                        <RefreshCw size={16} strokeWidth={1.75} />
+                        New link
                       </Button>
                     </div>
                   </div>

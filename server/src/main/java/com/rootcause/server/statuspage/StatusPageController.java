@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,6 +31,7 @@ import java.util.Optional;
  * Management (requires login):
  *   GET /api/status-pages              -> every project's page setting
  *   PUT /api/status-pages/{project}    {enabled} -> switch a project's page on/off
+ *   POST /api/status-pages/{project}/new-link -> a fresh random link; the old one stops working
  *
  * Public (no login; permitted in SecurityConfig):
  *   GET /api/public/status/{slug}      -> the page's data, or 404 if it doesn't exist or is off
@@ -44,6 +46,8 @@ public class StatusPageController {
     private static final String ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789";
     private static final int RECENT_DAYS = 30;
     private static final int MAX_INCIDENTS = 20;
+    /** Random characters after the project name: 36^10, about 3.6 million billion links per name. */
+    static final int SUFFIX_LENGTH = 10;
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private static final Map<String, String> ROLE_LABEL = Map.of(
@@ -98,6 +102,25 @@ public class StatusPageController {
         StatusPageEntity page = pages.findByOwnerAndProject(owner, project)
                 .orElseGet(() -> new StatusPageEntity(owner, project, newSlug(project), request.enabled()));
         page.setEnabled(request.enabled());
+        pages.save(page);
+        return ResponseEntity.ok(new PageSetting(page.getProject(), page.getSlug(), page.isEnabled()));
+    }
+
+    /**
+     * Gives the project's status page a new random link, for when the old one
+     * was shared too widely. The old link stops working at once.
+     */
+    @PostMapping("/api/status-pages/{project}/new-link")
+    @Transactional
+    public ResponseEntity<?> newLink(@PathVariable String project) {
+        String owner = com.rootcause.server.security.Tenancy.currentOwner();
+        Optional<StatusPageEntity> found = pages.findByOwnerAndProject(owner, project);
+        if (found.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(new ApiError("status_page_not_found", "That project has no status page yet."));
+        }
+        StatusPageEntity page = found.get();
+        page.setSlug(newSlug(project));
         pages.save(page);
         return ResponseEntity.ok(new PageSetting(page.getProject(), page.getSlug(), page.isEnabled()));
     }
@@ -169,13 +192,13 @@ public class StatusPageController {
         };
     }
 
-    /** A readable, hard-to-guess link part: "my-shop-a1b2c3". */
+    /** A readable, hard-to-guess link part: "my-shop-a1b2c3d4e5". */
     private String newSlug(String project) {
         String base = StatusRules.slugify(project);
         String slug;
         do {
             StringBuilder suffix = new StringBuilder();
-            for (int i = 0; i < 6; i++) {
+            for (int i = 0; i < SUFFIX_LENGTH; i++) {
                 suffix.append(ALPHABET.charAt(RANDOM.nextInt(ALPHABET.length())));
             }
             slug = base + "-" + suffix;

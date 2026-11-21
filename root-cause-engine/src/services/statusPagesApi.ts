@@ -1,4 +1,4 @@
-import { apiGet, apiGetOrNull, apiPut } from "../lib/api";
+import { apiGet, apiGetOrNull, apiPost, apiPut } from "../lib/api";
 import type { Status } from "../types/status";
 
 /** A project's public status page setting (managing it needs a login). */
@@ -8,6 +8,10 @@ export interface StatusPageSetting {
   slug: string;
   enabled: boolean;
 }
+
+/** Gives the project's status page a new random link; the old one stops working. */
+export const newStatusPageLink = (project: string) =>
+  apiPost<StatusPageSetting>(`/status-pages/${encodeURIComponent(project)}/new-link`, {});
 
 export const fetchStatusPages = () => apiGet<StatusPageSetting[]>("/status-pages");
 

@@ -158,4 +158,33 @@ class StatusPageApiIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON).content("{\"enabled\":true}"))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void theLinkEndsInALongRandomSuffix() throws Exception {
+        String slug = createProjectAndEnablePage();
+        assertTrue(slug.matches("zz-status-[a-z0-9]{10}"), "expected a 10-character random suffix, got " + slug);
+    }
+
+    @Test
+    void aNewLinkReplacesTheOldOne() throws Exception {
+        String oldSlug = createProjectAndEnablePage();
+
+        String body = mvc.perform(post("/api/status-pages/{project}/new-link", "ZZ Status").with(user("tester")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.enabled").value(true))
+                .andReturn().getResponse().getContentAsString();
+        String newSlug = pages.findByOwnerAndProject("tester", "ZZ Status").orElseThrow().getSlug();
+
+        assertFalse(newSlug.equals(oldSlug), "the link must change");
+        assertTrue(body.contains(newSlug));
+        mvc.perform(get("/api/public/status/{slug}", oldSlug)).andExpect(status().isNotFound());
+        mvc.perform(get("/api/public/status/{slug}", newSlug)).andExpect(status().isOk());
+    }
+
+    @Test
+    void someoneElseCannotChangeYourLink() throws Exception {
+        createProjectAndEnablePage();
+        mvc.perform(post("/api/status-pages/{project}/new-link", "ZZ Status").with(user("someone-else")))
+                .andExpect(status().isNotFound());
+    }
 }

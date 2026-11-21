@@ -303,7 +303,7 @@ Also verify email channels: the recipient has to confirm before alerts are sent.
 | L6 | `demo/demo-shop.js` | `listen(port)` on every network interface: anyone on your Wi-Fi can reach the breakable demo shop | `listen(port, '127.0.0.1')` |
 | L7 | `TeamManagementPanel.tsx`, `src/data/*-mock.ts`, `rootCauseApi.ts` | Unused or mock code still shipped | Delete what's unused |
 | L8 | `SecurityConfig.passwordEncoder()` | BCrypt cost 10 | `new BCryptPasswordEncoder(12)` |
-| L9 | `StatusPageController` | Status page links are guessable from the project name (they're public by design) | Fine; add a random suffix if projects should stay private |
+| L9 | `StatusPageController` | Status page links are guessable from the project name (they're public by design) | **Fixed:** every link ends in 10 random characters (about 3.6 million billion per name), and the owner can make a new link at any time, which stops the old one working |
 | L10 | `/api/auth/demo` | Anyone can get a demo token (read-only, by design) | Fine; add a simple rate limit |
 
 ---
