@@ -155,4 +155,4 @@ Run the backend tests (they use your real local database and roll back):
    (or a scheduled backup), with a copy stored somewhere else.
 5. After it is live: scan it with Mozilla Observatory, SSL Labs and (carefully) OWASP ZAP.
 
-See `PROJECT-STATUS.md` for the detailed handoff and roadmap.
+See `ROADMAP.md` for what is planned next and `ACTIVITY-LOG.md` for what was done when.

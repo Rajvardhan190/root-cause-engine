@@ -12,3 +12,6 @@ dist/
 
 # Database backups contain your data - never upload them
 backups/
+
+# Old handoff notes, kept on this computer only
+PROJECT-STATUS.md
