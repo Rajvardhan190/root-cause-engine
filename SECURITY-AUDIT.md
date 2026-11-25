@@ -304,7 +304,7 @@ Also verify email channels: the recipient has to confirm before alerts are sent.
 | L7 | `TeamManagementPanel.tsx`, `src/data/*-mock.ts`, `rootCauseApi.ts` | Unused or mock code still shipped | Delete what's unused |
 | L8 | `SecurityConfig.passwordEncoder()` | BCrypt cost 10 | `new BCryptPasswordEncoder(12)` |
 | L9 | `StatusPageController` | Status page links are guessable from the project name (they're public by design) | **Fixed:** every link ends in 10 random characters (about 3.6 million billion per name), and the owner can make a new link at any time, which stops the old one working |
-| L10 | `/api/auth/demo` | Anyone can get a demo token (read-only, by design) | Fine; add a simple rate limit |
+| L10 | `/api/auth/demo` | Anyone can get a demo token (read-only, by design) | **Fixed:** limited to 30 demo sign-ins per address and 600 in total per 15 minutes; past that the visitor is told how long to wait (429) |
 
 ---
 

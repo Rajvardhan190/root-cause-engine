@@ -87,4 +87,27 @@ class LoginThrottleTest {
         }
         assertThrows(LoginThrottle.TooManyAttemptsException.class, () -> t.checkSignup("2.2.2.2"));
     }
+
+    @Test
+    void oneAddressCannotFloodTheLiveDemo() {
+        MovableClock clock = new MovableClock();
+        LoginThrottle t = new LoginThrottle(clock);
+        for (int i = 0; i < LoginThrottle.MAX_DEMOS_PER_ADDRESS; i++) {
+            assertDoesNotThrow(() -> t.checkDemo("6.6.6.6"));
+            t.demoOpened("6.6.6.6");
+        }
+        assertThrows(LoginThrottle.TooManyAttemptsException.class, () -> t.checkDemo("6.6.6.6"));
+        assertDoesNotThrow(() -> t.checkDemo("1.1.1.1"), "other visitors can still open the demo");
+        clock.now = clock.now.plus(LoginThrottle.WINDOW).plus(Duration.ofSeconds(1));
+        assertDoesNotThrow(() -> t.checkDemo("6.6.6.6"), "free again after the window");
+    }
+
+    @Test
+    void theLiveDemoHasAnOverallCap() {
+        LoginThrottle t = new LoginThrottle(new MovableClock());
+        for (int i = 0; i < LoginThrottle.MAX_DEMOS_TOTAL; i++) {
+            t.demoOpened("10.0." + (i / 250) + "." + (i % 250));
+        }
+        assertThrows(LoginThrottle.TooManyAttemptsException.class, () -> t.checkDemo("9.9.9.9"));
+    }
 }

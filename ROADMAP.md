@@ -11,7 +11,7 @@ Small, real improvements, one at a time. Each item is a self-contained change wi
 - [x] L7: remove unused code (21 files nothing imported: old panels, mock data, unused UI pieces)
 - [x] L8: BCrypt cost 12 (old hashes upgraded at the next login)
 - [x] L9: random suffix for status-page links (10 characters, plus a "New link" button that retires the old link)
-- [ ] L10: rate limit for "Explore the live demo"
+- [x] L10: rate limit for "Explore the live demo" (30 per address and 600 in total per 15 minutes)
 - [ ] Spring Boot 4.x upgrade plan (investigate, then upgrade)
 
 ## Tests

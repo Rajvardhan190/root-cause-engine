@@ -32,3 +32,10 @@ Entries for 15 and 16 November were added on 21 November from the commit history
 - New "New link" button gives a status page a fresh link; the old link stops working at once (owner only).
 - Three new tests; 281 tests pass.
 - Commit `6a878fb`.
+
+## 2026-11-25
+
+**Security: rate limit for "Explore the live demo" (roadmap L10)**
+- The demo sign-in needs no password, so it is now limited: 30 per network address and 600 in total every 15 minutes. Past that, the visitor is told how many minutes to wait.
+- The limit is checked first, so it holds even when the demo is switched off.
+- Three new tests; 284 tests pass.

@@ -25,6 +25,8 @@ import java.util.concurrent.atomic.AtomicInteger;
  *    limits: 3 per account and 20 per address per hour. They no longer count
  *    as wrong passwords, so requesting codes can't lock anyone out.
  *  - Sign-ups: 10 per address and 100 in total per 15 minutes.
+ *  - Live demo sign-ins (no password): 30 per address and 600 in total per
+ *    15 minutes, so nobody can flood the server with demo sessions.
  *
  * Kept in memory (a restart clears it, which is fine for its purpose); old
  * entries are cleaned up so it can't grow without bound.
@@ -44,6 +46,10 @@ public class LoginThrottle {
     /** New accounts allowed per network address, and in total, per window (stops mass sign-ups). */
     static final int MAX_SIGNUPS_PER_ADDRESS = 10;
     static final int MAX_SIGNUPS_TOTAL = 100;
+
+    /** Live demo sign-ins allowed per network address, and in total, per window. */
+    public static final int MAX_DEMOS_PER_ADDRESS = 30;
+    static final int MAX_DEMOS_TOTAL = 600;
 
     private final Map<String, Deque<Instant>> events = new ConcurrentHashMap<>();
     private final AtomicInteger writes = new AtomicInteger();
@@ -104,6 +110,20 @@ public class LoginThrottle {
     public void signedUp(String addressKey) {
         record("signup:" + addressKey, MAX_SIGNUPS_PER_ADDRESS);
         record("signup:*", MAX_SIGNUPS_TOTAL);
+    }
+
+    // ---- live demo sign-ins ----
+
+    /** Throws when this address (or everyone together) has opened too many demo sessions lately. */
+    public void checkDemo(String addressKey) {
+        long wait = Math.max(waitSeconds("demo:" + addressKey, MAX_DEMOS_PER_ADDRESS, WINDOW),
+                waitSeconds("demo:*", MAX_DEMOS_TOTAL, WINDOW));
+        refuseIf(wait, "The live demo has been opened too many times. Please wait ");
+    }
+
+    public void demoOpened(String addressKey) {
+        record("demo:" + addressKey, MAX_DEMOS_PER_ADDRESS);
+        record("demo:*", MAX_DEMOS_TOTAL);
     }
 
     // ------------------------------------------------------------------
