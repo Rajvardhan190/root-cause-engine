@@ -2,10 +2,14 @@
 # Starts the server in a container, translating a host's usual settings into ours.
 set -eu
 
-# PORT is given by the host.
+# PORT is given by the host. Vercel sends visitors to port 80 unless PORT is set there.
+if [ -n "${VERCEL:-}" ]; then PORT="${PORT:-80}"; fi
 export SERVER_PORT="${PORT:-8080}"
 
 # The site's own address: links, cookies and safety checks depend on it.
+if [ -n "${VERCEL_PROJECT_PRODUCTION_URL:-}" ]; then
+  PUBLIC_URL="${PUBLIC_URL:-https://$VERCEL_PROJECT_PRODUCTION_URL}"
+fi
 export PUBLIC_URL="${PUBLIC_URL:-${RENDER_EXTERNAL_URL:-http://localhost:$SERVER_PORT}}"
 export CORS_ORIGINS="${CORS_ORIGINS:-$PUBLIC_URL}"
 

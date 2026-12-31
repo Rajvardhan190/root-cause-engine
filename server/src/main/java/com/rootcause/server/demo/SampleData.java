@@ -36,6 +36,8 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -113,6 +115,7 @@ public class SampleData implements ApplicationRunner {
     private final SecretBox box;
     private final IngestController ingest;
     private final PlanService plans;
+    private final TransactionTemplate transaction;
 
     /** API keys of the built-in agents, by service id (in memory; new ones on every start). */
     private final Map<String, String> keys = new ConcurrentHashMap<>();
@@ -123,7 +126,8 @@ public class SampleData implements ApplicationRunner {
                       ServiceRepository services, ServiceLinkRepository links, CheckResultRepository checks,
                       IncidentService incidents, IncidentNoteRepository notes, AlertChannelRepository channels,
                       AlertLogRepository alertLog, StatusPageRepository statusPages, SignalRepository signals,
-                      ServiceDataCleaner cleaner, SecretBox box, IngestController ingest, PlanService plans) {
+                      ServiceDataCleaner cleaner, SecretBox box, IngestController ingest, PlanService plans,
+                      PlatformTransactionManager transactionManager) {
         this.enabled = enabled;
         this.users = users;
         this.services = services;
@@ -139,6 +143,7 @@ public class SampleData implements ApplicationRunner {
         this.box = box;
         this.ingest = ingest;
         this.plans = plans;
+        this.transaction = new TransactionTemplate(transactionManager);
     }
 
     /** On start-up: every account that hasn't removed it gets the sample shop, and the agents get keys. */
@@ -191,13 +196,14 @@ public class SampleData implements ApplicationRunner {
         }
         String p = prefix(owner);
         if (!services.existsById(p + WEBSITE)) {
-            seed(owner, p);
+            // All or nothing: a server stopped halfway starts again next time, instead of keeping half a shop.
+            transaction.executeWithoutResult(t -> seed(owner, p));
             for (String part : REPORTING) {
                 services.findById(p + part).ifPresent(this::giveKey);
             }
         }
         if (signals.findBySourceOrderByDisplayOrder(p + DATABASE).isEmpty()) {
-            seedSignals(p);
+            transaction.executeWithoutResult(t -> seedSignals(p));
         }
     }
 
