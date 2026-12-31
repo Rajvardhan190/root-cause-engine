@@ -135,7 +135,7 @@ Run the backend tests (they use your real local database and roll back):
 
 ## Testing
 
-`run-tests.ps1` runs 302 backend tests, including randomized "fuzz" tests that check each algorithm against
+`run-tests.ps1` runs 306 backend tests, including randomized "fuzz" tests that check each algorithm against
 1000+ random cases (`*FuzzTest`), and integration tests against the real local database (rolled back afterwards).
 
 ## Account security (built in)

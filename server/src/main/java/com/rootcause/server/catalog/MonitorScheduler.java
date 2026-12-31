@@ -108,6 +108,10 @@ public class MonitorScheduler {
                 }
                 continue;
             }
+            // The sample shop reports from inside this server: its silence is ours, never an outage.
+            if (e.isSample()) {
+                continue;
+            }
             monitorService.markStaleIfSilent(e.getId(), MAX_SILENCE, watchTime.since());
         }
     }

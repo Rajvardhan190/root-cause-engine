@@ -71,6 +71,9 @@ import java.util.stream.Collectors;
  * of every half hour the orders database is down, so there is a fresh
  * incident to investigate; Root Cause then points at the database.
  *
+ * Several copies of the server may share one database (hosts do this when it
+ * is busy or updated): they all use the same keys, and only one reports at a time.
+ *
  * Sample services are marked {@code sample}: they don't count against the
  * plan, and "Remove sample data" in Settings deletes all of it at once (and it
  * isn't added back). After a trial ends, the Free plan stops accepting the
@@ -117,8 +120,9 @@ public class SampleData implements ApplicationRunner {
     private final PlanService plans;
     private final TransactionTemplate transaction;
 
-    /** API keys of the built-in agents, by service id (in memory; new ones on every start). */
-    private final Map<String, String> keys = new ConcurrentHashMap<>();
+    /** Another copy of the server reported this recently: leave it to that one. Shorter than the 30 s between reports. */
+    private static final Duration JUST_REPORTED = Duration.ofSeconds(20);
+
     private final Map<String, Boolean> wasDown = new ConcurrentHashMap<>();
     private long tick;
 
@@ -218,8 +222,6 @@ public class SampleData implements ApplicationRunner {
             if (s.isSample()) {
                 cleaner.deleteAllFor(s.getId());
                 services.delete(s);
-                keys.remove(s.getId());
-                wasDown.remove(s.getId());
             }
         }
         List<AlertChannelEntity> sampleChannels = channels.findAll().stream()
@@ -229,6 +231,7 @@ public class SampleData implements ApplicationRunner {
         alertLog.deleteAll(alertLog.findAll().stream().filter(l -> ids.contains(l.getChannelId())).toList());
         channels.deleteAll(sampleChannels);
         statusPages.findBySlug(statusSlug(owner)).ifPresent(statusPages::delete);
+        wasDown.remove(p);
     }
 
     /** Ids, names and links are per account: "sample-1a2b3c4d-website", or "demo-acme-website" for the demo. */
@@ -252,11 +255,17 @@ public class SampleData implements ApplicationRunner {
         return DemoWorkspace.EMAIL.equals(owner) ? "Acme Shop" : "Acme Shop" + SAMPLE_MARK;
     }
 
+    /** The built-in agent's key: made from the server's secret, so every copy of the server has the same one. */
+    private String key(String serviceId) {
+        return IngestKeys.fromBytes(box.derive("sample-agent:" + serviceId));
+    }
+
     private void giveKey(ServiceEntity s) {
-        String key = IngestKeys.generate();
-        s.setIngestKeyHash(IngestKeys.hash(key));
-        services.save(s);
-        keys.put(s.getId(), key);
+        String hash = IngestKeys.hash(key(s.getId()));
+        if (!hash.equals(s.getIngestKeyHash())) {
+            s.setIngestKeyHash(hash);
+            services.save(s);
+        }
     }
 
     // ------------------------------------------------------------------
@@ -409,7 +418,7 @@ public class SampleData implements ApplicationRunner {
     /** Reports for every account's shop every 30 seconds, exactly like a customer's agent would. */
     @Scheduled(initialDelay = 15000, fixedDelay = 30000)
     public void report() {
-        if (!enabled || keys.isEmpty()) {
+        if (!enabled) {
             return;
         }
         long minute = Instant.now().getEpochSecond() / 60 % CYCLE_MINUTES;
@@ -430,6 +439,9 @@ public class SampleData implements ApplicationRunner {
                 boolean starting = down && !before;
                 boolean recovering = !down && before;
                 wasDown.put(p, down);
+                if (justReported(account.getValue())) {
+                    continue;
+                }
                 send(p + DATABASE, database(down, starting, recovering));
                 send(p + API, api(down, starting, recovering, minute));
                 send(p + WEBSITE, website(down));
@@ -456,10 +468,14 @@ public class SampleData implements ApplicationRunner {
     }
 
     private void send(String serviceId, IngestController.IngestRequest request) {
-        String key = keys.get(serviceId);
-        if (key != null) {
-            ingest.ingest(key, request);
-        }
+        ingest.ingest(key(serviceId), request);
+    }
+
+    private static boolean justReported(List<ServiceEntity> shop) {
+        Instant since = Instant.now().minus(JUST_REPORTED);
+        return shop.stream()
+                .filter(s -> REPORTING.stream().anyMatch(s.getId()::endsWith) && s.getLastCheckedAt() != null)
+                .anyMatch(s -> Instant.parse(s.getLastCheckedAt()).isAfter(since));
     }
 
     private IngestController.IngestRequest database(boolean down, boolean starting, boolean recovering) {

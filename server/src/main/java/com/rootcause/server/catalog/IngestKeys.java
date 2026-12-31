@@ -23,6 +23,11 @@ public final class IngestKeys {
     public static String generate() {
         byte[] bytes = new byte[32];
         RANDOM.nextBytes(bytes);
+        return fromBytes(bytes);
+    }
+
+    /** The key made of these (secret, unguessable) bytes. */
+    public static String fromBytes(byte[] bytes) {
         return "rce_" + Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
