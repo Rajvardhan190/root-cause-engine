@@ -346,9 +346,12 @@ public class MonitorService {
      * If a connected app has gone silent for longer than {@code maxSilence},
      * record one "down" check (a missed heartbeat). Only fires on the
      * transition, so a service that stays silent isn't written to forever.
+     *
+     * @param watchingSince since when this server has been watching without a break. Silence is only
+     *                      counted from then on: while the server was off, no app could report.
      */
     @Transactional
-    public void markStaleIfSilent(String id, Duration maxSilence) {
+    public void markStaleIfSilent(String id, Duration maxSilence, Instant watchingSince) {
         Optional<ServiceEntity> found = services.findById(id);
         if (found.isEmpty()) {
             return;
@@ -359,7 +362,8 @@ public class MonitorService {
         }
         try {
             Instant last = Instant.parse(e.getLastCheckedAt());
-            if (Duration.between(last, Instant.now()).compareTo(maxSilence) > 0) {
+            Instant silentFrom = last.isAfter(watchingSince) ? last : watchingSince;
+            if (Duration.between(silentFrom, Instant.now()).compareTo(maxSilence) > 0) {
                 apply(e, new Probe(false, 0));
                 services.save(e);
             }

@@ -29,10 +29,12 @@ public class MonitorScheduler {
     private final com.rootcause.server.live.LiveEvents live;
     private final com.rootcause.server.pricing.PlanService plans;
     private final com.rootcause.server.incidents.IncidentService incidents;
+    private final WatchTime watchTime;
 
     public MonitorScheduler(ServiceRepository repository, CheckResultRepository checks, MonitorService monitorService,
                             com.rootcause.server.live.LiveEvents live, com.rootcause.server.pricing.PlanService plans,
-                            com.rootcause.server.incidents.IncidentService incidents) {
+                            com.rootcause.server.incidents.IncidentService incidents, WatchTime watchTime) {
+        this.watchTime = watchTime;
         this.plans = plans;
         this.incidents = incidents;
         this.live = live;
@@ -84,7 +86,8 @@ public class MonitorScheduler {
     /**
      * Connected apps that report on their own (no URL for us to check): if one
      * stops reporting for longer than this, it is marked down. Apps should
-     * report at least every 30-60 seconds.
+     * report at least every 30-60 seconds. Time when this server itself was off
+     * or asleep doesn't count (see WatchTime).
      */
     private static final Duration MAX_SILENCE = Duration.ofSeconds(90);
 
@@ -105,7 +108,7 @@ public class MonitorScheduler {
                 }
                 continue;
             }
-            monitorService.markStaleIfSilent(e.getId(), MAX_SILENCE);
+            monitorService.markStaleIfSilent(e.getId(), MAX_SILENCE, watchTime.since());
         }
     }
 

@@ -79,6 +79,43 @@ class DiagnosisEngineTest {
         assertTrue(d.summary().contains("knock-on"), d.summary());
     }
 
+    /** The database fails after {@code dbUp} good checks and the backend after {@code apiUp}. */
+    private static Diagnosis databaseAndBackend(int dbUp, int apiUp) {
+        return run("api", T0.plusSeconds(210), null, T0.plusSeconds(360),
+                List.of(node("api", "Backend", "backend", history(apiUp, 24 - apiUp)),
+                        node("db", "Database", "database", history(dbUp, 24 - dbUp))),
+                List.of(new Link("api", "db")));
+    }
+
+    @Test
+    void failedFirstIsSaidWhenTheTimesShowIt() {
+        String summary = databaseAndBackend(8, 10).summary();
+        assertTrue(summary.contains("Database failed first, at 14:02:00"), summary);
+        assertTrue(summary.contains("started failing after it"), summary);
+    }
+
+    @Test
+    void failedFirstIsNotSaidWhenEverythingFailedTogether() {
+        Diagnosis d = databaseAndBackend(10, 10);
+        assertEquals("Likely cause: Database", d.headline());
+        assertFalse(d.summary().contains("failed first"), d.summary());
+        assertFalse(d.summary().contains("after it"), d.summary());
+        assertTrue(d.summary().contains("at about the same time"), d.summary());
+        assertTrue(d.summary().contains("knock-on"), d.summary());
+    }
+
+    @Test
+    void failedFirstIsNotSaidWhenAnAffectedPartFailedEarlier() {
+        Diagnosis d = databaseAndBackend(14, 8); // the backend failed 90 seconds before the database
+        assertEquals("Likely cause: Database", d.headline());
+        assertFalse(d.summary().contains("failed first"), d.summary());
+        assertTrue(d.summary().contains("started failing before Database"), d.summary());
+        List<String> reasoning = d.causes().get(0).reasoning();
+        assertTrue(reasoning.stream().anyMatch(r -> r.contains("earlier, which is BEFORE Database")), reasoning.toString());
+        assertFalse(reasoning.stream().anyMatch(r -> r.contains("at about the same time, which is BEFORE")),
+                reasoning.toString());
+    }
+
     @Test
     void theTimelineListsEveryFailureInOrder() {
         Diagnosis d = run("web", T0.plusSeconds(210), null, T0.plusSeconds(360),

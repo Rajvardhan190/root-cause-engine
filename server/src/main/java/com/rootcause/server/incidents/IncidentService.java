@@ -1,5 +1,7 @@
 package com.rootcause.server.incidents;
 
+import com.rootcause.server.catalog.WatchTime;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -9,6 +11,7 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 /**
  * Turns real outages into incidents, automatically.
@@ -40,8 +43,22 @@ public class IncidentService {
 
     private final IncidentRepository repository;
 
+    /** Since when the server has been watching without a break (see {@link WatchTime}). */
+    private final Supplier<Instant> watchingSince;
+
+    @Autowired
+    public IncidentService(IncidentRepository repository, WatchTime watchTime) {
+        this(repository, watchTime::since);
+    }
+
+    /** For tests: a server that has always been watching. */
     public IncidentService(IncidentRepository repository) {
+        this(repository, () -> Instant.EPOCH);
+    }
+
+    IncidentService(IncidentRepository repository, Supplier<Instant> watchingSince) {
         this.repository = repository;
+        this.watchingSince = watchingSince;
     }
 
     /**
@@ -129,9 +146,27 @@ public class IncidentService {
         incident.setResolvedAt(now.toString());
         incident.setWorkflowStatus("Resolved");
 
-        String note = reason != null ? reason : "Recovered after " + describeDuration(incident, now) + ".";
+        String note = reason != null ? reason : recoveryNote(incident, now);
         incident.setDescription(incident.getDescription() + " " + note);
         repository.save(incident);
+    }
+
+    /** How long it lasted, and whether that is only an upper limit because we weren't watching the whole time. */
+    private String recoveryNote(IncidentEntity incident, Instant now) {
+        String duration = describeDuration(incident, now);
+        if (startedBefore(incident, watchingSince.get())) {
+            return "Recovered after at most " + duration + ". Root-Cause Engine was off or asleep for part of that "
+                    + "time, so the exact length isn't known.";
+        }
+        return "Recovered after " + duration + ".";
+    }
+
+    private static boolean startedBefore(IncidentEntity incident, Instant moment) {
+        try {
+            return Instant.parse(incident.getStartedAtIso()).isBefore(moment);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private static String describeDuration(IncidentEntity incident, Instant end) {

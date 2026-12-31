@@ -225,10 +225,7 @@ public final class DiagnosisEngine {
                     + " confidence). Each one is listed below.";
         } else if (!affected.isEmpty()) {
             headline = "Likely cause: " + top.serviceName();
-            summary = top.serviceName() + " failed first, at " + clock.format(topOutage.start()) + ". "
-                    + joinNames(affected.stream().map(Affected::serviceName).toList())
-                    + (affected.size() == 1 ? " depends" : " depend") + " on it and started failing after it, so they "
-                    + "are most likely knock-on effects. The problem probably started at " + top.serviceName() + ".";
+            summary = knockOnSummary(topNode, topOutage, affected, failing, clock);
         } else {
             headline = "Likely cause: " + top.serviceName() + " itself";
             List<String> healthyDeps = healthyDependencyNames(topNode.id(), dependsOn, nodes, failing);
@@ -257,6 +254,40 @@ public final class DiagnosisEngine {
                 Diagnosis.SUGGESTION_NOTE, Diagnosis.DISCLAIMER);
     }
 
+    /**
+     * The summary for one cause with knock-on effects. It only says the cause "failed first" when the
+     * recorded times show that; otherwise it says what the times do show, and that the connections
+     * between the parts are the reason for the answer.
+     */
+    private static String knockOnSummary(Node cause, Outage causeOutage, List<Affected> affected,
+                                         Map<String, Outage> failing, DateTimeFormatter clock) {
+        boolean anyBefore = false;
+        boolean allAfter = true;
+        for (Affected a : affected) {
+            Instant start = failing.get(a.serviceId()).start();
+            anyBefore |= start.isBefore(causeOutage.start().minus(ORDER_TOLERANCE));
+            allAfter &= Duration.between(causeOutage.start(), start).getSeconds() > 0;
+        }
+        boolean one = affected.size() == 1;
+        String names = joinNames(affected.stream().map(Affected::serviceName).toList());
+        String depend = names + (one ? " depends" : " depend") + " on it";
+        String knockOn = one ? "is most likely a knock-on effect" : "are most likely knock-on effects";
+        String at = clock.format(causeOutage.start());
+
+        if (allAfter) {
+            return cause.name() + " failed first, at " + at + ". " + depend + " and started failing after it, so "
+                    + (one ? "it " : "they ") + knockOn + ". The problem probably started at " + cause.name() + ".";
+        }
+        if (anyBefore) {
+            return cause.name() + " started failing at " + at + ". " + depend + ", but not everything failed in the "
+                    + "order we would expect: at least one part started failing before " + cause.name() + ". "
+                    + cause.name() + " is still the most likely cause, but check the times below.";
+        }
+        return cause.name() + " started failing at " + at + ", and " + names + " started failing at about the same "
+                + "time. " + depend + ", so " + (one ? "it " : "they ") + knockOn + ". The problem probably started at "
+                + cause.name() + ".";
+    }
+
     // ---- one cause ----
 
     private static Cause buildCause(Node root, Set<String> downstream, Map<String, Node> nodes,
@@ -279,7 +310,8 @@ public final class DiagnosisEngine {
                 consistent++;
             }
             long secs = Duration.between(rootOutage.start(), o.start()).getSeconds();
-            String when = secs > 0 ? " " + readable(secs) + " after " + root.name() : " at about the same time";
+            String when = secs > 0 ? " " + readable(secs) + " after " + root.name()
+                    : after ? " at about the same time" : " " + readable(-secs) + " earlier";
             reasoning.add(dn.name() + " started failing at " + clock.format(o.start()) + "," + when
                     + (after ? ". It depends on the same chain, so this fits." : ", which is BEFORE " + root.name()
                     + ", so it may have failed for its own reason."));

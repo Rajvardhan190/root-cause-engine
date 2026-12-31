@@ -55,6 +55,28 @@ class IncidentServiceTest {
     }
 
     @Test
+    void theLengthIsOnlyAnUpperLimitWhenTheServerWasOffDuringTheIncident() {
+        service = new IncidentService(repository, () -> Instant.now().minusSeconds(20));
+        IncidentEntity incident = openIncident(); // started 300 seconds ago
+        whenOpenExists(incident);
+        service.onCheck("web", "Web", "down", false, List.of(true, true));
+
+        assertEquals("Resolved", incident.getWorkflowStatus());
+        assertTrue(incident.getDescription().contains("Recovered after at most 5 minutes."), incident.getDescription());
+        assertTrue(incident.getDescription().contains("off or asleep"), incident.getDescription());
+    }
+
+    @Test
+    void theLengthIsExactWhenTheServerWatchedTheWholeIncident() {
+        service = new IncidentService(repository, () -> Instant.now().minusSeconds(3600));
+        IncidentEntity incident = openIncident();
+        whenOpenExists(incident);
+        service.onCheck("web", "Web", "down", false, List.of(true, true));
+
+        assertTrue(incident.getDescription().endsWith("Recovered after 5 minutes."), incident.getDescription());
+    }
+
+    @Test
     void oneFailedCheckOfAMonitoredServiceDoesNotOpenAnIncident() {
         service.onCheck("web", "Web", "down", false, List.of(false));
         verify(repository, never()).save(any());
