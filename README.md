@@ -4,22 +4,42 @@ Connect a website, backend, server and database. Root-Cause Engine checks each p
 
 > A red light is a symptom. The cause is further down.
 
+### [▶ Try the live demo](https://root-cause-engine-sigma.vercel.app)
+
+No account needed: choose **Explore the live demo**. You get a made-up online shop whose database fails for a few minutes
+every half hour, so there is always something to investigate. It runs on a free plan and sleeps when nobody is
+visiting, so the first page can take a little while.
+
+![Root Cause page: the Orders database is named as the likely cause of a Checkout API outage, with 95% confidence and the evidence](docs/screenshots/root-cause.jpg)
+
+| What depends on what | One request, followed across services |
+| --- | --- |
+| ![Dependencies page: the website depends on the API, which depends on the database and the server](docs/screenshots/dependencies.jpg) | ![Traces page: a request timed through the website, the API and the database](docs/screenshots/traces.jpg) |
+
+**Built with:** React, TypeScript, Vite and Tailwind CSS · Java 21 and Spring Boot 3 · PostgreSQL · Docker, hosted on
+Vercel with the database on Neon.
+
 ## How it works
 
+```mermaid
+flowchart TD
+    browser["Browser<br/>React + TypeScript"] <-- "pages and data" --> api
+    apps["Your apps and computers"] -- "reports, logs, traces" --> api
+    targets["Your websites, APIs<br/>and databases"] <-- "HTTP / TCP checks" --> monitor
+
+    api["REST API<br/>login, private workspaces, live updates"]
+    monitor["Monitor<br/>checks each part"]
+    diagnosis["Diagnosis engine<br/>finds the likely cause"]
+    incidents["Incidents<br/>open and close by themselves"]
+
+    api --> diagnosis
+    api <--> db[("PostgreSQL")]
+    monitor --> db
+    monitor --> incidents
+    incidents --> alerts["Alerts<br/>Discord, Slack, Telegram, email"]
 ```
- Browser (React + TypeScript + Vite)  :5173
-        |  /api  (Vite proxy)
-        v
- Spring Boot 3 API (stateless JWT)    :8080
-   |-- Monitor scheduler: HTTP/TCP checks every 15s, push apps via /api/ingest
-   |-- Incident service: opens / resolves incidents automatically
-   |-- Diagnosis engine: deterministic rules over the dependency chain
-   |-- Alert dispatcher: Discord / Telegram / email, one message per outage
-   |-- Public status pages (never expose addresses or keys)
-        |
-        v
- PostgreSQL  (services, service_checks, incidents, service_links, alerts, users...)
-```
+
+The API, monitor, incidents, diagnosis engine and alerts all run in one Spring Boot server.
 
 **Root-cause rules (no AI guesswork):** find the parts failing at about the same time, follow "A depends on B" links, treat a failing part with no failing dependency as a candidate cause and the parts above it as knock-on effects, then score confidence (higher when failure order fits the chain, lower when it contradicts it or something can't be checked).
 
@@ -28,7 +48,8 @@ Connect a website, backend, server and database. Root-Cause Engine checks each p
 | Live | Coming soon |
 | --- | --- |
 | Private workspace per account (nobody sees anyone else's data) | Payments (code written, needs Razorpay test keys) |
-| Connect website / backend / server / database as a project | Hosting, domain and launch |
+| Live demo online | Public sign-ups on the hosted site (they work when you run it yourself) |
+| Connect website / backend / server / database as a project | |
 | Real checks, response times, 30-day uptime and history | |
 | Automatic incidents (open and close), "I'm on it", notes | |
 | One-click incident report (postmortem draft, Markdown) | |
@@ -114,7 +135,7 @@ Run the backend tests (they use your real local database and roll back):
 
 ## Testing
 
-`run-tests.ps1` runs 243 backend tests, including randomized "fuzz" tests that check each algorithm against
+`run-tests.ps1` runs 302 backend tests, including randomized "fuzz" tests that check each algorithm against
 1000+ random cases (`*FuzzTest`), and integration tests against the real local database (rolled back afterwards).
 
 ## Account security (built in)
