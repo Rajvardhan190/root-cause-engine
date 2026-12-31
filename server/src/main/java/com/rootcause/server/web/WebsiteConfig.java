@@ -75,8 +75,11 @@ public class WebsiteConfig implements WebMvcConfigurer {
         // Built files have a fingerprint in their name, so they never change.
         registry.addResourceHandler("/assets/**").addResourceLocations(location + "assets/")
                 .setCacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePublic().immutable());
+        // Pages are always sent in full. Hosts can give every file in an image the same fixed date, so
+        // comparing dates would tell returning visitors that an updated page has not changed.
         registry.addResourceHandler("/**").addResourceLocations(location)
                 .setCacheControl(CacheControl.noCache())
+                .setUseLastModified(false)
                 .resourceChain(false)
                 .addResolver(new PageResolver());
     }

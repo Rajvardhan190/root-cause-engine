@@ -174,7 +174,7 @@ export function MarketingHomePage() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="mx-auto flex max-w-6xl flex-col gap-12 px-5 pb-16 pt-14 sm:px-6 sm:pt-20 lg:flex-row lg:items-center lg:gap-10 lg:pb-24 lg:pt-28">
+      <section className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-5 pb-16 pt-14 sm:px-6 sm:pt-20 lg:flex-row lg:items-center lg:gap-10 lg:pb-24 lg:pt-28">
         <StaggerGroup className="flex flex-col gap-6 lg:w-[46%] lg:shrink-0">
           <StaggerItem>
             <span className="inline-flex w-fit items-center gap-1.5 rounded-xs border border-[var(--color-border-strong)] px-2 py-1 font-mono text-[13px] uppercase tracking-wider text-[var(--color-text-muted)]">
@@ -227,7 +227,7 @@ export function MarketingHomePage() {
 
       {/* How the cause is found */}
       <section className="border-t border-[var(--color-border)] py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 sm:px-6 lg:grid-cols-2">
           <Reveal className="flex flex-col gap-3">
             <h2 className="text-[32px] font-semibold text-[var(--color-text-primary)]">
               A red light is a symptom. The cause is further down.

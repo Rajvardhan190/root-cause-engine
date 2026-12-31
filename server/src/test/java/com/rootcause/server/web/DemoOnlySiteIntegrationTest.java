@@ -56,6 +56,17 @@ class DemoOnlySiteIntegrationTest {
                 .andExpect(header().string("Cache-Control", containsString("immutable")));
     }
 
+    /** Some hosts give every file the same old date, also after an update. */
+    @Test
+    void returningVisitorsGetTheUpdatedPage() throws Exception {
+        for (String page : new String[]{"/index.html", "/pricing"}) {
+            mvc.perform(get(page).header("If-Modified-Since", "Fri, 01 Jan 2100 00:00:00 GMT"))
+                    .andExpect(status().isOk())
+                    .andExpect(header().doesNotExist("Last-Modified"))
+                    .andExpect(content().string(containsString("the website")));
+        }
+    }
+
     @Test
     void missingFilesAreNotAnsweredWithAPage() throws Exception {
         mvc.perform(get("/missing.js")).andExpect(status().isNotFound());

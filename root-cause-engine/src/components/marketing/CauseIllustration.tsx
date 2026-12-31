@@ -48,7 +48,7 @@ function Box({ label, state, highlight }: { label: string; state: State; highlig
   return (
     <div
       className={cn(
-        "flex w-28 flex-col items-center gap-1 rounded-sm border bg-[var(--color-bg-surface)] px-2 py-3 text-center transition-colors duration-500 sm:w-40",
+        "flex w-40 flex-col items-center gap-1 rounded-sm border bg-[var(--color-bg-surface)] px-2 py-3 text-center transition-colors duration-500",
         highlight && "ring-2 ring-[var(--color-accent)]",
       )}
       style={{ borderColor: state === "ok" ? "var(--color-healthy)" : "var(--color-critical)" }}
@@ -66,7 +66,7 @@ function Box({ label, state, highlight }: { label: string; state: State; highlig
 
 function Arrow() {
   return (
-    <span aria-hidden="true" className="px-1 font-mono text-[19px] text-[var(--color-text-muted)] sm:px-2">
+    <span aria-hidden="true" className="inline-block rotate-90 py-1 font-mono text-[19px] text-[var(--color-text-muted)] sm:rotate-0 sm:px-2 sm:py-0">
       →
     </span>
   );
@@ -100,7 +100,7 @@ export function CauseIllustration() {
         </span>
       </div>
 
-      <div className="flex items-center justify-center" aria-hidden="true">
+      <div className="flex flex-col items-center justify-center sm:flex-row" aria-hidden="true">
         <Box label="Website" state={step.website} highlight={false} />
         <Arrow />
         <Box label="Backend" state={step.backend} highlight={false} />
