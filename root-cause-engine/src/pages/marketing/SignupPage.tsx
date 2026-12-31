@@ -3,8 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { AuthCard } from "../../components/marketing/AuthCard";
 import { FIELD_CLASS, FormField } from "../../components/marketing/FormField";
 import { VerifyEmailCard } from "../../components/marketing/VerifyEmailCard";
+import { DemoButton } from "../../components/demo/DemoButton";
 import { Button } from "../../components/ui/Button";
 import { useAuth } from "../../context/AuthContext";
+import { SIGNUPS_OPEN } from "../../lib/features";
 
 /**
  * Real account creation against the backend (see AuthContext / src/lib/api.ts).
@@ -13,6 +15,23 @@ import { useAuth } from "../../context/AuthContext";
  * logged straight in and sent to the app.
  */
 export function SignupPage() {
+  return SIGNUPS_OPEN ? <SignupForm /> : <SignupsClosed />;
+}
+
+/** A demo-only site: say so, and offer the demo instead. */
+function SignupsClosed() {
+  return (
+    <AuthCard
+      title="New accounts are closed"
+      description="This is a portfolio project. You can explore everything in the live demo, no account needed."
+      footer="The demo is a made-up online store with live, moving data."
+    >
+      <DemoButton variant="primary" className="h-10 w-full" />
+    </AuthCard>
+  );
+}
+
+function SignupForm() {
   const { signup } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState("");

@@ -6,6 +6,7 @@ import { Button } from "../../components/ui/Button";
 import { DemoButton } from "../../components/demo/DemoButton";
 import { VerifyEmailCard } from "../../components/marketing/VerifyEmailCard";
 import { useAuth } from "../../context/AuthContext";
+import { SIGNUPS_OPEN } from "../../lib/features";
 
 /**
  * Real login against the backend (see AuthContext / src/lib/api.ts). The
@@ -137,12 +138,16 @@ export function LoginPage() {
       title="Log in"
       description="Welcome back — pick up your investigation where you left off."
       footer={
-        <>
-          Don&rsquo;t have an account?{" "}
-          <button type="button" onClick={() => navigate("/signup")} className="font-medium text-[var(--color-accent-strong)] hover:underline">
-            Start a free trial
-          </button>
-        </>
+        SIGNUPS_OPEN ? (
+          <>
+            Don&rsquo;t have an account?{" "}
+            <button type="button" onClick={() => navigate("/signup")} className="font-medium text-[var(--color-accent-strong)] hover:underline">
+              Start a free trial
+            </button>
+          </>
+        ) : (
+          "New accounts are closed on this site. The live demo needs no account."
+        )
       }
     >
       <form className="flex flex-col gap-4" onSubmit={handleSubmit}>

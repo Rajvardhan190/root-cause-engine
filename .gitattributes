@@ -1,0 +1,2 @@
+# Runs inside Linux: must keep Linux line endings.
+deploy/*.sh text eol=lf

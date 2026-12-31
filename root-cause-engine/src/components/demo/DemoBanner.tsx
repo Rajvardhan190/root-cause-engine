@@ -2,6 +2,7 @@ import { PlayCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { DEMO_EMAIL } from "../../lib/api";
+import { SIGNUPS_OPEN } from "../../lib/features";
 import { Button } from "../ui/Button";
 
 /** True while the visitor is looking at the demo company. */
@@ -34,10 +35,10 @@ export function DemoBanner() {
         variant="primary"
         onClick={() => {
           logout();
-          setTimeout(() => navigate("/signup"), 0);
+          setTimeout(() => navigate(SIGNUPS_OPEN ? "/signup" : "/"), 0);
         }}
       >
-        Start your free trial
+        {SIGNUPS_OPEN ? "Start your free trial" : "Leave the demo"}
       </Button>
     </div>
   );

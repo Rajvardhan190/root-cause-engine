@@ -1,0 +1,17 @@
+# Render reads this file to set the site up (see DEPLOY.md).
+services:
+  - type: web
+    name: root-cause-engine
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      # Asked for once, in Render's own form: the connection string from Neon.
+      - key: DATABASE_URL
+        sync: false
+      # Made up by Render; nobody needs to know them.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALERT_SECRET
+        generateValue: true

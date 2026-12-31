@@ -3,6 +3,7 @@ import { Copy } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { PageHero } from "../../components/marketing/PageHero";
 import { Reveal } from "../../components/motion/Reveal";
+import { TrialButton } from "../../components/marketing/TrialButton";
 import { Button } from "../../components/ui/Button";
 
 const INGEST_URL = "http://localhost:8080/api/ingest";
@@ -466,9 +467,7 @@ setInterval(async () => {
         </Section>
 
         <div className="flex flex-wrap items-center gap-3 border-t border-[var(--color-border)] pt-10">
-          <Button size="md" variant="primary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/signup")}>
-            Start Free Trial
-          </Button>
+          <TrialButton className="h-10 px-4 text-[20px]" />
           <Button size="md" variant="secondary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/resources")}>
             Read the FAQ
           </Button>

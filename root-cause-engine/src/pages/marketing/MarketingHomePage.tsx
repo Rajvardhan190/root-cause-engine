@@ -15,9 +15,11 @@ import { useNavigate } from "react-router-dom";
 import { CauseIllustration } from "../../components/marketing/CauseIllustration";
 import { ProductPreview } from "../../components/marketing/ProductPreview";
 import { Reveal, StaggerGroup, StaggerItem } from "../../components/motion/Reveal";
+import { TrialButton } from "../../components/marketing/TrialButton";
 import { Button } from "../../components/ui/Button";
 import { DemoButton } from "../../components/demo/DemoButton";
 import { useMagnetic } from "../../hooks/useMagnetic";
+import { SIGNUPS_OPEN } from "../../lib/features";
 
 interface Capability {
   icon: ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;
@@ -200,11 +202,9 @@ export function MarketingHomePage() {
               onMouseLeave={heroCtaOnMouseLeave}
               style={{ x: heroCtaX, y: heroCtaY, display: "inline-block" }}
             >
-              <Button size="md" variant="primary" className="h-10 px-4 text-[19px]" onClick={() => navigate("/signup")}>
-                Start Free Trial
-              </Button>
+              <TrialButton className="h-10 px-4 text-[19px]" />
             </motion.span>
-            <DemoButton className="h-10 px-4 text-[19px]" />
+            {SIGNUPS_OPEN && <DemoButton className="h-10 px-4 text-[19px]" />}
           </StaggerItem>
           <StaggerItem>
             <button
@@ -374,9 +374,7 @@ export function MarketingHomePage() {
             Free to try. No card needed.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button size="md" variant="primary" className="h-10 px-4 text-[19px]" onClick={() => navigate("/signup")}>
-              Start Free Trial
-            </Button>
+            <TrialButton className="h-10 px-4 text-[19px]" />
             <Button size="md" variant="secondary" className="h-10 px-4 text-[19px]" onClick={() => navigate("/docs")}>
               Read the docs
             </Button>

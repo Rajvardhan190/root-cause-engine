@@ -316,6 +316,18 @@ public class SampleData implements ApplicationRunner {
                 history.add(new CheckResultEntity(s.getId(), at, !down, down ? 0 : normalLatency(s.getId())));
             }
         }
+        // Every minute around each past outage, so Root Cause can explain it. The API goes down a minute
+        // after the database it depends on; the other two outages stay with the part that caused them.
+        for (Past x : past) {
+            for (ServiceEntity s : List.of(website, api, db, server)) {
+                int downFrom = s == x.s() ? 0 : s == api && x.s() == db ? 1 : Integer.MAX_VALUE;
+                for (int m = -10; m <= x.minutes() + 2; m++) {
+                    boolean down = m >= downFrom && m < x.minutes();
+                    history.add(new CheckResultEntity(s.getId(), x.start().plus(Duration.ofMinutes(m)), !down,
+                            down ? 0 : normalLatency(s.getId())));
+                }
+            }
+        }
         checks.saveAll(history);
 
         String mark = DemoWorkspace.EMAIL.equals(owner) ? "" : SAMPLE_MARK;
@@ -328,7 +340,8 @@ public class SampleData implements ApplicationRunner {
         email.setEnabled(false);
         channels.saveAll(List.of(discord, email));
 
-        for (Past x : past) {
+        // Oldest first: the list shows the last one recorded at the top.
+        for (Past x : past.reversed()) {
             Instant end = x.start().plus(Duration.ofMinutes(x.minutes()));
             String incidentId = incidents.recordPast(x.s().getId(), x.s().getName(), x.what(), x.start(), end);
             notes.save(new IncidentNoteEntity(incidentId, x.author(), x.note(), end.plus(Duration.ofMinutes(12))));

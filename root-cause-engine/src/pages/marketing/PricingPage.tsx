@@ -3,8 +3,10 @@ import { Check } from "lucide-react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { PageHero } from "../../components/marketing/PageHero";
+import { DemoButton } from "../../components/demo/DemoButton";
 import { Button } from "../../components/ui/Button";
 import { useAuth } from "../../context/AuthContext";
+import { SIGNUPS_OPEN } from "../../lib/features";
 import { fetchPlans, type Plan } from "../../services/plansApi";
 import { cn } from "../../utils/cn";
 
@@ -68,7 +70,11 @@ export function PricingPage() {
       <PageHero
         eyebrow="Pricing"
         title="Simple pricing that scales with your team"
-        description="Every new account gets 7 days of Pro for free, no card needed. After that, website and API checks stay free forever."
+        description={
+          SIGNUPS_OPEN
+            ? "Every new account gets 7 days of Pro for free, no card needed. After that, website and API checks stay free forever."
+            : "This is a portfolio project, so nothing is for sale here. These plans show how the product would be priced."
+        }
       />
 
       <section className="py-16 sm:py-20">
@@ -117,13 +123,15 @@ export function PricingPage() {
                     {plan.period && <span className="text-[19px] text-[var(--color-text-muted)]">{plan.period}</span>}
                   </div>
 
-                  <Button
-                    variant={plan.featured ? "primary" : "secondary"}
-                    className="h-9 w-full text-[19.5px]"
-                    onClick={() => navigate(cta.to)}
-                  >
-                    {cta.label}
-                  </Button>
+                  {SIGNUPS_OPEN && (
+                    <Button
+                      variant={plan.featured ? "primary" : "secondary"}
+                      className="h-9 w-full text-[19.5px]"
+                      onClick={() => navigate(cta.to)}
+                    >
+                      {cta.label}
+                    </Button>
+                  )}
 
                   <ul className="flex flex-col gap-2.5 border-t border-[var(--color-border)] pt-4">
                     {plan.features.map((feature) => (
@@ -140,7 +148,11 @@ export function PricingPage() {
         )}
 
         <p className="mx-auto mt-8 max-w-5xl px-5 text-center text-[17px] text-[var(--color-text-muted)] sm:px-6">
-          Prices in Indian rupees. Pay securely with Razorpay from your dashboard; card details never reach our servers.
+          {SIGNUPS_OPEN ? (
+            "Prices in Indian rupees. Pay securely with Razorpay from your dashboard; card details never reach our servers."
+          ) : (
+            <DemoButton variant="primary" className="h-10 px-4 text-[19px]" />
+          )}
         </p>
       </section>
     </div>

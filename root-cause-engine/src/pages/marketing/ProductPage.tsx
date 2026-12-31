@@ -14,6 +14,7 @@ import type { ComponentType } from "react";
 import { useNavigate } from "react-router-dom";
 import { PageHero } from "../../components/marketing/PageHero";
 import { Reveal, StaggerGroup, StaggerItem } from "../../components/motion/Reveal";
+import { TrialButton } from "../../components/marketing/TrialButton";
 import { Button } from "../../components/ui/Button";
 
 interface FeatureBlock {
@@ -156,9 +157,7 @@ export function ProductPage() {
             Connect your first website in a minute
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button size="md" variant="primary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/signup")}>
-              Start Free Trial
-            </Button>
+            <TrialButton className="h-10 px-4 text-[20px]" />
             <Button size="md" variant="secondary" className="h-10 px-4 text-[20px]" onClick={() => navigate("/docs")}>
               Read the docs
             </Button>

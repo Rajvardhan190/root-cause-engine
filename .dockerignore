@@ -1,0 +1,11 @@
+# Only what the image needs. Secrets and backups must never be sent to a build.
+*
+!server/pom.xml
+!server/src
+!root-cause-engine
+!deploy
+root-cause-engine/node_modules
+root-cause-engine/dist
+**/.env*
+**/*.local
+**/secrets*

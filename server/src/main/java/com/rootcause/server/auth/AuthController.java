@@ -43,13 +43,17 @@ public class AuthController {
     private final TwoStepService twoStep;
     private final com.rootcause.server.demo.SampleData sampleData;
     private final com.rootcause.server.security.AuthCookies cookies;
+    private final boolean signupEnabled;
 
     public AuthController(AuthService authService, JwtService jwtService, LoginThrottle throttle,
                           com.rootcause.server.alerts.EmailSender mail,
                           @org.springframework.beans.factory.annotation.Value("${app.auth.reset-code-in-response:false}")
                           boolean codeInResponse, TwoStepService twoStep,
                           com.rootcause.server.demo.SampleData sampleData,
-                          com.rootcause.server.security.AuthCookies cookies) {
+                          com.rootcause.server.security.AuthCookies cookies,
+                          @org.springframework.beans.factory.annotation.Value("${app.signup.enabled:true}")
+                          boolean signupEnabled) {
+        this.signupEnabled = signupEnabled;
         this.cookies = cookies;
         this.sampleData = sampleData;
         this.twoStep = twoStep;
@@ -89,6 +93,10 @@ public class AuthController {
     public ResponseEntity<AuthResponse> signup(@Valid @RequestBody SignupRequest request,
                                                jakarta.servlet.http.HttpServletRequest http,
                                                jakarta.servlet.http.HttpServletResponse response) {
+        if (!signupEnabled) {
+            throw new org.springframework.web.server.ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "New accounts are closed on this site. You can explore the live demo without one.");
+        }
         throttle.checkSignup(http.getRemoteAddr());
         // When this server can send email, the new account must prove it owns the address first.
         User user;

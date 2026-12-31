@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { SIGNUPS_OPEN } from "../../lib/features";
 import { Logo } from "../ui/Logo";
 
 const COLUMNS: { heading: string; links: { label: string; to: string }[] }[] = [
@@ -7,7 +8,7 @@ const COLUMNS: { heading: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: "Overview", to: "/product" },
       { label: "Pricing", to: "/pricing" },
-      { label: "Book a Demo", to: "/demo" },
+      ...(SIGNUPS_OPEN ? [{ label: "Book a Demo", to: "/demo" }] : []),
     ],
   },
   {
@@ -32,7 +33,7 @@ const COLUMNS: { heading: string; links: { label: string; to: string }[] }[] = [
     heading: "Account",
     links: [
       { label: "Log in", to: "/login" },
-      { label: "Start Free Trial", to: "/signup" },
+      ...(SIGNUPS_OPEN ? [{ label: "Start Free Trial", to: "/signup" }] : []),
     ],
   },
 ];
