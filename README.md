@@ -155,4 +155,7 @@ Run the backend tests (they use your real local database and roll back):
    (or a scheduled backup), with a copy stored somewhere else.
 5. After it is live: scan it with Mozilla Observatory, SSL Labs and (carefully) OWASP ZAP.
 
+To put the read-only live demo online, follow `DEPLOY.md`. To save your changes and upload them to GitHub,
+double-click **UPLOAD-TO-GITHUB.bat** (it checks for passwords first).
+
 See `ROADMAP.md` for what is planned next and `ACTIVITY-LOG.md` for what was done when.
