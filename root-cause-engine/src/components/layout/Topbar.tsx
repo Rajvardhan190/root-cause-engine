@@ -65,7 +65,7 @@ export function Topbar({ onOpenNav }: TopbarProps) {
 
   return (
     <header className="relative z-30 flex h-[var(--spacing-topbar)] shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-bg-surface)]/70 px-4 backdrop-blur-2xl sm:px-5">
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <button
           type="button"
           onClick={onOpenNav}
@@ -79,7 +79,7 @@ export function Topbar({ onOpenNav }: TopbarProps) {
         <h1 className="truncate label-caps text-[var(--color-text-secondary)]">{title}</h1>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1.5">
+      <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
         <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-[var(--color-healthy)]/40 bg-[var(--color-healthy-muted)] px-2 py-0.5 label-caps text-[var(--color-healthy-strong)] sm:inline-flex">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-healthy)]" />
           production
@@ -113,7 +113,7 @@ export function Topbar({ onOpenNav }: TopbarProps) {
         >
           <Settings size={24} strokeWidth={1.75} />
         </Link>
-        <div className="ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] label-caps text-[var(--color-text-secondary)]">
+        <div className="ml-1 hidden h-8 w-8 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-raised)] label-caps text-[var(--color-text-secondary)] sm:flex">
           RC
         </div>
       </div>

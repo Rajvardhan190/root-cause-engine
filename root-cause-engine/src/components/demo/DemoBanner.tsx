@@ -24,10 +24,14 @@ export function DemoBanner() {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--color-warning)]/40 bg-[var(--color-warning-muted)] px-4 py-2">
       <PlayCircle size={18} strokeWidth={1.75} className="shrink-0 text-[var(--color-warning-strong)]" />
-      <p className="min-w-0 flex-1 text-[15.5px] text-[var(--color-text-secondary)]">
+      <p className="min-w-0 grow basis-[calc(100%-2rem)] text-[15.5px] sm:basis-0 text-[var(--color-text-secondary)]">
         <strong className="text-[var(--color-text-primary)]">Live demo:</strong> you&rsquo;re looking at Acme Shop, a
-        made-up online store. Its data updates every 30 seconds and its database has a short outage every 30 minutes,
-        so there&rsquo;s always something to investigate. Changes are switched off.
+        made-up online store.{" "}
+        <span className="hidden sm:inline">
+          Its data updates every 30 seconds and its database has a short outage every 30 minutes, so there&rsquo;s
+          always something to investigate.{" "}
+        </span>
+        Changes are switched off.
       </p>
       <Button
         type="button"

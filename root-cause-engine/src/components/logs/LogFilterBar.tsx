@@ -50,7 +50,7 @@ export function LogFilterBar({ filters, onChange, services, resultCount }: LogFi
         ))}
       </select>
 
-      <div className="flex items-center gap-1.5" role="group" aria-label="Filter by level">
+      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by level">
         {LEVELS.map((level) => {
           const active = filters.level === level;
           return (

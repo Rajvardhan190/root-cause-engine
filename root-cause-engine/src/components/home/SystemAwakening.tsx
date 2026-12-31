@@ -766,8 +766,9 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
         {/* Corner instrumentation labels — the reference mockup's persistent
             "ROOT-CAUSE ENGINE" / status-line corner readouts, reproduced here
             with this app's own real incident count rather than a fixed demo
-            string, so the label is never lying about system state. */}
-        <div className="pointer-events-none absolute inset-x-4 top-1 z-10 flex items-center justify-between sm:inset-x-6">
+            string, so the label is never lying about system state. Phones have
+            no room for it, and the verdict below says the same. */}
+        <div className="pointer-events-none absolute inset-x-4 top-1 z-10 hidden items-center justify-between sm:inset-x-6 sm:flex">
           <span className="data-mono flex items-center gap-1.5 text-[13px] tracking-[0.2em] text-[var(--color-text-muted)]/70">
             <span className="inline-block h-1 w-1 rounded-full bg-[var(--color-accent)]" />
             ROOT-CAUSE ENGINE
@@ -796,7 +797,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
             the same real `summary`/`openIncidentCount` data the rest of
             this hero and the corner readouts already use, just stated in
             words instead of a number. */}
-        <div className="pointer-events-none absolute inset-x-0 top-11 z-10 flex justify-center sm:top-14">
+        <div className="pointer-events-none absolute inset-x-0 top-[68px] z-10 flex flex-col items-center gap-2 px-4 sm:top-14 sm:px-0">
           <button
             type="button"
             onClick={() => navigate(calmOverall === "healthy" ? "/services" : "/incidents")}
@@ -810,7 +811,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
             >
               {calmOverall === "critical" ? "✕" : calmOverall === "warning" ? "⚠" : "✓"}
             </span>
-            <span className="flex flex-col items-start leading-tight">
+            <span className="flex flex-col items-start text-left leading-tight">
               <span className="text-[19.5px] font-semibold" style={{ color: statusColor(calmOverall) }}>
                 {calmOverall === "critical"
                   ? "Critical problem detected"
@@ -825,7 +826,6 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
               </span>
             </span>
           </button>
-        </div>
 
         {/* A slim, always-visible "at a glance" readout — the rest of the
             brief's Step 1 checklist (active problems, service count, basic
@@ -833,9 +833,9 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
             the scroll-gated HUD sections further down. Deliberately small
             and unobtrusive: the verdict pill above is the headline, this
             is supporting detail for someone who wants slightly more before
-            they even start scrolling. */}
-        <div className="pointer-events-none absolute inset-x-0 top-24 z-10 flex justify-center sm:top-28">
-          <div className="data-mono flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 text-[15px] text-[var(--color-text-muted)]">
+            they even start scrolling. Left out on phones, where it would
+            cover the network; the dashboard below shows the same numbers. */}
+          <div className="data-mono hidden flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 text-[15px] text-[var(--color-text-muted)] sm:flex">
             <span>
               <span className={openIncidentCount > 0 ? "text-[var(--color-critical)]" : "text-[var(--color-text-secondary)]"}>
                 {openIncidentCount}
@@ -901,7 +901,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
         {/* ---- Section 1: topology stats ---- */}
         <motion.div
           style={{ opacity: useSectionOpacity(1) }}
-          className="pointer-events-none absolute inset-x-0 top-[18%] flex flex-col items-center gap-2 text-center"
+          className="pointer-events-none absolute inset-x-0 top-[28%] flex px-4 sm:top-[18%] flex-col items-center gap-2 text-center"
         >
           <span className="label-caps text-[16.5px] tracking-[0.3em] text-[var(--color-accent-strong)]">
             {SECTION_LABELS[1]}
@@ -933,12 +933,12 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
         {/* ---- Section 3: live signal / status HUD (real data) ---- */}
         <motion.div
           style={{ opacity: statusOpacity }}
-          className="pointer-events-none absolute inset-x-0 bottom-[14%] flex flex-col items-center gap-4"
+          className="pointer-events-none absolute inset-x-0 bottom-[4%] flex sm:bottom-[14%] flex-col items-center gap-4"
         >
           <span className="label-caps text-[16px] tracking-[0.3em] text-[var(--color-text-muted)]">
             {SECTION_LABELS[3]}
           </span>
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3 px-4 text-center sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-10">
             <div className="flex flex-col items-center gap-0.5">
               <span className="label-caps text-[14px] text-[var(--color-text-muted)]">System Health</span>
               <span className="data-mono text-[33px] font-bold text-[var(--color-accent)] drop-shadow-[0_0_14px_var(--color-accent)]">
@@ -978,7 +978,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
         {symptomService && (
           <motion.div
             style={{ opacity: anomalyOpacity }}
-            className="pointer-events-none absolute inset-x-0 top-[16%] flex flex-col items-center gap-1.5 text-center"
+            className="pointer-events-none absolute inset-x-0 top-[28%] flex px-4 sm:top-[16%] flex-col items-center gap-1.5 text-center"
           >
             <span className="label-caps text-[16px] tracking-[0.3em] text-[var(--color-critical-strong)]">
               {SECTION_LABELS[4]}
@@ -1011,7 +1011,7 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
         {topFactor && chainIds.length > 0 && (
           <motion.div
             style={{ opacity: investigationOpacity }}
-            className="pointer-events-none absolute inset-x-0 top-[14%] flex flex-col items-center gap-3 text-center"
+            className="pointer-events-none absolute inset-x-0 top-[28%] flex px-4 sm:top-[14%] flex-col items-center gap-3 text-center"
           >
             <span className="label-caps text-[16px] tracking-[0.3em] text-[var(--color-text-muted)]">
               {SECTION_LABELS[6]}
@@ -1125,14 +1125,14 @@ export function SystemAwakening({ services, edges, incidents, system }: SystemAw
             style={{ height: "100%", scaleY: heroProgressScale, boxShadow: "0 0 8px var(--color-accent)" }}
           />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 top-4 flex items-center justify-between px-4 sm:top-6 sm:px-6">
-          <span className="label-caps text-[15px] text-[var(--color-text-muted)]">
+        <div className="pointer-events-none absolute inset-x-0 top-4 flex items-center justify-end px-4 sm:top-6 sm:justify-between sm:px-6">
+          <span className="hidden label-caps text-[15px] text-[var(--color-text-muted)] sm:inline">
             {SECTION_LABELS[activeSection]}
           </span>
           <button
             type="button"
             onClick={scrollToEnd}
-            className="pointer-events-auto label-caps rounded-xs border border-[var(--color-border-strong)] bg-[var(--color-bg-base)]/60 px-2.5 py-1 text-[15px] text-[var(--color-text-muted)] backdrop-blur transition-colors hover:text-[var(--color-text-primary)]"
+            className="pointer-events-auto label-caps whitespace-nowrap rounded-xs border border-[var(--color-border-strong)] bg-[var(--color-bg-base)]/60 px-2.5 py-1 text-[15px] text-[var(--color-text-muted)] backdrop-blur transition-colors hover:text-[var(--color-text-primary)]"
           >
             Skip to dashboard ↓
           </button>
